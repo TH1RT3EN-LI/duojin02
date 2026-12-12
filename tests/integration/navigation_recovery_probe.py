@@ -14,6 +14,7 @@ velocity publisher or motion hardware is launched.
 """
 
 import argparse
+import gc
 import json
 import os
 from pathlib import Path
@@ -383,6 +384,9 @@ def run(args):
         ), "navigator configure/activate failed; inspect navigator.log"
         for client in fixture.navigation_clients.values():
             assert client.wait_for_server(timeout_sec=3)
+        # Collect setup objects before the mock action servers have to acknowledge
+        # goals. A full collection can exceed the configured 20 ms deadline.
+        gc.collect()
         for route in ("pose", "through"):
             for mode in (
                 "changed",
