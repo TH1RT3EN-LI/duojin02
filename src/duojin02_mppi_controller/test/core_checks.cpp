@@ -1,9 +1,11 @@
 #include "duojin02_mppi_controller/optimizer.hpp"
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <iostream>
 #include <limits>
 #include <string>
+#include <vector>
 using namespace duojin_mppi;
 class Oracle : public Optimizer {
 public:
@@ -52,10 +54,35 @@ void checkPathIndexBounds() {
     assert(next >= previous && next < distances.size()); previous = next;
   }
 }
+void checkEqualCostWeights(CudaOptimizerCore * device) {
+  // One block of eight warps. If some warps read the partial sum as the
+  // minimum cost, their weights underflow instead of sharing the batch equally.
+  constexpr unsigned batch = 256;
+  constexpr unsigned moving_samples = 32;
+  constexpr float speed = 0.25f;
+  Oracle fixture(false, batch);
+  fixture.reset();
+  const auto settings = fixture.settings();
+  auto buffers = fixture.buffers();
+  std::fill_n(buffers.cost, batch, 64.0f);
+  std::fill_n(buffers.cvx, moving_samples * settings.steps, speed);
+  if (device) {
+    device->update(settings, buffers);
+  } else {
+    fixture.update();
+    buffers = fixture.buffers();
+  }
+  constexpr float expected = speed * moving_samples / batch;
+  for (size_t step = 0; step < settings.steps; ++step) {
+    assert(std::abs(buffers.ux[step] - expected) < 1e-6f);
+  }
+}
+
 int main(int argc,char**argv){
   checkPathIndexBounds();
   const std::string mode=argc>1?argv[1]:"--cuda";
   if(mode=="--cpu"){
+    checkEqualCostWeights(nullptr);
     Oracle a(true),b(true);a.generate();b.generate();auto s=a.settings();auto x=a.buffers(),y=b.buffers();
     close(x.x,y.x,s.batch*s.steps,0,"CPU deterministic");a.setSpeedLimit(20,true);a.reset();
     assert(std::abs(a.settings().vx_max-.1f)<1e-6);a.setSpeedLimit(0,false);assert(std::abs(a.settings().vx_max-.5f)<1e-6);
@@ -109,6 +136,11 @@ int main(int argc,char**argv){
   std::vector<float> before(b.ux,b.ux+s.steps);bool failed=false;
   try{gpu.update(s,b);}catch(const OptimizerComputeError&){failed=true;}assert(failed);
   close(before.data(),b.ux,s.steps,0,"atomic invalid update");
-  const auto stats=gpu.statistics();assert(stats.cuda_rollout_batches==2*trials+1);assert(stats.cuda_update_batches==trials+1);assert(stats.cuda_critic_batches==5);assert(stats.failures==1);
+  checkEqualCostWeights(&gpu);
+  const auto stats = gpu.statistics();
+  assert(stats.cuda_rollout_batches == 2 * trials + 1);
+  assert(stats.cuda_update_batches == trials + 2);
+  assert(stats.cuda_critic_batches == 5);
+  assert(stats.failures == 1);
   std::cout<<"MPPI CUDA core passed device="<<gpu.deviceName()<<" trials="<<trials<<" rollouts="<<stats.cuda_rollout_batches<<" updates="<<stats.cuda_update_batches<<" critics="<<stats.cuda_critic_batches<<"\n";
 }

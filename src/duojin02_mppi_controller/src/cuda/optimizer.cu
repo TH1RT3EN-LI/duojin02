@@ -63,7 +63,10 @@ __global__ void weights(CoreSettings s, CoreBuffers b, float *weight, int *inval
     if(threadIdx.x<stride) values[threadIdx.x]=fminf(values[threadIdx.x],values[threadIdx.x+stride]);
     __syncthreads();
   }
-  m=values[0]; float sum=0;
+  m = values[0];
+  // Every warp must read the minimum before thread 0 reuses values[0] for the sum.
+  __syncthreads();
+  float sum = 0;
   for(size_t k=threadIdx.x;k<s.batch;k+=blockDim.x) {
     weight[k]=expf((-1.f/s.temperature)*(b.cost[k]-m)); sum+=weight[k];
   }

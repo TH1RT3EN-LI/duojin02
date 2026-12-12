@@ -474,13 +474,13 @@ void Optimizer::updateControlSequence()
 
   auto && costs_normalized = costs_ - xt::amin(costs_, immediate);
   auto && exponents = xt::eval(xt::exp(-1 / settings_.temperature * costs_normalized));
-  auto && softmaxes = xt::eval(exponents / xt::sum(exponents, immediate));
-  auto && softmaxes_extened = xt::eval(xt::view(softmaxes, xt::all(), xt::newaxis()));
+  auto && trajectory_weights = xt::eval(exponents / xt::sum(exponents, immediate));
+  auto && column_weights = xt::eval(xt::view(trajectory_weights, xt::all(), xt::newaxis()));
 
-  xt::noalias(control_sequence_.vx) = xt::sum(state_.cvx * softmaxes_extened, 0, immediate);
-  xt::noalias(control_sequence_.wz) = xt::sum(state_.cwz * softmaxes_extened, 0, immediate);
+  xt::noalias(control_sequence_.vx) = xt::sum(state_.cvx * column_weights, 0, immediate);
+  xt::noalias(control_sequence_.wz) = xt::sum(state_.cwz * column_weights, 0, immediate);
   if (isHolonomic()) {
-    xt::noalias(control_sequence_.vy) = xt::sum(state_.cvy * softmaxes_extened, 0, immediate);
+    xt::noalias(control_sequence_.vy) = xt::sum(state_.cvy * column_weights, 0, immediate);
   }
 
   applyControlSequenceConstraints();
