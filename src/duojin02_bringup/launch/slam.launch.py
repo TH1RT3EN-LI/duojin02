@@ -33,8 +33,6 @@ def create_node(context):
     dock = dock_value == "true"
     if graph:
         prefix = graph_input(Path(graph).expanduser().resolve())
-        if prefix.suffix == ".posegraph":
-            prefix = prefix.with_suffix("")
         if prefix.is_dir():
             validate_map(prefix / "map.yaml", require_graph=True)
         else:

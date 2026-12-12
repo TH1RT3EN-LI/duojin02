@@ -3,8 +3,6 @@ import json
 import math
 from pathlib import Path
 
-import yaml
-
 SCHEMA = "duojin02.scan_geometry.v2"
 MEASUREMENT_CONTRACT = {
     "measurement_geometry_version": "typed-rays.v2",
@@ -63,11 +61,6 @@ def contract(parameters):
     return result
 
 
-def from_parameter_file(path, node):
-    data = yaml.safe_load(Path(path).read_text())
-    return contract(data[node]["ros__parameters"])
-
-
 def _uses_default_geometry(value):
     return all(value.get(key) == DEFAULTS[key] for key in DEFAULTS if key != "scan_max_tf_gap_sec")
 
@@ -75,12 +68,11 @@ def _uses_default_geometry(value):
 def validate_map_contract(map_yaml, parameters):
     """Require the current contract whenever the map declares one."""
     expected = contract(parameters)
-    prefix = Path(map_yaml).expanduser().resolve().with_suffix("")
-    bundle_sidecar = Path(map_yaml).parent / "scan_geometry.json"
-    sidecar = (bundle_sidecar if (Path(map_yaml).parent / "snapshot.json").is_file()
-               else prefix.with_name(prefix.name + ".scan_geometry.json"))
+    path = Path(map_yaml).expanduser().resolve()
+    bundled = (path.parent / "snapshot.json").is_file()
+    sidecar = path.parent / "scan_geometry.json" if bundled else path.with_suffix(".scan_geometry.json")
     if not sidecar.is_file():
-        if _uses_default_geometry(expected):
+        if not bundled and _uses_default_geometry(expected):
             return
         raise ValueError(
             f"Map lacks its scan geometry contract: {sidecar}. Rebuild the map with the same "
@@ -92,3 +84,5 @@ def validate_map_contract(map_yaml, parameters):
             f"Map/query scan geometry contracts differ: {sidecar}. Select matching mapping "
             "and localization parameters or rebuild the map."
         )
+    # Equality treats false as 0 and true as 1. Also check the declared field types.
+    contract(actual)

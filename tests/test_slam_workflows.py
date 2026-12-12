@@ -189,17 +189,18 @@ def test_continuation_rejects_invalid_dock_selection(dock):
         ("", "TRUE", {"map_start_at_dock": True}),
     ],
 )
+@pytest.mark.parametrize("prefix_name, suffix", [("room", ""), ("room.posegraph", ".posegraph")])
 def test_valid_continuation_preserves_backend_parameters(
-    tmp_path, monkeypatch, pose, dock, expected
+    tmp_path, monkeypatch, pose, dock, expected, prefix_name, suffix
 ):
     module = load_launch("slam")
     monkeypatch.setattr(module, "Node", lambda **kwargs: kwargs)
-    prefix = tmp_path / "room"
-    (tmp_path / "room.posegraph").write_bytes(b"graph")
-    (tmp_path / "room.data").write_bytes(b"data")
+    prefix = tmp_path / prefix_name
+    artifact_path(prefix, ".posegraph").write_bytes(b"graph")
+    artifact_path(prefix, ".data").write_bytes(b"data")
     context = LaunchContext()
     context.launch_configurations.update(
-        pose_graph=str(prefix),
+        pose_graph=str(artifact_path(prefix, suffix)),
         map_start_pose=pose,
         start_at_dock=dock,
         slam_params_file="/tmp/config.yaml",

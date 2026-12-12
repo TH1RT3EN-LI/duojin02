@@ -259,8 +259,16 @@ def validate_bundle(directory, *, require_graph=True):
         required |= {"posegraph", "data"}
     if not required <= roles.keys():
         raise ValueError(f"Missing bundle roles: {sorted(required - roles.keys())}")
-    if "laser_bindings" in roles and roles["laser_bindings"].name != "laser_bindings.json":
-        raise ValueError("Unsupported laser bindings bundle path")
+    # Match the fixed paths consumed by the native graph loader and localization.
+    native_paths = {
+        "posegraph": "graph.posegraph",
+        "data": "graph.data",
+        "scan_geometry": "scan_geometry.json",
+        "laser_bindings": "laser_bindings.json",
+    }
+    for role, filename in native_paths.items():
+        if role in roles and roles[role].name != filename:
+            raise ValueError(f"Unsupported {role} bundle path, expected {filename}")
     if "laser_bindings" not in roles and (directory / "laser_bindings.json").exists():
         raise ValueError("Unmanifested laser bindings in snapshot bundle")
     if ("posegraph" in roles) != ("data" in roles):
