@@ -111,7 +111,6 @@ def test_launches_resolve_without_simulation_clock_arguments(name, monkeypatch):
 
 
 def test_nav2_uses_real_time_without_synthetic_initial_pose(tmp_path, monkeypatch):
-    from ament_index_python.packages import get_package_share_directory
     from launch import LaunchContext
     from launch.actions import GroupAction, IncludeLaunchDescription
     from launch.utilities import normalize_to_list_of_substitutions, perform_substitutions

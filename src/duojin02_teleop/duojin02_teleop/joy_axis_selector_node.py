@@ -25,7 +25,7 @@ class JoyAxisSelectorNode(Node):
 
         self.joy_pub = self.create_publisher(Joy, "/joy", 10)
 
-        self.get_logger().info(f"Joy selector started\n")
+        self.get_logger().info("Joy selector started")
 
     def joy_callback(self, msg: Joy):
         output_msg = Joy()

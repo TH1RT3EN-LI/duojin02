@@ -62,8 +62,11 @@ def main():
             pose=samples[ns]
         else:
             assert idx>0 and idx<len(stamps), f'Unavailable native odometry {ns}'
-            l,r=stamps[idx-1],stamps[idx]
-            pose=interpolate(samples[l],samples[r],(ns-l)/(r-l),parameters['scan_motion_compensation'])
+            left_ns, right_ns = stamps[idx - 1], stamps[idx]
+            fraction = (ns - left_ns) / (right_ns - left_ns)
+            pose = interpolate(
+                samples[left_ns], samples[right_ns], fraction, parameters["scan_motion_compensation"]
+            )
         selected=last is None or abs(pose[0]-last[0])>parameters['update_min_d'] or abs(pose[1]-last[1])>parameters['update_min_d'] or abs(wrap(pose[2]-last[2]))>parameters['update_min_a']
         if selected:
             expected.append(scan['source_scan_id']); last=pose

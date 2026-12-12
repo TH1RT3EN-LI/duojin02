@@ -4,7 +4,6 @@ This is a transport fixture, not a localization estimator or LiLoc score.
 """
 import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys

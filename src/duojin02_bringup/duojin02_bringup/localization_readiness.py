@@ -30,15 +30,15 @@ class ScanReadiness:
     @staticmethod
     def stamp_ns(scan):
         try:
-            s = scan.header.stamp
+            stamp = scan.header.stamp
             if (
-                not isinstance(s.sec, int)
-                or not isinstance(s.nanosec, int)
-                or s.sec < 0
-                or not 0 <= s.nanosec < 1_000_000_000
+                not isinstance(stamp.sec, int)
+                or not isinstance(stamp.nanosec, int)
+                or stamp.sec < 0
+                or not 0 <= stamp.nanosec < 1_000_000_000
             ):
                 return None
-            value = s.sec * 1_000_000_000 + s.nanosec
+            value = stamp.sec * 1_000_000_000 + stamp.nanosec
 
             return value if value > 0 else None
         except (AttributeError, TypeError):
@@ -121,6 +121,7 @@ class ScanReadiness:
 
 class EstimateReadiness:
     """Require a recent completed AMCL handoff, not just an old TF."""
+
     def __init__(self, timeout_s=1.0):
         self.timeout_s = timeout_s
         self.received_at = None
@@ -136,13 +137,19 @@ class EstimateReadiness:
         fields = dict(values)
         if len(fields) != len(values):
             return
-        self.ready = (fields.get("global_acquisition_pending") == "false" and
-                      fields.get("first_pf_confirmation_pending") == "false" and
-                      fields.get("valid_observation") == "true")
+        self.ready = (
+            fields.get("global_acquisition_pending") == "false"
+            and fields.get("first_pf_confirmation_pending") == "false"
+            and fields.get("valid_observation") == "true"
+        )
 
     def poll(self, wall):
-        return (self.ready and self.received_at is not None and math.isfinite(wall) and
-                0 <= wall - self.received_at < self.timeout_s)
+        return (
+            self.ready
+            and self.received_at is not None
+            and math.isfinite(wall)
+            and 0 <= wall - self.received_at < self.timeout_s
+        )
 
 
 def main():
@@ -162,20 +169,23 @@ def main():
         "require_amcl_estimate", True, ParameterDescriptor(read_only=True)
     ).value
     buffer = Buffer()
-    listener = TransformListener(buffer, node)
+    # Retain the listener and subscriptions until the readiness loop exits.
+    _listener = TransformListener(buffer, node)
     limits = safety_defaults()
     scans = ScanReadiness(limits["scan_timeout_s"])
     estimate = EstimateReadiness() if require_amcl else None
-    subscription = node.create_subscription(
+    _scan_subscription = node.create_subscription(
         LaserScan,
         "/scan",
         lambda m: scans.receive(m, node.get_clock().now().nanoseconds, time.monotonic()),
         qos_profile_sensor_data,
     )
     if estimate is not None:
-        estimate_subscription = node.create_subscription(
-            DiagnosticArray, "amcl_estimate_contract",
-            lambda message: estimate.receive(message, time.monotonic()), 10,
+        _estimate_subscription = node.create_subscription(
+            DiagnosticArray,
+            "amcl_estimate_contract",
+            lambda message: estimate.receive(message, time.monotonic()),
+            10,
         )
 
     def exact_tf_ready(scan):
@@ -198,8 +208,9 @@ def main():
     )
     while rclpy.ok() and (timeout <= 0 or time.monotonic() - start < timeout):
         rclpy.spin_once(node, timeout_sec=0.05)
-        if ((estimate is None or estimate.poll(time.monotonic())) and
-            scans.poll(node.get_clock().now().nanoseconds, time.monotonic(), exact_tf_ready)):
+        if (estimate is None or estimate.poll(time.monotonic())) and scans.poll(
+            node.get_clock().now().nanoseconds, time.monotonic(), exact_tf_ready
+        ):
             ready = True
             break
     node.destroy_node()

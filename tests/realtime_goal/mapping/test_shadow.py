@@ -1,8 +1,7 @@
 import unittest
-import math
 import dataclasses
 import numpy as np
-from duojin02_slam_tools.local_submap import RawObservation, RigidSubmapBuilder, RigidSubmap, FrozenScan, BudgetedUpdateQueue, AcceptedUpdate, ScanSubmapObservation, transform, relative
+from duojin02_slam_tools.local_submap import RawObservation, RigidSubmapBuilder, RigidSubmap, FrozenScan, BudgetedUpdateQueue, AcceptedUpdate, ScanSubmapObservation, transform
 from duojin02_slam_tools.continuous_geometry import Surface, residual_jacobian, refine_shadow
 
 

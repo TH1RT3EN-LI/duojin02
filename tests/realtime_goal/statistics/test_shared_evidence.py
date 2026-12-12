@@ -1,5 +1,4 @@
 """Independent closed forms and dense Gaussian checks for the E4 shadow operator."""
-import json
 import math
 from pathlib import Path
 import sys

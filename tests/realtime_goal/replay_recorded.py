@@ -352,7 +352,6 @@ def main():
             # Wait for first-use distance-field construction and the first estimate
             # with complete odometry support to prevent unequal CPU/CUDA startup drops.
             first_index = next(i for i,row in enumerate(records) if row[0]=='/scan')
-            first_scan = deserialize_message(records[first_index][2], LaserScan)
             first_ns = source_by_index[first_index]['reference_stamp_ns']
             prepublished = set()
             pre_roll_end = source_by_index[first_index]['last_beam_stamp_ns'] + 100000000

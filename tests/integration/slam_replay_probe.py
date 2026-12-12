@@ -113,7 +113,6 @@ def make_bag(path):
                 distances.append((4 if dy > 0 else -2) / dy)
             scan.ranges.append(min(distances))
         write("/scan", scan, seconds)
-    del writer
 
 
 def reload_graph(prefix, root, launch_file=None):
