@@ -1,3 +1,12 @@
+# File:        local_submap.py
+# Description: Build rigid local submaps for independent scan matching analysis.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """
 Opt-in rigid local-map shadow model; no production global optimizer change.
 

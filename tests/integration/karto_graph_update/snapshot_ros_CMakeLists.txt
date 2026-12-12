@@ -1,3 +1,12 @@
+# File:        snapshot_ros_CMakeLists.txt
+# Description: Build the ROS integration probe for saving and loading map snapshots.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.16)
 project(snapshot_ros_probe LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)

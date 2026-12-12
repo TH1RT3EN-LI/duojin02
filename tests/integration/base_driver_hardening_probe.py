@@ -1,3 +1,12 @@
+# File:        base_driver_hardening_probe.py
+# Description: Compare chassis driver binaries on paired virtual serial ports.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Paired real-node PTY regression; simulated clock controls only test timestamps."""
 import argparse
 import hashlib

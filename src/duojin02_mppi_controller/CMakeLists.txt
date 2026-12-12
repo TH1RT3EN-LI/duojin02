@@ -1,3 +1,14 @@
+# File:        CMakeLists.txt
+# Description: Build MPPI controller plugins, trajectory critics, and the optional CUDA backend.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 cmake_minimum_required(VERSION 3.18)
 project(duojin02_mppi_controller LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)

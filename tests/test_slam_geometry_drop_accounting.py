@@ -1,3 +1,12 @@
+# File:        test_slam_geometry_drop_accounting.py
+# Description: Reconcile rejected scans with offline playback and queue counts.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from pathlib import Path
 import sys
 

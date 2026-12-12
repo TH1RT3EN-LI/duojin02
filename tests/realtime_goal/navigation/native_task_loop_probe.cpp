@@ -1,3 +1,14 @@
+/*
+ * File:        native_task_loop_probe.cpp
+ * Description: Exercise the native controller and goal checker against a simulated plant.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Actual current controller + actual StableStoppedGoalChecker; declared synthetic
 // plant/truth only. No ROS Action, hardware, external smoother/mux/guard or Gazebo.
 #include "duojin02_navigation/stable_goal_checker.hpp"

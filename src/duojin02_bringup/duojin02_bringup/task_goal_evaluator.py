@@ -1,3 +1,12 @@
+# File:        task_goal_evaluator.py
+# Description: Evaluate navigation tasks against the original goals using fixed registration.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Frozen-registration task evaluator; no per-task alignment or target fitting.
 
 Input protocol: registration {id,map_to_truth:[x,y,yaw],frozen_at_ns,evidence},

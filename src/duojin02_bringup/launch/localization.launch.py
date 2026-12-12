@@ -1,3 +1,12 @@
+# File:        localization.launch.py
+# Description: Start fixed-map localization with the selected AMCL observation backend.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Fixed-map localization using the source-pinned CUDA-capable AMCL node."""
 import os
 from pathlib import Path

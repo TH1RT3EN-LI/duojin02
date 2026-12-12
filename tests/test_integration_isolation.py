@@ -1,3 +1,12 @@
+# File:        test_integration_isolation.py
+# Description: Check that integration subprocesses inherit the reserved ROS domain.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import ast
 import importlib.util
 import json

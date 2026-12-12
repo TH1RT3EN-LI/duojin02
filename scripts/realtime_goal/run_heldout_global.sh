@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_heldout_global.sh
+# Description: Run held-out global localization in a fresh process without a pose prior.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 # Isolated new-process held-out global relocalization, no pose prior or GT read.
 set -eo pipefail
 prefix="${1:?isolated install prefix}"

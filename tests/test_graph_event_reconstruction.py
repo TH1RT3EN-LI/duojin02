@@ -1,3 +1,12 @@
+# File:        test_graph_event_reconstruction.py
+# Description: Check detection of missing or inconsistent graph optimization events.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Independent objective/geometry audit must reject plausible incomplete event streams."""
 import gzip
 import importlib.util

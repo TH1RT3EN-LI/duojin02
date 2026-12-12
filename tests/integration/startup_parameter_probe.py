@@ -1,3 +1,12 @@
+# File:        startup_parameter_probe.py
+# Description: Check startup parameter validation in the velocity guard and chassis driver.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import argparse
 from array import array
 import hashlib

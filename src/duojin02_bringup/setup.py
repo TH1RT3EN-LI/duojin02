@@ -1,3 +1,12 @@
+# File:        setup.py
+# Description: Package the launch files, configuration, and bringup utilities for ROS 2.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from setuptools import setup
 import os
 from glob import glob

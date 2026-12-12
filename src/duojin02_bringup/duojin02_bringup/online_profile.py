@@ -1,3 +1,12 @@
+# File:        online_profile.py
+# Description: Derive navigation parameters for operation with a live SLAM map.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import copy
 import hashlib
 import os

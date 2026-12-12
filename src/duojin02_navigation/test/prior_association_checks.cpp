@@ -1,3 +1,14 @@
+/*
+ * File:        prior_association_checks.cpp
+ * Description: Check reuse and invalidation of prior map associations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/guard_query.hpp"
 #include "duojin02_navigation/prior_association_cache.hpp"
 #include <cassert>

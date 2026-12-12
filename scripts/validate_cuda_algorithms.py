@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        validate_cuda_algorithms.py
+# Description: Build and validate the local CUDA implementations of MPPI and AMCL.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Build and validate the installed local MPPI/AMCL CUDA implementation in Docker."""
 from __future__ import annotations
 

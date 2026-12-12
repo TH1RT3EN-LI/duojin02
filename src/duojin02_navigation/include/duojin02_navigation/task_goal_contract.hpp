@@ -1,3 +1,14 @@
+/*
+ * File:        task_goal_contract.hpp
+ * Description: Track requested goal coordinates through navigation frame transforms.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <cmath>

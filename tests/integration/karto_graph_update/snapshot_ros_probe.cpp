@@ -1,3 +1,14 @@
+/*
+ * File:        snapshot_ros_probe.cpp
+ * Description: Test snapshot services under graph, serialization, and diagnostic failures.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <filesystem>
 #include <fstream>
 #include <cmath>

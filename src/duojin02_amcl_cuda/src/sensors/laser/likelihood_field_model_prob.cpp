@@ -1,4 +1,17 @@
 /*
+ * File:        likelihood_field_model_prob.cpp
+ * Description: Combine probabilistic laser likelihoods and apply beam skipping.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
+/*
  *  Player - One Hell of a Robot Server
  *  Copyright (C) 2000  Brian Gerkey   &  Kasper Stoy
  *                      gerkey@usc.edu    kaspers@robotics.usc.edu

@@ -1,3 +1,14 @@
+/*
+ * File:        goal_settling_checks.cpp
+ * Description: Verify the stop duration and reset behavior of the goal checker.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/stable_goal_checker.hpp"
 #include <cassert>
 #include <chrono>

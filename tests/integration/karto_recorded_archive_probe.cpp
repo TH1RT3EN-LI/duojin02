@@ -1,3 +1,14 @@
+/*
+ * File:        karto_recorded_archive_probe.cpp
+ * Description: Verify that Karto scan data survives archive serialization and reload.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Audit every persisted real scan through instrumented native lookup and clone.
 #include <karto_sdk/Mapper.h>
 #include <cmath>

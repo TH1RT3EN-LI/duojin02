@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_regression_native.sh
+# Description: Compile and run native scan matching regression checks.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 root=${ROOT:-/work}
 out=${1:?fresh output directory}

@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        export_calibration_capture.py
+# Description: Index residuals from scan matching for independent calibration.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Index E3 shadow residuals for independent repeat/surface calibration.
 
 No noise parameters are fitted: these residuals used fitted poses/associations,

@@ -1,3 +1,14 @@
+/*
+ * File:        geometry_checks.cpp
+ * Description: Check scan timing, motion compensation, and the classification of laser returns.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <cmath>
 #include <iostream>
 #include <limits>

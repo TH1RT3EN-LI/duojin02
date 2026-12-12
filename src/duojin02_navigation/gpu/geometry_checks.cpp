@@ -1,3 +1,14 @@
+/*
+ * File:        geometry_checks.cpp
+ * Description: Verify CPU and GPU geometry queries against reference results.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/gpu_geometry.hpp"
 #include "duojin02_navigation/tracking.hpp"
 #include <cassert>

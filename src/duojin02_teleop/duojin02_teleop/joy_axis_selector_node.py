@@ -1,3 +1,12 @@
+# File:        joy_axis_selector_node.py
+# Description: Select joystick axes for the active teleoperation mode.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import rclpy
 from rclpy.node import Node
 from rcl_interfaces.msg import ParameterDescriptor

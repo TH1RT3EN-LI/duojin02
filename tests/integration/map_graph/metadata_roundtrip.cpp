@@ -1,3 +1,14 @@
+/*
+ * File:        metadata_roundtrip.cpp
+ * Description: Verify pose graph metadata survives serialization and reload.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <karto_sdk/Mapper.h>
 #include <nav2_map_server/map_io.hpp>
 #include <yaml-cpp/yaml.h>

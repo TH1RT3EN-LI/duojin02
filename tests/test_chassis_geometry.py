@@ -1,3 +1,12 @@
+# File:        test_chassis_geometry.py
+# Description: Check robot joints, geometry, and mesh assets against chassis measurements.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import json
 import math

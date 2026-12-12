@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        export_scan_geometry_fixture.py
+# Description: Export a recorded laser scan and nearby transforms as a geometry fixture.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Export one real source scan and nearby original TF samples, without GT."""
 import argparse
 import hashlib

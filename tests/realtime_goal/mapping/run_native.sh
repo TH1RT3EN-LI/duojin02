@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_native.sh
+# Description: Build and run the native mapping evaluation probes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 root=/work
 out=$root/output/$(basename "$(cat /tmp/duojin02-implementation-output 2>/dev/null || echo output/lilocbench-realtime-goal-implementation-20261019-212448)")/mapping/E2

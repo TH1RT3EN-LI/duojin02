@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# File:        guard_tf_probe.py
+# Description: Test guard behavior when transforms are missing, delayed, or stale.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 
 import json, os, time, sys, math

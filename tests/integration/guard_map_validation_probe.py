@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        guard_map_validation_probe.py
+# Description: Verify that invalid grids stop motion and valid grids permit recovery.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Require zero output for invalid grids and recovery on the original valid grid."""
 
 import argparse

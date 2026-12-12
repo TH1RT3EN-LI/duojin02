@@ -1,3 +1,14 @@
+/*
+ * File:        path_cleanup.hpp
+ * Description: Select path poses that remove repeated loops.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/sweep.hpp"

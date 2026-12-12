@@ -1,3 +1,12 @@
+# File:        map_save_service_probe.py
+# Description: Check map saving, response identity, and error propagation through ROS services.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import json
 import subprocess

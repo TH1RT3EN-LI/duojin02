@@ -1,3 +1,14 @@
+# File:        CMakeLists.txt
+# Description: Build the serial lidar driver, ROS node, and packet handling tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 cmake_minimum_required(VERSION 3.8)
 project(lslidar_driver VERSION 5.1.3)
 set(CMAKE_CXX_STANDARD 17)

@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        acquisition_executor.hpp
+ * Description: Coordinate global pose acquisition and track motion until particle filter handoff.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #ifndef NAV2_AMCL__ACQUISITION_EXECUTOR_HPP_
 #define NAV2_AMCL__ACQUISITION_EXECUTOR_HPP_
 

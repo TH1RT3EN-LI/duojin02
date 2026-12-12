@@ -1,4 +1,17 @@
 /*
+ * File:        eig3.c
+ * Description: Compute eigenvalues and eigenvectors of symmetric three-dimensional matrices.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
+/*
  *  Player - One Hell of a Robot Server
  *  Copyright (C) 2000  Brian Gerkey   &  Kasper Stoy
  *                      gerkey@usc.edu    kaspers@robotics.usc.edu

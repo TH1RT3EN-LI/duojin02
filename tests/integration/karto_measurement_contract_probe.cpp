@@ -1,3 +1,14 @@
+/*
+ * File:        karto_measurement_contract_probe.cpp
+ * Description: Check laser return semantics and ray insertion into the Karto grid.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Link this against instrumented production Karto.cpp and Mapper.cpp, not a witness formula.
 #include <cmath>
 #include <iostream>

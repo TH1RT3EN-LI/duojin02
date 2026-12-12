@@ -1,3 +1,12 @@
+# File:        test_preparation.py
+# Description: Check that SLAM preparation applies only the explicitly ordered patches.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import importlib.util
 import json
 from pathlib import Path

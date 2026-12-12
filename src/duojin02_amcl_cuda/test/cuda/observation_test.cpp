@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        observation_test.cpp
+ * Description: Compare laser observation scores across available computing backends.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #include "nav2_amcl/sensors/laser/laser.hpp"
 #include <algorithm>
 #include <chrono>

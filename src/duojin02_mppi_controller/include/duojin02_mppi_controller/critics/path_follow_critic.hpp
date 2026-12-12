@@ -1,3 +1,16 @@
+/*
+ * File:        path_follow_critic.hpp
+ * Description: Declare the critic for progress toward a point on the path.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright (c) 2022 Samsung Research America, @artofnothingness Alexey Budyakov
 // Copyright (c) 2023 Open Navigation LLC
 //

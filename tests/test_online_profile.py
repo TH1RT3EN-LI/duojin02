@@ -1,3 +1,12 @@
+# File:        test_online_profile.py
+# Description: Verify live mapping settings preserve the fixed-map navigation defaults.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import copy
 import importlib.util
 import json

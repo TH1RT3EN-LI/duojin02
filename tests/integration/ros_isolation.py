@@ -1,3 +1,12 @@
+# File:        ros_isolation.py
+# Description: Reserve a local ROS domain and isolate integration test processes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import fcntl
 import os
 from pathlib import Path

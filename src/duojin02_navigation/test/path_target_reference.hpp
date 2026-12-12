@@ -1,3 +1,14 @@
+/*
+ * File:        path_target_reference.hpp
+ * Description: Provide a reference implementation for path target tests.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 #include <nav_msgs/msg/path.hpp>
 #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>

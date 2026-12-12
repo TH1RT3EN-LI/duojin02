@@ -1,3 +1,12 @@
+# File:        test_slam_backend_preparation.py
+# Description: Verify SLAM source preparation, patch checksums, and cache repair.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import importlib.util
 import io

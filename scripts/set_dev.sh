@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# File:        set_dev.sh
+# Description: Create a persistent udev device link for the selected hardware.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 set -euo pipefail
 

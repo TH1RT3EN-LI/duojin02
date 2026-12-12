@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        cuda_install_provenance.py
+# Description: Record source hashes and verify installed packages against their build inputs.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Record/check project package inputs and the selected patched SLAM manifests."""
 import argparse
 import hashlib

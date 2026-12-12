@@ -1,3 +1,14 @@
+/*
+ * File:        precise_lattice.cpp
+ * Description: Plan collision-checked paths with a lattice of motion primitives.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/planner_checks.hpp"
 #include "duojin02_navigation/finite_heading.hpp"
 #include "duojin02_navigation/path_cleanup.hpp"

@@ -1,3 +1,14 @@
+/*
+ * File:        capture_native.cpp
+ * Description: Measure the overhead of capturing native scan matching diagnostics.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #define main archived_main
 #include "native_probe.cpp"
 #undef main

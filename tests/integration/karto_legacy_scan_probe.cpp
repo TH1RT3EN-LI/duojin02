@@ -1,3 +1,14 @@
+/*
+ * File:        karto_legacy_scan_probe.cpp
+ * Description: Verify compatibility with legacy Karto scan representations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Compile writer against the frozen Karto v0 header/library and reader against the current version.
 #include <fstream>
 #include <iostream>

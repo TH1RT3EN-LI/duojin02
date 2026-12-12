@@ -1,3 +1,16 @@
+/*
+ * File:        portable_utils.hpp
+ * Description: Provide portable implementations of platform-dependent math utilities.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright (c) Samsung Research America
 //
 // Licensed under the Apache License, Version 2.0 (the "License");

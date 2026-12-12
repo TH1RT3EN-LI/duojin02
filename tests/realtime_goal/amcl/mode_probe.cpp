@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        mode_probe.cpp
+ * Description: Check particle modes, periodic headings, and random state preservation.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #define main legacyProbeMain
 #include "legacy_probe.cpp"
 #undef main

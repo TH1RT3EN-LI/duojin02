@@ -1,3 +1,12 @@
+# File:        velocity_guard_probe.py
+# Description: Exercise the compiled velocity guard under simulated sensor faults.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Exercise the compiled safety node with sensor faults; no physical devices."""
 
 import json

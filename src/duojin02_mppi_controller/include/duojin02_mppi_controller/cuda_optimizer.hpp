@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: Apache-2.0
+/*
+ * File:        cuda_optimizer.hpp
+ * Description: Define MPPI buffers, settings, and the CUDA optimizer interface.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include <cstddef>
 #include <cstdint>

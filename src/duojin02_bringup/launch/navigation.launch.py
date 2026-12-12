@@ -1,3 +1,12 @@
+# File:        navigation.launch.py
+# Description: Start localization and navigation on a saved map.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from ament_index_python.packages import get_package_share_directory

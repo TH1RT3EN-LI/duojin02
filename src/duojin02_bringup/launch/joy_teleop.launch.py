@@ -1,3 +1,12 @@
+# File:        joy_teleop.launch.py
+# Description: Launch the joystick input and teleoperation nodes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from ament_index_python.packages import get_package_share_directory

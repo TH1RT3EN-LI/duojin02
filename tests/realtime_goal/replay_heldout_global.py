@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        replay_heldout_global.py
+# Description: Replay held-out bags to test global localization without an initial pose.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Held-out full-bag global-relocalization stress with uniform free-map initialization.
 
 Never opens ground-truth data or reads/publishes a pose prior. Frozen known-map

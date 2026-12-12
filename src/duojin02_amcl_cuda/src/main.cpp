@@ -1,3 +1,16 @@
+/*
+ * File:        main.cpp
+ * Description: Start the AMCL localization node and process ROS callbacks.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright (c) 2018 Intel Corporation
 //
 // This library is free software; you can redistribute it and/or

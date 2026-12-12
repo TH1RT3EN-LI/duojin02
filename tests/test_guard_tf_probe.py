@@ -1,3 +1,12 @@
+# File:        test_guard_tf_probe.py
+# Description: Test transform fault ordering and recovery during scan replay.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import ast
 from pathlib import Path
 import time

@@ -1,3 +1,14 @@
+/*
+ * File:        velocity_limit_checks.cpp
+ * Description: Verify velocity bounds and scaling for omnidirectional motion.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/velocity_limits.hpp"
 #include <cassert>
 #include <iostream>

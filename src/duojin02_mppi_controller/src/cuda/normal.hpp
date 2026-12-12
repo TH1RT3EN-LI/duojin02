@@ -1,3 +1,14 @@
+/*
+ * File:        normal.hpp
+ * Description: Share counter-based Gaussian sampling between CPU and CUDA implementations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 #include <cmath>
 #include <cstdint>

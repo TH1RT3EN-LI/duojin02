@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        compare_replays.py
+# Description: Compare recorded trial results with a fixed planar registration.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Score completed current trials using the original frozen planar evaluator.
 
 Aligned ATE is a trajectory diagnostic. It is not an arbitrary-goal task result,

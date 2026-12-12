@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        source.sh
+# Description: Load the ROS runtime and select the active robot workspace.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 duojin02_source_environment() {
   local environment_root
   environment_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || return $?

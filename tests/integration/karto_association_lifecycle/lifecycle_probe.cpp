@@ -1,3 +1,14 @@
+/*
+ * File:        lifecycle_probe.cpp
+ * Description: Check Karto association state across graph operations and failures.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <math.h>
 #include <ceres/local_parameterization.h>
 #include <ceres/ceres.h>

@@ -1,3 +1,12 @@
+# File:        offline.py
+# Description: Reconstruct a map from a ROS bag and wait for SLAM processing to finish.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Reconstruct a map from a bag in an isolated ROS domain and wait for queue drain."""
 
 import argparse

@@ -1,3 +1,12 @@
+# File:        test_localization_readiness.py
+# Description: Test startup requirements for fresh scans, transforms, and AMCL estimates.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import sys
 from pathlib import Path

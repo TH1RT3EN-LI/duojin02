@@ -1,3 +1,14 @@
+/*
+ * File:        geometry.cu
+ * Description: Evaluate footprint collisions and obstacle clearance for batches of poses.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "geometry_internal.hpp"
 #include <cuda_runtime.h>
 #include <cfloat>

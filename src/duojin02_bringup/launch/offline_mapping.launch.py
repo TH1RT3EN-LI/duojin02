@@ -1,3 +1,12 @@
+# File:        offline_mapping.launch.py
+# Description: Start mapping nodes and transform filtering for offline bag playback.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from ament_index_python.packages import get_package_share_directory

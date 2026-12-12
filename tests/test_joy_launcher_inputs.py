@@ -1,3 +1,12 @@
+# File:        test_joy_launcher_inputs.py
+# Description: Test joystick holds, command dispatch, and duplicate input suppression.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from copy import deepcopy
 import math
 from pathlib import Path

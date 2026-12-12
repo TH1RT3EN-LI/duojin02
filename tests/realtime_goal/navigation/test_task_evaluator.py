@@ -1,3 +1,12 @@
+# File:        test_task_evaluator.py
+# Description: Check task evaluation against fixed registration and recorded samples.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import copy
 import importlib.util
 import math

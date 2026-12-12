@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        observation_backend.hpp
+ * Description: Define the inputs and backend interface for scoring laser observations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #ifndef DUOJIN02_AMCL_OBSERVATION_BACKEND_HPP_
 #define DUOJIN02_AMCL_OBSERVATION_BACKEND_HPP_
 #include <cstddef>

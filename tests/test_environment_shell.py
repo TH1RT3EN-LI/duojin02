@@ -1,3 +1,12 @@
+# File:        test_environment_shell.py
+# Description: Check shell setup, overlay precedence, and runtime environment selection.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import os
 from pathlib import Path

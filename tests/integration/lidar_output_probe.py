@@ -1,3 +1,12 @@
+# File:        lidar_output_probe.py
+# Description: Feed synthetic lidar packets to the driver and validate published scan data.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import hashlib
 import math

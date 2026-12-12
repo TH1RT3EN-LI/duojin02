@@ -1,3 +1,14 @@
+/*
+ * File:        guard_input_validity_checks.cpp
+ * Description: Test velocity guard input validation at grid and numeric boundaries.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/guard_input_validity.hpp"
 #include <cassert>
 #include <iostream>

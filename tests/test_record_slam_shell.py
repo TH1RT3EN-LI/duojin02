@@ -1,3 +1,12 @@
+# File:        test_record_slam_shell.py
+# Description: Check SLAM recording metadata and refusal to overwrite existing captures.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 from pathlib import Path
 import signal

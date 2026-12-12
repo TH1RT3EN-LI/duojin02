@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_recorded.sh
+# Description: Run a recorded localization trial in an isolated ROS environment.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 # This script runs INSIDE an isolated ROS container with /work and frozen inputs.
 prefix="${1:?isolated install prefix}"; trial="${2:?new trial output}"; arm="${3:?T0D0 or T0D1}"

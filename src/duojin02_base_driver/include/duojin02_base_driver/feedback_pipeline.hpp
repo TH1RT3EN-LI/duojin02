@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: GPL-3.0-only
+/*
+ * File:        feedback_pipeline.hpp
+ * Description: Parse serial feedback frames and queue valid samples for processing.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 
 #include <algorithm>

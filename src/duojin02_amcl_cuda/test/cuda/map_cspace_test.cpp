@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        map_cspace_test.cpp
+ * Description: Verify distance field values and bounds for synthetic occupancy maps.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 // Independent oracle: enumerate all occupied centers for every cell. This test
 // deliberately does not use separable transforms or a parabola envelope.
 #include "nav2_amcl/map/map.hpp"

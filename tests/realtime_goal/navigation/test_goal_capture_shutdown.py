@@ -1,3 +1,12 @@
+# File:        test_goal_capture_shutdown.py
+# Description: Test goal recorder shutdown and cleanup with simulated ROS objects.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Exercise production main cleanup using fake ROS node plumbing, no DDS or motion."""
 import importlib.util
 import os

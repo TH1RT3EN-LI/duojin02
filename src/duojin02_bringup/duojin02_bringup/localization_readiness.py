@@ -1,3 +1,12 @@
+# File:        localization_readiness.py
+# Description: Wait for current scans, matching transforms, and a valid localization estimate.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import time
 

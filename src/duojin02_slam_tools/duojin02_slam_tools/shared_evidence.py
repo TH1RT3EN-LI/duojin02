@@ -1,3 +1,12 @@
+# File:        shared_evidence.py
+# Description: Model correlations between measurements in a joint Gaussian distribution.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """
 Experimental joint Gaussian evidence model; never called by the production PF.
 

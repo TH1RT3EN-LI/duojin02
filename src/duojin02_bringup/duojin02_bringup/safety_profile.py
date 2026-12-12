@@ -1,3 +1,12 @@
+# File:        safety_profile.py
+# Description: Load motion safety defaults and construct command multiplexer parameters.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from pathlib import Path
 
 import yaml

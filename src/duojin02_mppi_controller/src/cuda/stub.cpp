@@ -1,3 +1,14 @@
+/*
+ * File:        stub.cpp
+ * Description: Report CUDA unavailability in CPU-only MPPI builds.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_mppi_controller/cuda_optimizer.hpp"
 namespace duojin_mppi {
 struct CudaOptimizerCore::Impl {OptimizerStatistics stats;std::string device{"built without CUDA"};};

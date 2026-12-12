@@ -1,3 +1,14 @@
+<!--
+  File:        navigate_through_poses.xml
+  Description: Plan and follow a route through multiple goals and restart on goal updates.
+
+  Author:      litianshun
+  Email:       litianshun.cn@gmail.com
+  Copyright:   Copyright (c) 2026 litianshun
+
+  All rights reserved.
+-->
+
 <root main_tree_to_execute="MainTree">
   <BehaviorTree ID="MainTree">
     <RestartOnGoalUpdate goals="{goals}">

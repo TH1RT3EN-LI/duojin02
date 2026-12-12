@@ -1,3 +1,12 @@
+# File:        localization_monitor_probe.py
+# Description: Exercise the localization monitor with controlled map and sensor messages.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import argparse
 import json
 import os

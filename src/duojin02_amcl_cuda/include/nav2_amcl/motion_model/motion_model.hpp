@@ -1,3 +1,16 @@
+/*
+ * File:        motion_model.hpp
+ * Description: Define the interface for propagating AMCL particles with odometry.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright (c) 2018 Intel Corporation
 //
 // This library is free software; you can redistribute it and/or

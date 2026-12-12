@@ -1,3 +1,12 @@
+# File:        lattice.py
+# Description: Scale motion primitives to match the navigation map resolution.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import copy
 import hashlib
 import json

@@ -1,3 +1,14 @@
+/*
+ * File:        geometry_internal.hpp
+ * Description: Define the spatial grid, pose batches, and device geometry executor.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/gpu_geometry.hpp"

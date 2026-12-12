@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        build_image.sh
+# Description: Assemble Docker build options and create the hardware development image.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 hardware_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 build_options=()

@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build the CUDA MPPI plugin integration test for Nav2.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.18)
 project(duojin02_cuda_core_probe)
 set(CMAKE_CXX_STANDARD 17)

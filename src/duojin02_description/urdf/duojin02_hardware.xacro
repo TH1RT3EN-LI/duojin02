@@ -1,4 +1,15 @@
 <?xml version="1.0"?>
+<!--
+  File:        duojin02_hardware.xacro
+  Description: Define the chassis, wheels, sensor links, and joints for the hardware model.
+
+  Author:      litianshun
+  Email:       litianshun.cn@gmail.com
+  Copyright:   Copyright (c) 2026 litianshun
+
+  All rights reserved.
+-->
+
 <robot name="duojin02_hardware" xmlns:xacro="http://ros.org/wiki/xacro">
   <xacro:include filename="chassis_geometry.xacro" />
 

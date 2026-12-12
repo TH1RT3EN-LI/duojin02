@@ -1,3 +1,12 @@
+# File:        render_chassis_preview.py
+# Description: Render a preview of the chassis from the exported geometry.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import bpy
 import json
 from pathlib import Path

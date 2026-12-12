@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: Apache-2.0
+/*
+ * File:        optimizer.cu
+ * Description: Sample, integrate, score, and update MPPI control sequences on the GPU.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: Apache-2.0
 #include "duojin02_mppi_controller/cuda_optimizer.hpp"
 #include "normal.hpp"
 #include <cuda_runtime.h>

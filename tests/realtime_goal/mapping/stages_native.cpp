@@ -1,3 +1,14 @@
+/*
+ * File:        stages_native.cpp
+ * Description: Summarize archived scan matching attempts while preserving original decisions.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #define main archived_main
 #include "native_probe.cpp"
 #undef main

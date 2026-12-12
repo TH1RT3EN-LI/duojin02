@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_native.sh
+# Description: Compile and run the native Karto association lifecycle checks.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 source_tree="$repo/.cache/slam_backend/src/slam_toolbox"

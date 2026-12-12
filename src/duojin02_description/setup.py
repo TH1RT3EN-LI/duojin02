@@ -1,3 +1,12 @@
+# File:        setup.py
+# Description: Install the robot description package, Xacro models, and chassis meshes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from setuptools import setup
 from glob import glob
 import os

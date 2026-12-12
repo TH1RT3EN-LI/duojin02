@@ -1,3 +1,14 @@
+/*
+ * File:        path_target_checks.cpp
+ * Description: Compare path target selection with reference calculations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/path_target.hpp"
 #include "path_target_reference.hpp"
 #include <cassert>

@@ -1,3 +1,14 @@
+/*
+ * File:        guard_query.hpp
+ * Description: Index obstacle points for local velocity guard queries.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/sweep.hpp"

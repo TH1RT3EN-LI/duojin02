@@ -1,3 +1,14 @@
+/*
+ * File:        coordinator_probe.cpp
+ * Description: Exercise graph update coordination, commit decisions, and recovery from errors.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <cmath>
 #include <limits>
 #include <memory>

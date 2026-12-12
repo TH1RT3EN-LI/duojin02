@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        install_dependencies.sh
+# Description: Install the system and ROS dependencies required by the hardware workspace.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 dependency_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source /etc/os-release

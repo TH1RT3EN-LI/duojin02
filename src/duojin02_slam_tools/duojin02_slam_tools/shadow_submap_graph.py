@@ -1,3 +1,12 @@
+# File:        shadow_submap_graph.py
+# Description: Optimize a separate graph of scan poses and rigid submaps for analysis.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """
 Opt-in dense scan-to-rigid-submap graph; never part of default SLAM or PF.
 

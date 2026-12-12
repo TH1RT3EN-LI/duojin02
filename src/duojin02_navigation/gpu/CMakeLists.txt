@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build the geometry library with CPU support and optional CUDA kernels.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.18)
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
   project(duojin02_geometry LANGUAGES CXX)

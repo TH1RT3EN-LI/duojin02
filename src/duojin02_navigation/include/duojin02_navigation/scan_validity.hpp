@@ -1,3 +1,14 @@
+/*
+ * File:        scan_validity.hpp
+ * Description: Validate laser scan metadata, timing, and recovery order.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <algorithm>

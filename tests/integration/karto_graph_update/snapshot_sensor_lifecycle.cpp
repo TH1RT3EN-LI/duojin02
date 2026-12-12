@@ -1,3 +1,14 @@
+/*
+ * File:        snapshot_sensor_lifecycle.cpp
+ * Description: Check sensor registration and lifetime when restoring snapshot state.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <karto_sdk/Karto.h>
 #include <filesystem>
 #include <fstream>

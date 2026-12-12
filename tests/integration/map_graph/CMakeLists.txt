@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build map graph diagnostics, metadata, and transaction probes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.16)
 project(drift_map_graph_probes LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)

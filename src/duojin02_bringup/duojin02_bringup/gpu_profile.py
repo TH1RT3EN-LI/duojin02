@@ -1,3 +1,12 @@
+# File:        gpu_profile.py
+# Description: Resolve GPU launch options and select localization and navigation backends.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from pathlib import Path
 
 import yaml

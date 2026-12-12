@@ -1,3 +1,14 @@
+/*
+ * File:        geometry_checks.cpp
+ * Description: Check footprint geometry and collision detection along motion sweeps.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/sweep.hpp"
 #include <cassert>
 #include <iostream>

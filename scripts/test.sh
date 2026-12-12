@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        test.sh
+# Description: Dispatch the requested test suites locally or inside Docker.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 hardware_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -eq 1 && ( "$1" == "--help" || "$1" == "-h" ) ]]; then

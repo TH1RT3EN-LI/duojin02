@@ -1,3 +1,14 @@
+/*
+ * File:        karto_prepared_v1_writer.cpp
+ * Description: Write a version-one prepared scan archive for compatibility tests.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Fixture generator: compile against the pre-repair installed archive-v1 backend.
 #include <fstream>
 #include <karto_sdk/Karto.h>

@@ -1,3 +1,12 @@
+# File:        localization_monitor.py
+# Description: Monitor localization quality from live pose estimates and laser observations.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from dataclasses import fields
 import hashlib
 import json

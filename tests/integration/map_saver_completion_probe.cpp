@@ -1,3 +1,14 @@
+/*
+ * File:        map_saver_completion_probe.cpp
+ * Description: Verify completion reporting by the native map saver.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <chrono>
 #include <iostream>
 #include <memory>

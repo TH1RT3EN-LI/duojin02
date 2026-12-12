@@ -1,3 +1,14 @@
+/*
+ * File:        reference_reparameterization.cpp
+ * Description: Compare graph residuals under changes of pose reference.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Exercise the actual Ceres residual under a change of scan reference frame.
 // This is a first-order covariance identity, not an exact nonlinear cost identity.
 #include <Eigen/Core>

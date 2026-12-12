@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_native_task_loop.py
+# Description: Build and execute the native navigation task loop with a simulated plant.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Compile/run actual current native controller/checker with declared plant only."""
 import argparse
 import hashlib

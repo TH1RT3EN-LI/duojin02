@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        update_chassis_model.py
+# Description: Measure the CAD assembly and export the chassis meshes and geometry parameters.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Measure the reviewed Pack-and-Go tessellation and export hardware geometry.
 
 Offline requirements: numpy, scipy, trimesh and Pillow. No simulator is needed.

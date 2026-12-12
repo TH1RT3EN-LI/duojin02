@@ -1,3 +1,14 @@
+/*
+ * File:        normal.cpp
+ * Description: Generate reproducible Gaussian control perturbations on the CPU.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_mppi_controller/cuda_optimizer.hpp"
 #include "normal.hpp"
 namespace duojin_mppi {

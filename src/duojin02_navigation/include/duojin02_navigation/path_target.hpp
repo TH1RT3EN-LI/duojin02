@@ -1,3 +1,14 @@
+/*
+ * File:        path_target.hpp
+ * Description: Choose a tracking target along the reference path.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <nav_msgs/msg/path.hpp>

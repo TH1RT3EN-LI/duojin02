@@ -1,3 +1,14 @@
+/*
+ * File:        tracking_checks.cpp
+ * Description: Check path tracking corrections and predicted braking trajectories.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/tracking.hpp"
 #include "duojin02_navigation/path_cleanup.hpp"
 #include <cassert>

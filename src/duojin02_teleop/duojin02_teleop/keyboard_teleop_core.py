@@ -1,3 +1,12 @@
+# File:        keyboard_teleop_core.py
+# Description: Convert keyboard events into smoothed velocity commands.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import threading
 import time

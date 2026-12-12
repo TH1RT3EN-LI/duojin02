@@ -1,3 +1,14 @@
+/*
+ * File:        scan_geometry_fixture.hpp
+ * Description: Load a recorded scan and its transform samples for geometry tests.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Small original-data component fixture. No ground truth is read or required.
 #ifndef DUOJIN02_TEST_SCAN_GEOMETRY_FIXTURE_HPP_
 #define DUOJIN02_TEST_SCAN_GEOMETRY_FIXTURE_HPP_

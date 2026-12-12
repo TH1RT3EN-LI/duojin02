@@ -1,3 +1,12 @@
+# File:        run_suites.py
+# Description: Select, isolate, and execute the project test suites.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Implementation of the single local test entry point, scripts/test.sh."""
 
 import argparse

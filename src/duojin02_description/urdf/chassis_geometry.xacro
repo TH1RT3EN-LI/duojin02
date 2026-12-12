@@ -1,4 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
+<!--
+  File:        chassis_geometry.xacro
+  Description: Define the measured chassis dimensions and sensor mounting coordinates.
+
+  Author:      litianshun
+  Email:       litianshun.cn@gmail.com
+  Copyright:   Copyright (c) 2026 litianshun
+
+  All rights reserved.
+-->
+
 <robot xmlns:xacro="http://ros.org/wiki/xacro" name="chassis_geometry">
   <!--Generated CAD geometry. See docs/chassis/measurements.json. Zero-heading status is recorded there; optical scan height and IMU still require hardware calibration.-->
   <xacro:property name="PI" value="3.14159265359" />

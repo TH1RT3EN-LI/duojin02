@@ -1,3 +1,12 @@
+# File:        save_map.launch.py
+# Description: Request a map snapshot and propagate the result to the launch process.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from launch import LaunchDescription
 from duojin02_bringup.middleware import middleware
 from launch.actions import DeclareLaunchArgument, RegisterEventHandler

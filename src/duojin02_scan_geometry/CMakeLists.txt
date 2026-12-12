@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build and export the shared scan geometry headers and their tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.16)
 project(duojin02_scan_geometry)
 find_package(ament_cmake REQUIRED)

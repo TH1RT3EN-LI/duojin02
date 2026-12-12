@@ -1,3 +1,12 @@
+# File:        navigation_probe_fixture.py
+# Description: Supply synthetic sensors and transforms for navigation integration tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import math
 import os

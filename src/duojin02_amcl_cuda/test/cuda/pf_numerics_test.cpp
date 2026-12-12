@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        pf_numerics_test.cpp
+ * Description: Check particle weight normalization and numerical edge cases.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #include "nav2_amcl/pf/pf.hpp"
 #include "nav2_amcl/pf/pf_kdtree.hpp"
 #include <cmath>

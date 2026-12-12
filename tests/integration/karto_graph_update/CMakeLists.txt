@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build the native Karto graph update coordinator tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.16)
 project(karto_graph_update LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)

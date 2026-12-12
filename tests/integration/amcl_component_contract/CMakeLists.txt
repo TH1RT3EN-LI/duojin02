@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build AMCL component checks from the particle filter, map, and sensor sources.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.24)
 project(amcl_component_contract LANGUAGES C CXX CUDA)
 set(CMAKE_CXX_STANDARD 17)

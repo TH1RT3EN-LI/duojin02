@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        prepare_slam_backend.py
+# Description: Verify the pinned upstream archives and apply the selected SLAM patches in order.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Fetch a verified Humble source revision and apply the reviewed project patch."""
 
 import argparse

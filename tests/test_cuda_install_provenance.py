@@ -1,3 +1,12 @@
+# File:        test_cuda_install_provenance.py
+# Description: Verify that stale and incomplete build manifests are rejected.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Reject stale or incomplete installation provenance without requiring ROS."""
 import json
 import os

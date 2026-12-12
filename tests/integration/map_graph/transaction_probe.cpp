@@ -1,3 +1,14 @@
+/*
+ * File:        transaction_probe.cpp
+ * Description: Exercise graph transactions with injected failures after state changes.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Native solver transaction fault injection. No testing branches/hooks enter production code.
 #include <math.h>
 #include <ceres/local_parameterization.h>

@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        dev.sh
+# Description: Start the development container with the selected device and display settings.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 
 IMAGE="${IMAGE:-duojin02:hardware-humble}"

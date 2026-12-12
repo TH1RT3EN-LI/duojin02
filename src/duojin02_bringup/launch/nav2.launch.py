@@ -1,3 +1,12 @@
+# File:        nav2.launch.py
+# Description: Configure and launch the Nav2 navigation servers.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 import yaml

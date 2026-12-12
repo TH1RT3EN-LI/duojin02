@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        estimate_reset_test.cpp
+ * Description: Verify estimate invalidation and reset behavior in the AMCL node.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #include "nav2_amcl/amcl_node.hpp"
 #include <cstdlib>
 #include <stdexcept>

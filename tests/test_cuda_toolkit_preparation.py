@@ -1,3 +1,12 @@
+# File:        test_cuda_toolkit_preparation.py
+# Description: Test the pinned CUDA toolkit downloads, checksums, and extraction rules.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import importlib.util
 import io

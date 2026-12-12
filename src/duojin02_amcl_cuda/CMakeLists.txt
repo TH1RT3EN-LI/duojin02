@@ -1,3 +1,14 @@
+# File:        CMakeLists.txt
+# Description: Build the AMCL node, motion plugins, and optional CUDA observation backend.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 cmake_minimum_required(VERSION 3.24)
 project(duojin02_amcl_cuda)
 

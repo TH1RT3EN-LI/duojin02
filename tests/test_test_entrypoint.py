@@ -1,3 +1,12 @@
+# File:        test_test_entrypoint.py
+# Description: Verify suite selection, Docker options, and test build arguments.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import importlib.util
 import json
 from pathlib import Path

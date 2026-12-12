@@ -1,3 +1,12 @@
+# File:        navigation_stack.py
+# Description: Assemble the launch actions for the navigation stack.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from launch_ros.actions import Node
 
 

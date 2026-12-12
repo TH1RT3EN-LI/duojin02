@@ -1,3 +1,14 @@
+/*
+ * File:        guard_query_checks.cpp
+ * Description: Verify local obstacle queries used by the velocity guard.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/guard_query.hpp"
 #include "duojin02_navigation/local_grid_snapshot.hpp"
 #include <cassert>

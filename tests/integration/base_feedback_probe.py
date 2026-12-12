@@ -1,3 +1,12 @@
+# File:        base_feedback_probe.py
+# Description: Feed synthetic serial frames to the chassis driver and inspect ROS feedback.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import os
 import signal

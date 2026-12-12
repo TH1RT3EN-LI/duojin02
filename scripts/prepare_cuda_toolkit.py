@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        prepare_cuda_toolkit.py
+# Description: Prepare the pinned NVIDIA compiler, runtime, and C++ headers.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Prepare the project's locked NVIDIA compiler, runtime and C++ headers locally."""
 import argparse
 from contextlib import ExitStack

@@ -1,3 +1,12 @@
+# File:        offline_producer_flow_probe.py
+# Description: Verify rosbag pause, resume, and message ordering with a slow consumer.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Real rosbag2 Pause/Resume/clock/order control with a deliberately slow FIFO.
 
 This is a transport fixture, not a localization estimator or LiLoc score.

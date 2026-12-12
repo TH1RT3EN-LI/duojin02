@@ -1,3 +1,12 @@
+# File:        test_shared_evidence.py
+# Description: Compare shared evidence calculations with independent Gaussian solutions.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Independent closed forms and dense Gaussian checks for the E4 shadow operator."""
 import math
 from pathlib import Path

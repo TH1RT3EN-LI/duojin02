@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        acquisition_motion_test.cpp
+ * Description: Check how AMCL accounts for motion during global pose acquisition.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #include "nav2_amcl/amcl_node.hpp"
 #include "nav2_amcl/motion_model/omni_motion_model.hpp"
 

@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        source_reviewed.sh
+# Description: Load the reviewed ROS environment for offline replay and analysis.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 # Source inside the Humble container. Starts no nodes and makes no hardware calls.
 duojin02_source_reviewed_release() {
   local task_root release_root native_prefix backend_prefix prior_colcon_prefix

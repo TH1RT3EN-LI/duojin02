@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_frozen_backend.py
+# Description: Freeze pose graph objectives and run bounded native solver comparisons.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Seal four actual warm-seed objectives, then exactly eight bounded native controls.
 
 No truth data is read. Profiles vary only four declared Ceres stopping fields.

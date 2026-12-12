@@ -1,3 +1,12 @@
+# File:        scan_contract.py
+# Description: Check that maps and incoming scans use compatible geometry and timing.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Fail closed when map and query use different scan geometry/time conventions."""
 
 import json

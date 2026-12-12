@@ -1,3 +1,12 @@
+# File:        localization_quality.py
+# Description: Evaluate pose confidence using laser returns and occupancy map evidence.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from bisect import bisect_left
 from dataclasses import dataclass
 import math

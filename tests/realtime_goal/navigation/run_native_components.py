@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_native_components.py
+# Description: Compile navigation components using recorded ROS Humble build options.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Build current native components using frozen existing Humble build flags.
 
 Invoke in the existing container: python3 /work/tests/.../run_native_components.py

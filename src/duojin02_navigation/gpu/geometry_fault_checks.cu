@@ -1,3 +1,14 @@
+/*
+ * File:        geometry_fault_checks.cu
+ * Description: Check how the CUDA geometry backend handles device failures.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/gpu_geometry.hpp"
 #include <cuda_runtime.h>
 #include <cassert>

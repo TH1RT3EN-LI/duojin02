@@ -1,3 +1,12 @@
+# File:        Dockerfile
+# Description: Build the ROS 2 Humble image and install the robot software and its dependencies.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 ARG ROS_BASE_IMAGE=ros:humble-ros-base-jammy
 ARG DEPENDENCIES_IMAGE=dependencies
 FROM ${ROS_BASE_IMAGE} AS package_manifests

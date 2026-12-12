@@ -1,3 +1,14 @@
+/*
+ * File:        cuda_mppi_core_plugin_probe.cpp
+ * Description: Exercise the installed MPPI controller plugin with a controlled costmap.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Actual installed MPPI public-call replay. No chassis driver is launched.
 #include <algorithm>
 #include <chrono>

@@ -1,3 +1,14 @@
+/*
+ * File:        guard_input_validity.hpp
+ * Description: Validate grid extents and input values before velocity guard processing.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/sweep.hpp"

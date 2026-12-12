@@ -1,3 +1,14 @@
+/*
+ * File:        extra_native.cpp
+ * Description: Check scan matcher behavior near angle wraparound and diagnostic boundaries.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #define main archived_main
 #include "native_probe.cpp"
 #undef main

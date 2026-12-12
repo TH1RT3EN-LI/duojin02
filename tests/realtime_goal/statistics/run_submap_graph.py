@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_submap_graph.py
+# Description: Evaluate a submap graph using recorded scan geometry and local candidates.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Run the opt-in graph on frozen real scan geometry and explicit local candidates.
 
 The old rejected/positive labels and local-mode-only status remain stress-input

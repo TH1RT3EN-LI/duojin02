@@ -1,3 +1,12 @@
+# File:        test_teleop_input_lifecycle.py
+# Description: Test keyboard input expiry, velocity publication, and shutdown behavior.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import importlib.util
 import math
 from pathlib import Path

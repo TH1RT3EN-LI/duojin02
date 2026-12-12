@@ -1,3 +1,14 @@
+/*
+ * File:        karto_deskew_probe.cpp
+ * Description: Trace motion-compensated laser rays through the Karto occupancy grid.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Production Karto integration: geometry must survive cache invalidation and binary reload.
 #include <cmath>
 #include <iostream>

@@ -1,3 +1,14 @@
+/*
+ * File:        native_probe.cpp
+ * Description: Compare native scan matching policies on fixed measurements.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <karto_sdk/Mapper.h>
 #include <nlohmann/json.hpp>
 #include <fstream>

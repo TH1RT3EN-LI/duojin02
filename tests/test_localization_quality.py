@@ -1,3 +1,12 @@
+# File:        test_localization_quality.py
+# Description: Check map agreement scores and localization confidence on synthetic scans.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import sys
 from pathlib import Path

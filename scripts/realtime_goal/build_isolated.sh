@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        build_isolated.sh
+# Description: Build an isolated set of ROS packages for repeatable replay tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 source_root="${1:?source root required}"
 output_root="${2:?empty output directory required}"

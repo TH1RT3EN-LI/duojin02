@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_shadow.py
+# Description: Evaluate local scan matching and submaps on recorded laser endpoints.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Execute frozen real endpoint E3 and E5 shadows; never writes historical input."""
 import argparse
 import dataclasses

@@ -1,3 +1,12 @@
+# File:        keyboard_teleop_defaults.py
+# Description: Define and validate keyboard teleoperation parameters.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 
 DEFAULT_CMD_VEL_TOPIC = "/cmd_vel_keyboard"

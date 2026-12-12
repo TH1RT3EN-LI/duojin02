@@ -1,3 +1,14 @@
+/*
+ * File:        precise_mppi_limit_checks.cpp
+ * Description: Verify controller speed limits and backend fallback behavior.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <cassert>
 #include <iostream>
 #include <nav2_controller/plugins/simple_goal_checker.hpp>

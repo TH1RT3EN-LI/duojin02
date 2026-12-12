@@ -1,3 +1,12 @@
+# File:        setup.py
+# Description: Package teleoperation nodes and their configuration for ROS 2.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from setuptools import setup
 import os
 

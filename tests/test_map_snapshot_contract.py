@@ -1,3 +1,12 @@
+# File:        test_map_snapshot_contract.py
+# Description: Check snapshot identity, file integrity, and scan geometry requirements.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 from pathlib import Path
 import sys

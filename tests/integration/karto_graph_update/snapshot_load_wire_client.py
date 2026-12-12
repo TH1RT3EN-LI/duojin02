@@ -1,3 +1,12 @@
+# File:        snapshot_load_wire_client.py
+# Description: Call the typed ROS snapshot loading service from a separate process.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Independent process for the real typed LoadSnapshot service fixture."""
 import json
 import sys

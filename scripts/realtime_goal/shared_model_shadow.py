@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        shared_model_shadow.py
+# Description: Evaluate shared measurement evidence without changing particle weights.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Evaluate explicit, provenance-bearing E4 experiment inputs, never PF weights.
 
 Input JSON declares state/geometry/linearization/physical shared variables,

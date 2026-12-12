@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        lidar_yaw_launch_probe.py
+# Description: Check the laser yaw transform from the base launch without starting hardware.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Verify the installed base launch publishes configured laser TF without hardware nodes."""
 import importlib.util
 import json

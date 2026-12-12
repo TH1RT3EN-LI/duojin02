@@ -1,3 +1,12 @@
+# File:        test_slam_process_cleanup.py
+# Description: Check offline process ownership, child termination, and exit status collection.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import ctypes
 import json
 import os

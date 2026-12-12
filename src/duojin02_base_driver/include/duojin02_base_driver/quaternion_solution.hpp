@@ -1,3 +1,14 @@
+/*
+ * File:        quaternion_solution.hpp
+ * Description: Declare the quaternion estimator for chassis orientation.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <cstdint>

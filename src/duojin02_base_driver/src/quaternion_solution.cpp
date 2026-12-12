@@ -1,3 +1,14 @@
+/*
+ * File:        quaternion_solution.cpp
+ * Description: Update the chassis orientation estimate from inertial measurements.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_base_driver/quaternion_solution.hpp"
 
 #include <cmath>

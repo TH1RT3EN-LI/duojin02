@@ -1,3 +1,14 @@
+/*
+ * File:        recovery_bt_checks.cpp
+ * Description: Exercise replanning and recovery behavior with simulated action servers.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <atomic>
 #include <cassert>
 #include <chrono>

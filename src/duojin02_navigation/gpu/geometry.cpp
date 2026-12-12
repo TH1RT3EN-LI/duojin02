@@ -1,3 +1,14 @@
+/*
+ * File:        geometry.cpp
+ * Description: Index obstacles and dispatch footprint queries to the selected backend.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "geometry_internal.hpp"
 #include "duojin02_navigation/tracking.hpp"
 #include <chrono>

@@ -1,3 +1,12 @@
+# File:        online_navigation.launch.py
+# Description: Launch navigation alongside online SLAM and apply the live map settings.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from duojin02_bringup.online_profile import OnlineParameters

@@ -1,3 +1,14 @@
+/*
+ * File:        task_goal_contract_checks.cpp
+ * Description: Verify goal identity and frame transformations across navigation stages.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/task_goal_contract.hpp"
 #include <cassert>
 #include <cmath>

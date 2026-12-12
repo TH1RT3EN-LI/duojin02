@@ -1,3 +1,14 @@
+# File:        CMakeLists.txt
+# Description: Build the laser sensor models and the selected observation backend.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 add_library(duojin02_amcl_sensors_lib SHARED
   laser/laser.cpp
   laser/beam_model.cpp

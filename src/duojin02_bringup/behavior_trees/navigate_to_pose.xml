@@ -1,3 +1,14 @@
+<!--
+  File:        navigate_to_pose.xml
+  Description: Plan and track a path to a single pose with periodic replanning.
+
+  Author:      litianshun
+  Email:       litianshun.cn@gmail.com
+  Copyright:   Copyright (c) 2026 litianshun
+
+  All rights reserved.
+-->
+
 <root main_tree_to_execute="MainTree">
   <BehaviorTree ID="MainTree">
     <RestartOnGoalUpdate goal="{goal}">

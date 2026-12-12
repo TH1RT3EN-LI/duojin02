@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        record_slam.sh
+# Description: Record a SLAM bag and its acquisition metadata in a new directory.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 hardware_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if [[ $# -ne 1 ]]; then

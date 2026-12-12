@@ -1,3 +1,14 @@
+/*
+ * File:        gpu_geometry_benchmark.cpp
+ * Description: Benchmark batched footprint queries across geometry backends and scenes.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/gpu_geometry.hpp"
 #include "duojin02_navigation/tracking.hpp"
 #include <algorithm>

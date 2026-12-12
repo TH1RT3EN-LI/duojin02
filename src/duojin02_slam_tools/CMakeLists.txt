@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Install the SLAM Python modules and command entry points and register lint checks.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.8)
 project(duojin02_slam_tools)
 

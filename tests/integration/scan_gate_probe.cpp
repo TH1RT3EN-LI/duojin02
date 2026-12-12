@@ -1,3 +1,14 @@
+/*
+ * File:        scan_gate_probe.cpp
+ * Description: Check SLAM scan admission and rejection through the native scan gate.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <cmath>
 #include <iostream>
 #include <memory>

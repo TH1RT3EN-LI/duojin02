@@ -1,3 +1,14 @@
+/*
+ * File:        laser_inversion_probe.cpp
+ * Description: Check laser orientation and beam ordering for an inverted sensor.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "slam_toolbox/laser_utils.hpp"
 #include <filesystem>
 #include <fstream>

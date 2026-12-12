@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        run_native.py
+# Description: Compile and run AMCL probes directly from the current filter and sensor sources.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Build actual PF/sensor sources into a new output directory; never uses installed libs."""
 import argparse, hashlib, json, os, pathlib, subprocess
 p=argparse.ArgumentParser(); p.add_argument('--source',type=pathlib.Path,required=True);p.add_argument('--output',type=pathlib.Path,required=True);p.add_argument('--cuda',action='store_true');p.add_argument('--probe',type=pathlib.Path,default=pathlib.Path(__file__).with_name('legacy_probe.cpp'));a=p.parse_args()

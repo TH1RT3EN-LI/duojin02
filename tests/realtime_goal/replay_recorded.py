@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        replay_recorded.py
+# Description: Replay recorded LILocBench inputs through AMCL for regression analysis.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Recorded LILocBench AMCL regression. Never opens ground-truth files.
 
 The historical formal C000 frozen map and its saved first graph pose form the

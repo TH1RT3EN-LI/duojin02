@@ -1,4 +1,17 @@
 /*
+ * File:        amcl_node.hpp
+ * Description: Declare the AMCL lifecycle node and its localization state.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
+/*
  *  Copyright (c) 2008, Willow Garage, Inc.
  *  All rights reserved.
  *

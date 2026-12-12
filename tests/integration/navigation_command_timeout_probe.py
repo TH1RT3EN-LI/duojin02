@@ -1,3 +1,12 @@
+# File:        navigation_command_timeout_probe.py
+# Description: Check navigation command expiry and the resulting velocity output.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import argparse
 import json
 import os

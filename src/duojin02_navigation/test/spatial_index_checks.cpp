@@ -1,3 +1,14 @@
+/*
+ * File:        spatial_index_checks.cpp
+ * Description: Compare spatial index queries with reference obstacle searches.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/guard_query.hpp"
 #include "spatial_index_reference.hpp"
 #include <cassert>

@@ -1,3 +1,16 @@
+/*
+ * File:        test_x10_driver.cpp
+ * Description: Test lidar packet decoding, parameter handling, and publication.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // SPDX-License-Identifier: Apache-2.0
 
 #include <gtest/gtest.h>

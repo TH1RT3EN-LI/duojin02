@@ -1,3 +1,13 @@
+/*
+ * File:        spatial_index_benchmark.cpp
+ * Description: Benchmark spatial obstacle queries against the reference index.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
 
 
 #include "duojin02_navigation/guard_query.hpp"

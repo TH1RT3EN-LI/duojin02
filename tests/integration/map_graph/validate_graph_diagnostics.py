@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        validate_graph_diagnostics.py
+# Description: Cross-check Ceres diagnostics against independently computed pose residuals.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Validate the native production Ceres event stream against coordinate residuals."""
 import json
 import math

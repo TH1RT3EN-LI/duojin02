@@ -1,3 +1,14 @@
+/*
+ * File:        finite_heading.hpp
+ * Description: Search a finite set of headings subject to collision and time limits.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/planner_checks.hpp"

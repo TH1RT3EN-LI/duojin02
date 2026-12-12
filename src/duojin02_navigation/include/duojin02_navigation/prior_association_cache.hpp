@@ -1,3 +1,14 @@
+/*
+ * File:        prior_association_cache.hpp
+ * Description: Cache obstacle associations with the prior map and invalidate stale entries.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/sweep.hpp"

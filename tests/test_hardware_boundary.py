@@ -1,3 +1,12 @@
+# File:        test_hardware_boundary.py
+# Description: Verify that the hardware packages and launch files exclude simulation inputs.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import ast
 import importlib.util
 import re

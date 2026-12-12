@@ -1,3 +1,16 @@
+/*
+ * File:        lsiosr.cpp
+ * Description: Manage the lidar serial port and transfer sensor data and commands.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright 2022 LeiShen Intelligent Authors.
 // SPDX-License-Identifier: Apache-2.0
 #include "lslidar_driver/lsiosr.hpp"

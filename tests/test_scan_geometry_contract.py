@@ -1,3 +1,12 @@
+# File:        test_scan_geometry_contract.py
+# Description: Test map and query compatibility for laser geometry and timing.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Map/query time and beam geometry may only be selected as a matching pair."""
 
 import json

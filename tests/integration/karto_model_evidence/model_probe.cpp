@@ -1,3 +1,14 @@
+/*
+ * File:        model_probe.cpp
+ * Description: Trace scan matching evidence into Karto graph constraints.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <karto_sdk/Mapper.h>
 #include <Eigen/Eigenvalues>
 #include <boost/archive/binary_iarchive.hpp>

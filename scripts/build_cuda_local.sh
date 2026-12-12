@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        build_cuda_local.sh
+# Description: Build and record the local CPU or CUDA navigation and localization packages.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 cuda_workspace="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$cuda_workspace/scripts/environment.sh"

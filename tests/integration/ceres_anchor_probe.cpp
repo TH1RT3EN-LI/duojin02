@@ -1,3 +1,13 @@
+/*
+ * File:        ceres_anchor_probe.cpp
+ * Description: Check how the Ceres solver anchors the pose graph during optimization.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
 
 
 #include <algorithm>

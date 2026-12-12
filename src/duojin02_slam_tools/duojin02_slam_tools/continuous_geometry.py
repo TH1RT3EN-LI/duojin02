@@ -1,3 +1,12 @@
+# File:        continuous_geometry.py
+# Description: Match laser endpoints to line segments for continuous pose refinement.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """
 Continuous point-to-segment local matching on actual scan endpoints.
 

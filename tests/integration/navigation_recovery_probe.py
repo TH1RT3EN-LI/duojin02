@@ -1,3 +1,12 @@
+# File:        navigation_recovery_probe.py
+# Description: Exercise the deployed recovery trees through Nav2 actions.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Run shipped recovery trees through stock bt_navigator and real ROS actions.
 
 Mock planners/controllers provide deterministic outcomes; no base, sensor driver,

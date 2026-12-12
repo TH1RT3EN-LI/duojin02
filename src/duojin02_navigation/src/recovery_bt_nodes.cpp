@@ -1,3 +1,14 @@
+/*
+ * File:        recovery_bt_nodes.cpp
+ * Description: Implement behavior tree nodes for replanning, path changes, and goal updates.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <chrono>
 #include <cmath>
 #include <memory>

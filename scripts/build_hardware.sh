@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        build_hardware.sh
+# Description: Build the patched SLAM backend and the ROS packages for the robot.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -eo pipefail
 hardware_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 source "$hardware_root/scripts/environment.sh"

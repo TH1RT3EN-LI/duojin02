@@ -1,3 +1,12 @@
+# File:        snapshots.py
+# Description: Validate, reserve, and publish map snapshots and pose graph bundles.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import ctypes
 import fcntl
 import hashlib

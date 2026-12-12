@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        amcl_drift_remediation_probe.py
+# Description: Check numerical stability and timing in the installed CUDA AMCL node.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Exercise the installed GPU AMCL's new numerical and timing contracts.
 
 This is a synthetic integration check, not LILocBench accuracy validation.

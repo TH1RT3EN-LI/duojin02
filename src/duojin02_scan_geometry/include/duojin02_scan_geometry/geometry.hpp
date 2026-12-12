@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: GPL-3.0-only
+/*
+ * File:        geometry.hpp
+ * Description: Transform timed laser beams into hit and no-return rays at a common reference pose.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: GPL-3.0-only
 #ifndef DUOJIN02_SCAN_GEOMETRY__GEOMETRY_HPP_
 #define DUOJIN02_SCAN_GEOMETRY__GEOMETRY_HPP_
 

@@ -1,3 +1,14 @@
+/*
+ * File:        planner_checks.cpp
+ * Description: Check planner costs, collision sweeps, and finite heading search.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/planner_checks.hpp"
 #include "duojin02_navigation/finite_heading.hpp"
 #include <cassert>

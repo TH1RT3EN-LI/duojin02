@@ -1,3 +1,12 @@
+# File:        navigation_stack.launch.py
+# Description: Launch the navigation stack with the selected runtime parameters.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument

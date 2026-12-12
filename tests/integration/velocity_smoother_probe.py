@@ -1,3 +1,12 @@
+# File:        velocity_smoother_probe.py
+# Description: Measure velocity smoothing in controlled ROS command trials.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import os
 from pathlib import Path

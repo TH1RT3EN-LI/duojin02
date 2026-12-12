@@ -1,3 +1,12 @@
+# File:        test_keyboard_teleop_core.py
+# Description: Check key repetition, deceleration, and stopping in keyboard teleoperation.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import os
 import sys

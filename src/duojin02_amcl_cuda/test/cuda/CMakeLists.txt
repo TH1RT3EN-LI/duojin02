@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Register AMCL observation, acquisition, and particle filter tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 add_executable(amcl_observation_test observation_test.cpp)
 target_link_libraries(amcl_observation_test duojin02_amcl_sensors_lib duojin02_amcl_pf_lib duojin02_amcl_map_lib)
 target_include_directories(amcl_observation_test PRIVATE

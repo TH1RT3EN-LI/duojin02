@@ -1,3 +1,12 @@
+# File:        manual_arbitration_probe.py
+# Description: Verify command arbitration between navigation and manual control.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import argparse
 import hashlib
 import json

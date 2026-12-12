@@ -1,3 +1,16 @@
+/*
+ * File:        data_acquisition_strategy.hpp
+ * Description: Define the serial packet acquisition interface for the lidar driver.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright 2022 LeiShen Intelligent Authors.
 // SPDX-License-Identifier: Apache-2.0
 #pragma once

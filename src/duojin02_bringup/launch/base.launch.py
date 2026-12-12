@@ -1,3 +1,12 @@
+# File:        base.launch.py
+# Description: Launch the chassis, sensor drivers, and robot transforms.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from ament_index_python.packages import get_package_share_directory

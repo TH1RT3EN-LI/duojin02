@@ -1,3 +1,14 @@
+/*
+ * File:        precise_mppi.cpp
+ * Description: Combine MPPI control with precise path tracking and final goal alignment.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/tracking.hpp"
 #include "duojin02_navigation/task_goal_contract.hpp"
 #include <diagnostic_msgs/msg/diagnostic_array.hpp>

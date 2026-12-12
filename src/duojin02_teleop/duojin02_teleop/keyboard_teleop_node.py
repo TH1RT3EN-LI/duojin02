@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        keyboard_teleop_node.py
+# Description: Read terminal input and publish keyboard velocity commands to ROS.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 import select
 import signal

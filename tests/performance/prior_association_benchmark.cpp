@@ -1,3 +1,13 @@
+/*
+ * File:        prior_association_benchmark.cpp
+ * Description: Measure the cost of associating observations with the prior map.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
 
 
 #include "duojin02_navigation/guard_query.hpp"

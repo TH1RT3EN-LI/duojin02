@@ -1,3 +1,14 @@
+/*
+ * File:        core_checks.cpp
+ * Description: Check MPPI sampling, control updates, speed limits, and backend consistency.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_mppi_controller/optimizer.hpp"
 #include <algorithm>
 #include <cassert>

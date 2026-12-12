@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        slam_deskew_probe.py
+# Description: Test scan motion compensation, delayed transforms, and graph persistence.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Real synchronous SLAM node, delayed TF, physical reference and graph persistence.
 
 Synthetic validation only; this is not LILocBench or an accuracy-improvement claim.

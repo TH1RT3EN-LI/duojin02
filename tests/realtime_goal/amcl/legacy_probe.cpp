@@ -1,3 +1,14 @@
+/*
+ * File:        legacy_probe.cpp
+ * Description: Measure beam duplication, grid plateaus, and resampling in the AMCL baseline.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>

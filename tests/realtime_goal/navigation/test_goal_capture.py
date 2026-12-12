@@ -1,3 +1,12 @@
+# File:        test_goal_capture.py
+# Description: Verify capture of requested navigation goals and command observations.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace as S

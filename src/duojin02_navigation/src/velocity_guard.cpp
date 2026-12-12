@@ -1,3 +1,14 @@
+/*
+ * File:        velocity_guard.cpp
+ * Description: Validate motion commands against sensor data, obstacles, and braking distance.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/sweep.hpp"
 #include "duojin02_navigation/scan_validity.hpp"
 #include "duojin02_navigation/guard_query.hpp"

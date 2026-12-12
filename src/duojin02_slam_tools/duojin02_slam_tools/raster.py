@@ -1,3 +1,12 @@
+# File:        raster.py
+# Description: Parse and validate trinary occupancy raster data.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 from collections import Counter
 from pathlib import Path
 

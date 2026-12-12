@@ -1,3 +1,14 @@
+/*
+ * File:        stable_goal_checker.hpp
+ * Description: Declare the goal checker that requires the robot to stop and settle.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <nav2_controller/plugins/stopped_goal_checker.hpp>

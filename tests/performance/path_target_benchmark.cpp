@@ -1,3 +1,13 @@
+/*
+ * File:        path_target_benchmark.cpp
+ * Description: Measure path target selection performance on test paths.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
 
 
 #include "duojin02_navigation/path_target.hpp"

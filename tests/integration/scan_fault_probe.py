@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        scan_fault_probe.py
+# Description: Inject invalid and missing scans into an isolated velocity guard.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Synthetic, isolated API regression probe for VelocityGuard scan faults.
 
 Run in an environment where rclpy and the supplied guard's ROS libraries are

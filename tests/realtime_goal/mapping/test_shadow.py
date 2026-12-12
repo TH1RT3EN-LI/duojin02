@@ -1,3 +1,12 @@
+# File:        test_shadow.py
+# Description: Test continuous scan matching and experimental rigid submaps.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import unittest
 import dataclasses
 import numpy as np

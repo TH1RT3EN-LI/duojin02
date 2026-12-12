@@ -1,3 +1,12 @@
+# File:        test_submap_graph.py
+# Description: Test graph derivatives, gauge constraints, work budgets, and atomic updates.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Non-mirrored Jacobian, gauge, budget, source and transaction controls."""
 import copy
 import math

@@ -1,3 +1,12 @@
+# File:        slam_test_source.py
+# Description: Locate and verify prepared SLAM sources without downloading or rewriting them.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Resolve and verify already-prepared SLAM test source without network or writes."""
 
 import argparse

@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        posterior_snapshot_test.cpp
+ * Description: Verify posterior snapshots preserve cluster statistics and live filter state.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #include "nav2_amcl/pf/posterior_snapshot.hpp"
 #include "nav2_amcl/estimate_contract.hpp"
 #include <cmath>

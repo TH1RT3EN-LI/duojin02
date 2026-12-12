@@ -1,3 +1,12 @@
+# File:        prior_index_probe.py
+# Description: Exercise indexed lookup of obstacles in the prior occupancy map.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json, math, os, signal, subprocess, time
 from pathlib import Path
 

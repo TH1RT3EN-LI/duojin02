@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        source_cuda_local.sh
+# Description: Verify and load the selected local CPU or CUDA installation.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 # Source this file inside the Humble environment after build_cuda_local.sh.
 duojin02_source_cuda_local() {
   local cuda_workspace cuda_variant cuda_prefix

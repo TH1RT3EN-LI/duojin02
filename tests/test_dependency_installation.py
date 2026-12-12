@@ -1,3 +1,12 @@
+# File:        test_dependency_installation.py
+# Description: Verify dependency installation against the project package manifests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import os
 from pathlib import Path

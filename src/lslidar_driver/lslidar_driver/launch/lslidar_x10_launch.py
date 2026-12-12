@@ -1,3 +1,14 @@
+# File:        lslidar_x10_launch.py
+# Description: Launch the N10Plus lidar with the configured serial port and ROS topics.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 """N10Plus serial driver connected to the Duojin02 hardware interfaces."""
 
 import os

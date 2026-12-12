@@ -1,3 +1,12 @@
+# File:        test_slam_raster.py
+# Description: Verify raster classes, image integrity, and map origin preservation.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 from pathlib import Path
 import sys

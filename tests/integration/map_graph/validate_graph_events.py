@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        validate_graph_events.py
+# Description: Reconstruct graph state from complete and incremental Ceres event logs.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Stream-validate production Ceres JSONL (including gzip/delta) by reconstructing its graph.
 
 Every actual solve's objective is independently recomputed from edge definitions and

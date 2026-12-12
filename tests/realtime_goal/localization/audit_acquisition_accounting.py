@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        audit_acquisition_accounting.py
+# Description: Reconcile input scan identities with global localization observations.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Conditional source accounting for acquisition; never opens ground truth.
 
 The native capture decision is treated as an event, not independently certified.

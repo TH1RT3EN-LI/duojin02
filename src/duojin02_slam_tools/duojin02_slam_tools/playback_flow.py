@@ -1,3 +1,12 @@
+# File:        playback_flow.py
+# Description: Regulate offline bag playback using SLAM queue occupancy.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """
 Bounded producer control for offline playback, independent of scan admission.
 

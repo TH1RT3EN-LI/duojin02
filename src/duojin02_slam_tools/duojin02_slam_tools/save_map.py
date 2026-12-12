@@ -1,3 +1,12 @@
+# File:        save_map.py
+# Description: Request a map snapshot and validate the saved artifacts.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import math
 import os

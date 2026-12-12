@@ -1,3 +1,14 @@
+/*
+ * File:        local_grid_snapshot.hpp
+ * Description: Capture local grid data for consistent navigation queries.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <cmath>

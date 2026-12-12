@@ -1,3 +1,12 @@
+# File:        joy_launcher_node.py
+# Description: Dispatch commands from joystick button presses and provide feedback.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import math
 import os
 import signal

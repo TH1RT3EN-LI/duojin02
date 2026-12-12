@@ -1,3 +1,12 @@
+# File:        cuda_localization_launch_probe.py
+# Description: Verify AMCL node startup and backend selection through the localization launch.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Verify the shipped localization launch selects the new node and backend policy."""
 import argparse
 import json

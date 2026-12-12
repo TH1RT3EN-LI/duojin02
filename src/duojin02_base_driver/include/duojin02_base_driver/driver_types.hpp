@@ -1,3 +1,14 @@
+/*
+ * File:        driver_types.hpp
+ * Description: Define chassis velocity, position, and inertial feedback data.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include <cstdint>

@@ -1,3 +1,12 @@
+# File:        mapping.launch.py
+# Description: Launch the robot and SLAM components for online mapping.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import os
 
 from ament_index_python.packages import get_package_share_directory

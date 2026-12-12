@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        enter.sh
+# Description: Open an interactive shell in the development container, starting it if needed.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 hardware_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NAME="${NAME:-duojin02_hardware}"

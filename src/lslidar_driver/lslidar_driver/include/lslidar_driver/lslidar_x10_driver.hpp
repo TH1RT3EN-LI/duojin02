@@ -1,3 +1,16 @@
+/*
+ * File:        lslidar_x10_driver.hpp
+ * Description: Declare packet decoding and scan publication for the N10Plus lidar.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
 // Copyright 2022 LeiShen Intelligent Authors.
 // SPDX-License-Identifier: Apache-2.0
 #pragma once

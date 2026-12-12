@@ -1,3 +1,14 @@
+/*
+ * File:        observation_ros_probe.cpp
+ * Description: Check how ROS laser measurements are represented in SLAM observations.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <atomic>
 #include <chrono>
 #include <condition_variable>

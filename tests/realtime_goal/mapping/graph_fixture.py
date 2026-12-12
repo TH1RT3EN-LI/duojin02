@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        graph_fixture.py
+# Description: Build overlapping rigid reference subsets for held-out scan queries.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Two actual rigid reference subsets per held-out query, with explicit overlap."""
 import argparse,dataclasses,json
 from pathlib import Path

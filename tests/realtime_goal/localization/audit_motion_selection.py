@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        audit_motion_selection.py
+# Description: Reconstruct AMCL motion thresholds and audit which scans were selected.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Independent native AMCL motion gate oracle; no truth or map input."""
 import argparse
 import bisect

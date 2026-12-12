@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build the chassis serial driver and its feedback tests.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.8)
 project(duojin02_base_driver)
 set(CMAKE_CXX_STANDARD 17)

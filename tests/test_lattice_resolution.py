@@ -1,3 +1,12 @@
+# File:        test_lattice_resolution.py
+# Description: Verify motion primitive scaling for different map resolutions.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 from pathlib import Path
 import sys

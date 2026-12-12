@@ -1,3 +1,14 @@
+/*
+ * File:        evidence_archive.cpp
+ * Description: Check that pose graph archives preserve measurement evidence.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Run the canonical ownership/LinkInfo-v2 archive checks against the installed
 // production Karto library, without re-running the covariance Monte Carlo suite.
 #define main complete_model_probe_main

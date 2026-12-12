@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# File:        profile_navigation.py
+# Description: Collect navigation timing and runtime statistics from ROS topics and processes.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 import argparse
 from collections import Counter

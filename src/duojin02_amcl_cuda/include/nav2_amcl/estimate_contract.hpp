@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        estimate_contract.hpp
+ * Description: Describe the validity and acquisition state of an AMCL pose estimate.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #ifndef NAV2_AMCL__ESTIMATE_CONTRACT_HPP_
 #define NAV2_AMCL__ESTIMATE_CONTRACT_HPP_
 

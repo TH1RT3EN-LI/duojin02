@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# File:        fix_humble_cmake.py
+# Description: Check and repair the legacy atomic link flags exported by Humble rcutils.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 
 import re

@@ -1,4 +1,13 @@
 #!/usr/bin/env bash
+# File:        run_karto_measurement_contract_probe.sh
+# Description: Build and run the native laser measurement compatibility checks.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 set -euo pipefail
 # Run inside the project's pinned ROS/CUDA build container.
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)

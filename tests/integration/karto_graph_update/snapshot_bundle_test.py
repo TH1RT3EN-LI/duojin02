@@ -1,3 +1,12 @@
+# File:        snapshot_bundle_test.py
+# Description: Verify snapshot integrity, file roles, and compatibility across bundle versions.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import json
 

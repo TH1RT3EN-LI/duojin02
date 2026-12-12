@@ -1,3 +1,14 @@
+/*
+ * File:        frozen_backend.cpp
+ * Description: Evaluate fixed pose graph objectives under controlled optimization settings.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Output-only native controls: actual frozen backend seeds and archived immutable factors.
 #include <karto_sdk/Mapper.h>
 #include "solvers/ceres_solver.hpp"

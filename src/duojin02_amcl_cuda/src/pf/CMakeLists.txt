@@ -1,3 +1,14 @@
+# File:        CMakeLists.txt
+# Description: Build and install the AMCL particle filter and its numerical routines.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+#
+# The attribution above covers local changes only.
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wno-gnu-folding-constant)
 endif()

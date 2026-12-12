@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        phase_probe.py
+# Description: Measure how scan matching changes with small signed spatial offsets.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Predeclared signed millimetre phase/direction controls; no grid comparison."""
 import json
 from pathlib import Path

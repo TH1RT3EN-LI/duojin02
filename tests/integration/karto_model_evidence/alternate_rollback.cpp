@@ -1,3 +1,14 @@
+/*
+ * File:        alternate_rollback.cpp
+ * Description: Verify rollback when an alternative scan association fails.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include KARTO_MAPPER_IMPLEMENTATION
 #define main existing_model_probe_main
 #include "model_probe.cpp"

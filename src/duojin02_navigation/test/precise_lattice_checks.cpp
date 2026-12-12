@@ -1,3 +1,14 @@
+/*
+ * File:        precise_lattice_checks.cpp
+ * Description: Test lattice planning on controlled maps and path constraints.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <cassert>
 #include <iostream>
 #include <chrono>

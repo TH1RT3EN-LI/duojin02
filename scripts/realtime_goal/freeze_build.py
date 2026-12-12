@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        freeze_build.py
+# Description: Record the source and installed artifact hashes for a replay build.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Bind immutable build inputs and private installed artifacts after compilation."""
 import argparse
 import hashlib

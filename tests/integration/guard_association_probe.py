@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# File:        guard_association_probe.py
+# Description: Exercise prior map associations through the running velocity guard.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 import json
 import math

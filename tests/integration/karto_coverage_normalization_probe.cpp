@@ -1,3 +1,14 @@
+/*
+ * File:        karto_coverage_normalization_probe.cpp
+ * Description: Verify how scan coverage affects normalized Karto matching scores.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 // Preserve Karto's calibrated coverage-weighted source-roster score scale.
 #include <karto_sdk/Mapper.h>
 #include <cmath>

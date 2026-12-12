@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: GPL-3.0-only
+/*
+ * File:        ros_scan_geometry.hpp
+ * Description: Prepare ROS laser scans using timestamped transforms and the shared ray model.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: GPL-3.0-only
 #ifndef DUOJIN02_SCAN_GEOMETRY__ROS_SCAN_GEOMETRY_HPP_
 #define DUOJIN02_SCAN_GEOMETRY__ROS_SCAN_GEOMETRY_HPP_
 #include <memory>

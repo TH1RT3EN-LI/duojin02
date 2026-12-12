@@ -1,3 +1,12 @@
+# File:        test_gpu_profile.py
+# Description: Verify GPU defaults and backend overrides across launch entry points.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import copy
 import importlib.util
 from pathlib import Path

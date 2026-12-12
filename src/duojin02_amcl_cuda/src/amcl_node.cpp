@@ -1,4 +1,17 @@
 /*
+ * File:        amcl_node.cpp
+ * Description: Manage AMCL lifecycle transitions, scan updates, and pose publication.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ *
+ * The attribution above covers local changes only.
+ */
+
+/*
  *  Copyright (c) 2008, Willow Garage, Inc.
  *  All rights reserved.
  *

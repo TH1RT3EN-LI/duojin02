@@ -1,4 +1,15 @@
-// Copyright 2026 litianshun <litianshun.cn@gmail.com>. SPDX-License-Identifier: LGPL-2.1-or-later
+/*
+ * File:        fine_modes.hpp
+ * Description: Estimate local modes of the particle distribution in position and heading.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
+// SPDX-License-Identifier: LGPL-2.1-or-later
 #ifndef NAV2_AMCL__PF__FINE_MODES_HPP_
 #define NAV2_AMCL__PF__FINE_MODES_HPP_
 #include <algorithm>

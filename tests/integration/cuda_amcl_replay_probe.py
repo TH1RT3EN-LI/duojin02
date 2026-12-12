@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        cuda_amcl_replay_probe.py
+# Description: Compare AMCL backends by replaying identical synthetic scans and map data.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Paired actual AMCL-node replay on a frozen synthetic occupancy-grid fixture.
 
 Run inside the ROS/CUDA environment after selecting the new install prefix.

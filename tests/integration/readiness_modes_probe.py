@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        readiness_modes_probe.py
+# Description: Verify localization startup modes in an isolated ROS domain.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Exercise both startup modes in a ROS domain without a robot or navigation."""
 
 import os

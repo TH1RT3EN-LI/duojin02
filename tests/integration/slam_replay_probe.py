@@ -1,3 +1,12 @@
+# File:        slam_replay_probe.py
+# Description: Replay a synthetic bag and verify pose graph reload and corruption handling.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import json
 import math
 import os

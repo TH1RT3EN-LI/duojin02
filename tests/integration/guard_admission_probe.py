@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        guard_admission_probe.py
+# Description: Check scan admission at the requested transform time and with invalid odometry.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Exercise exact-time TF admission and invalid odometry through a real guard."""
 import argparse
 import json

@@ -1,3 +1,14 @@
+/*
+ * File:        graph_diagnostics.cpp
+ * Description: Produce graph optimization diagnostics from a controlled native fixture.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "solvers/ceres_solver.hpp"
 #include <boost/archive/binary_oarchive.hpp>
 #include <boost/archive/binary_iarchive.hpp>

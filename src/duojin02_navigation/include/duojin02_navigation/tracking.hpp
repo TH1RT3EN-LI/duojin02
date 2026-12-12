@@ -1,3 +1,14 @@
+/*
+ * File:        tracking.hpp
+ * Description: Compute tracking corrections and check candidate motion against obstacles.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #pragma once
 
 #include "duojin02_navigation/sweep.hpp"

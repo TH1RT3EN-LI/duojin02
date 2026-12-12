@@ -1,3 +1,14 @@
+/*
+ * File:        backend_probe.cpp
+ * Description: Check backend graph updates, fault handling, and rollback.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <ceres/ceres.h>
 #include <vector>
 #include <fstream>

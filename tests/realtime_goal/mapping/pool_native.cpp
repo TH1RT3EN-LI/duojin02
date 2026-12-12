@@ -1,3 +1,14 @@
+/*
+ * File:        pool_native.cpp
+ * Description: Replay archived scan matching attempts under alternative matching policies.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #define main archived_main
 #include "native_probe.cpp"
 #undef main

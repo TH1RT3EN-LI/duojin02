@@ -1,3 +1,12 @@
+# File:        task_goal_capture.py
+# Description: Record map goals, commands, and observations for later task evaluation.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Passive original-map-goal and command/measurement recorder (never sends motion).
 
 Run with python3 -m duojin02_bringup.task_goal_capture. /goal_pose is the RViz

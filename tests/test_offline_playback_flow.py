@@ -1,3 +1,12 @@
+# File:        test_offline_playback_flow.py
+# Description: Test playback throttling, pause intervals, and queue drain conditions.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import pytest
 from pathlib import Path
 import sys

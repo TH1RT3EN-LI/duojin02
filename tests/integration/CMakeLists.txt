@@ -1,3 +1,12 @@
+# File:        CMakeLists.txt
+# Description: Build integration probes against a verified SLAM Toolbox source tree.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 cmake_minimum_required(VERSION 3.8)
 project(slam_input_probe)
 set(CMAKE_CXX_STANDARD 17)

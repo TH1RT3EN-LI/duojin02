@@ -1,3 +1,14 @@
+/*
+ * File:        duojin02_base_driver.cpp
+ * Description: Exchange chassis commands and feedback over serial and publish ROS sensor data.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include <chrono>
 #include <cmath>
 #include <cstdint>

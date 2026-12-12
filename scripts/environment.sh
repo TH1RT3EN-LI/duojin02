@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# File:        environment.sh
+# Description: Configure ROS overlays, build tools, and workspace paths for the current shell.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
 
 duojin02_setup_build_tools() {
   local cmake_directory

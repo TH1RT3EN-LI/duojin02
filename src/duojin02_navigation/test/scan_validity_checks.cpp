@@ -1,3 +1,14 @@
+/*
+ * File:        scan_validity_checks.cpp
+ * Description: Check scan validity, timestamp ordering, and recovery from bad data.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #include "duojin02_navigation/scan_validity.hpp"
 #include <cassert>
 #include <cstdint>

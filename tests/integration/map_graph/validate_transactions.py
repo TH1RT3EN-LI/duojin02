@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        validate_transactions.py
+# Description: Audit graph transactions using independent objective and gradient calculations.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Independent source-base robust objective/gradient and transaction audit."""
 
 import argparse

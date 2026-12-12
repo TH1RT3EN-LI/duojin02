@@ -1,3 +1,12 @@
+# File:        test_slam_workflows.py
+# Description: Exercise map saving, snapshot validation, and pose graph continuation.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import importlib.util
 import json
 import sys

@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# File:        summarize_pool.py
+# Description: Verify that fine scan matching retains evidence of coarse ambiguity.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 """Compare all archived attempts without changing their historical gate labels."""
 import json, math, sys
 from pathlib import Path

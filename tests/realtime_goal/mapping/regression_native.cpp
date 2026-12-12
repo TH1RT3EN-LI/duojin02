@@ -1,3 +1,14 @@
+/*
+ * File:        regression_native.cpp
+ * Description: Check that scan matching selects a pose attained by the search.
+ *
+ * Author:      litianshun
+ * Email:       litianshun.cn@gmail.com
+ * Copyright:   Copyright (c) 2026 litianshun
+ *
+ * All rights reserved.
+ */
+
 #define main archived_main
 #include "native_probe.cpp"
 #undef main

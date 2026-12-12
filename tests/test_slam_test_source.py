@@ -1,3 +1,12 @@
+# File:        test_slam_test_source.py
+# Description: Test read-only resolution and verification of prepared SLAM test sources.
+#
+# Author:      litianshun
+# Email:       litianshun.cn@gmail.com
+# Copyright:   Copyright (c) 2026 litianshun
+#
+# All rights reserved.
+
 import hashlib
 import importlib.util
 from pathlib import Path
