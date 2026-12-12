@@ -53,32 +53,10 @@
 无反馈超过原有 0.5 秒阈值时仍触发停车和重连。累计收到的帧数应等于已发布、仍排队、
 溢出丢弃和重置丢弃之和；最大排队延迟用于判断消费是否跟得上接收。
 
-## 安装与证据
+## 复核
 
-已在本机 x86_64 / RTX 5070 的 Humble 容器中安装并选择：
-
-- `install/hardware` → `managed-base-feedback-20261108/hardware`（本轮底盘驱动覆盖层，其余硬件包来自镜像）。
-- `install/slam_backend` → `managed-base-feedback-20261108/slam_backend`。
-- `install/cuda-local-v3` → `managed-base-feedback-20261108/cuda-local-v3`。
-
-为通过已有来源门禁，SLAM 后端和六个 CUDA 相关包均按当前源码重新构建，没有改写旧安装的清单。
-MPPI 3 项、AMCL 14 项、导航 23 项原生测试全部通过，无跳过，包含 CUDA 专项。
-初次 CTest 因构建目录权限和日志目录只读失败；修正本轮产物的所有权及日志挂载路径后重跑，
-受影响检查全部通过，失败日志保留。
-
-从正常 `source scripts/source_cuda_local.sh` 入口验证了来源校验、包解析、安装配置和
-`/proc/PID/exe`。运行驱动与独立测试驱动的 SHA-256 均为
-`917f7542e74d44671752c43c2091234e86fac788e3d98407db8fd15564a78b52`。
-该入口下的 PTY 对比、命令超时/重连回归和 `base.launch.py --show-args` 再次通过。
-
-旧后端和 CUDA 安装目录保留。修改前驱动另保存在
-`install/managed-base-feedback-20261108/hardware-before/`；单独回退驱动时可将
-`install/hardware` 指向该前缀并重启节点。回退整套旧 CUDA/后端还需匹配对应源码，
-来源门禁不会因为切换目录自动放行。未部署到 Jetson 或实车。
-
-完整构建日志、每版节点日志、逐帧 JSON、JUnit 和安装指纹位于：
-
-`output/base-driver-hardening-20261108/`
+2026-11-08 的本机构建日志、逐帧记录、JUnit 和安装指纹保存在
+`output/base-driver-hardening-20261108/`。安装或重建当前源码请参照[项目 README](../README.MD)。
 
 独立对比探针为 `tests/integration/base_driver_hardening_probe.py`；普通测试入口的
 `navigation` 组已纳入底盘 C++ 检查。两个版本的路径必须分别指向独立构建，使用方法见
@@ -93,4 +71,3 @@ MPPI 3 项、AMCL 14 项、导航 23 项原生测试全部通过，无跳过，�
 现有有效姿态/加速度固定方差及可配置陀螺仪方差仍未经过实测标定，诊断明确标记
 `orientation_covariance_calibrated = 0`。姿态相对积分没有绝对航向观测；本轮没有实现统计一致的
 协方差传播。没有实车数据，不能承诺定位误差降低，也不能证明所有运行条件都不退化。
-这轮通过后部署的是已测的软件加固，不构成整机精度验收。

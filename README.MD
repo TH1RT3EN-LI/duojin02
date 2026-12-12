@@ -174,7 +174,7 @@ DEV_LIST=/dev/duojin02_controller,/dev/lslidar ./scripts/dev.sh
 
 修改源码或配置后，按运行方式重建对应的硬件安装或 CUDA 覆盖层，再重启对应节点。底盘模型见 [chassis_geometry.xacro](src/duojin02_description/urdf/chassis_geometry.xacro)，来源与测量保存在 [measurements.json](docs/chassis/measurements.json)；雷达扫描高度和 IMU 外参仍需实测标定。
 
-历史试验数据保留在 `docs/evidence/`，旧报告可从 Git 历史查阅。
+[CUDA v3 验证记录](docs/cuda-local-v3.md)包含组件对照和合成回放结果。更早的导航实验归档可从 Git 历史查阅。
 
 自研 `duojin02_*` 包使用 GPL-3.0-only；第三方遵循各自许可证，雷达来源见 [UPSTREAM.md](src/lslidar_driver/UPSTREAM.md)。项目维护：litianshun（litianshun.cn@gmail.com），完整署名约定见 [AUTHORS.md](AUTHORS.md)。
 

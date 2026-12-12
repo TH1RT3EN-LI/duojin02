@@ -35,7 +35,7 @@ docker exec duojin02-graph-update python3 /work/tests/realtime_goal/amcl/run_nat
   --probe /work/tests/realtime_goal/amcl/mode_probe.cpp
 ```
 
-`amcl_posterior_snapshot` 加入包 CTest，根实施 agent 统一新 prefix 构建、节点回放和最终集成。真实正负关联样本、持续输入预算、未见序列和外部真值闭环任务仍是独立放行门；本模块组件结果不能声称获得新的 ATE、2cm/1° 或 ≥95% 导航联合成功率。
+`amcl_posterior_snapshot` 已加入包内 CTest。真实正负关联样本、持续输入预算、未见序列和外部真值闭环任务仍是独立放行门；本模块组件结果不能声称获得新的 ATE、2cm/1° 或 ≥95% 导航联合成功率。
 
 ## 2026-10-20：显式全局捕获初始化
 
@@ -74,7 +74,7 @@ S_s(T)=\frac1N\sum_i \exp\left[-\frac{d_M(Tb_i)^2}{2s^2}\right]
 
 `amcl_certified_lattice` 在随机小图上独立穷举所有格点并检查原生 block 上界、全域最佳值、模式外竞争界及预算拒绝。当前 `amcl_global_acquisition` 组件验证覆盖非对称场景的全局位置/角度、地图坐标平移、完整对称地图不捕获、重复来源不增加确认、无支撑/非法输入拒绝、预算不足不捕获、SE(2) 传播。`amcl_estimate_reset` 另测试 opt-in 请求清旧 TF/pose 有效性、PF 重建/cleanup 清状态、只读/动态配置及非法束数/尺度拒绝。`amcl_acquisition_handoff` 在同步和异步两种模式使用真实节点与合成非对称图进入实际捕获，核验 anchor 到当前时刻的运动传播，依次注入 TF 准备失败、sensor false、旧 OK 无新更新、无信息扫描，验证没有 pose/TF 泄出、同段 odom 只消费一次、静止新扫描仍重试，直到首个真正有效 PF 更新才发布。它们使用合成地图和真实 map 实现，不能代替 D0/D1 未见数据、实时节点或实际到点精度验证。原生扫描匹配仍基于占据距离场，没有增加遮挡射线一致性、连续表面模型或共享误差标定；本项不能声称解决所有假匹配或精定位偏差。
 
-## 同日第二轮异步交接修订：保留离散运动组合
+## 异步交接时保留离散运动组合
 
 完整搜索接入后台后，发现把 anchor 到当前时刻的整个运动合成一次 `odometryUpdate` 会改变原模型。现有 Omni 的噪声项包含 `alpha * delta_trans²` 与 `alpha * delta_rot²`；一次总位移的平方通常不等于各个原运动门增量平方之和。保留总 SE(2) 运动不代表保留随机转移核。该问题与浮点下溢不同，也不能靠调小 alpha 掩盖。
 

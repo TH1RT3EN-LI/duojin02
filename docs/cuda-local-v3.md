@@ -56,7 +56,7 @@ DUOJIN_ENABLE_CUDA=OFF source ./scripts/source_cuda_local.sh
 
 安装位置分别为 `install/cuda-local-v3` 和 `install/cpu-local-v3`；不要只 source 旧镜像后就假定使用了新库。完整硬件构建入口仍为 `scripts/build_hardware.sh`，会按包依赖关系编译新增包。独立 `localization.launch.py` 默认接受完整导航 YAML；仅提供 AMCL 参数文件时，应显式传 `use_gpu:=true/false`。
 
-## 验证结果
+## 2026-10-16 的验证结果
 
 最终使用 `validation-r3`：RTX 5070，驱动 580.178.04，CUDA 12.8.93，GCC 11.4.0，架构 `sm_120`。源码摘要为 `758146dee11ad1e2cc5c3d8c62701984dff4dc53802932b928996f9995191136`。构建前、构建后和测试后的源码相同，两个安装前缀在测试前后也保持相同字节。
 
@@ -79,9 +79,7 @@ MPPI 每条路径各 32 次同输入调用，稳态表排除首调用；首调�
 
 进程内 `cudaDeviceReset` 故障注入后，生产封装首个调用输出零速度，故障计数增加一次；换为可直接跟踪的短路径后仍输出零，GPU 完成计数不再增长。首个故障调用耗时 `80.260 ms`，这项检查证明错误处理和停车锁存，不证明控制周期截止时间。两个理想运动学轨迹均在 106 步内进入 8 cm / 0.08 rad 容差，末速约 0.129 m/s；这只是跟踪入口检查，不是停稳到达或 Nav2 Action 完成验证。
 
-版本化证据：[摘要](evidence/cuda-local-v3/summary.json)、[构建与哈希](evidence/cuda-local-v3/validation.json)、[MPPI 实际插件](evidence/cuda-local-v3/mppi-probe.json)、[AMCL 实际节点](evidence/cuda-local-v3/amcl-replay.json)。完整原始日志在 `output/cuda-local-v3/validation-r3/`。PathAlign 的 ASan 缩减复现也随证据保存。
-
-此前失败和修正过程保留在 `output/cuda-local-v3/`：r1 暴露 PathAlign 越界导致的指令偏差；r2 通过功能对比，但 MPPI 夹具的地图/膨胀层初始化分辨率不一致；r3 修正夹具并补齐安装元数据后重新完成全套验收。最终数据不混用这些历史轮次。
+版本化证据：[摘要](evidence/cuda-local-v3/summary.json)、[构建与哈希](evidence/cuda-local-v3/validation.json)、[MPPI 实际插件](evidence/cuda-local-v3/mppi-probe.json)、[AMCL 实际节点](evidence/cuda-local-v3/amcl-replay.json)。完整原始日志在 `output/cuda-local-v3/validation-r3/`。PathAlign 的 ASan 复现代码见 Git 提交 `7ee907e3` 下的 `docs/evidence/cuda-local-v3/pathalign-asan/`。
 
 ## 证据范围
 

@@ -1,6 +1,6 @@
 # 任意地图目标：实施与运行合同
 
-本轮修改基于开工时的完整工作树（包含原有未提交内容），不是只检出 HEAD。旧输出与原安装树保留。本轮证据目录为 `output/lilocbench-realtime-goal-implementation-20261019-212448`；报告分别列出成功、失败、默认状态和未验证项。
+常规导航使用项目构建的安装目录。下文的隔离回放需要额外的本机数据和独立构建产物。
 
 ## 默认行为
 
@@ -23,13 +23,10 @@ AMCL 合同严格区分原始/参考时刻、最后有效观测、消息过滤�
 ./scripts/build_cuda_local.sh
 ```
 
-本轮没有覆盖原 install。已验证入口在 Humble 容器内使用：
-
-```bash
-source scripts/realtime_goal/source_reviewed.sh
-```
-
-该入口优先加载私有 `candidate-A03/native/install` 与 `backend-native/A02/install`，同时保留必要的 ROS 与硬件包父依赖，不启动节点。A03 的 15 个完整 ELF 与 A02 严格逐字节相同，仅重建修复 SIGINT 收尾的 Python bringup 包；复制、源码差异和安装 smoke 均有独立证明。原 `source_cuda_local.sh` 入口及旧安装不改，仍可显式回退。
+若要复查历史版本，在 Humble 容器中执行 `source scripts/realtime_goal/source_reviewed.sh`。
+该脚本从 `DUOJIN_REALTIME_RELEASE_ROOT` 加载 `candidate-A03/native/install` 和
+`backend-native/A02/install`，默认根目录为 `output/lilocbench-realtime-goal-implementation-20261019-212448`。
+这些产物不随 Git 分发。
 
 可用独立前缀重建，输出目录须全新：
 
@@ -45,7 +42,10 @@ bash scripts/realtime_goal/build_isolated.sh /work /work/output/NEW/native ON
 bash scripts/realtime_goal/run_recorded.sh PRIVATE_INSTALL NEW_TRIAL T0D0 PARAMETERS.yaml 512
 ```
 
-地图、prior、数据和 prefix 必须按本轮报告的 bind 关系可见。完整回放最后参数为 0。脚本拒绝旧结果目录，要求实际 CUDA 更新，单列数值边界 CPU fallback，结束后执行独立 motion/source 审计。
+容器内需要能访问独立安装目录和 `/work/output/lilocbench-base-reference-formal-20261017` 下的地图与先验。
+该目录若为外置存储的软链接，还需挂载链接目标。把 `output/lilocbench-v3-20261016` 挂载到 `/oldresults`，供脚本读取 `adapter-tf-lead/` 下的录包与转换记录。
+
+完整回放最后参数为 0。脚本拒绝旧结果目录，要求实际 CUDA 更新，单列数值边界 CPU fallback，结束后执行独立 motion/source 审计。
 
 ## 实验路径和验收
 
@@ -57,4 +57,4 @@ bash scripts/realtime_goal/run_recorded.sh PRIVATE_INSTALL NEW_TRIAL T0D0 PARAME
 
 真实到点评价器要求任务前冻结注册与用户目标，同时检查 XY、yaw、工作点速度、连续停稳和精确完成时刻真值支持，超时/失败/缺真值均入分母。不能从全程 SE(2) 对齐 ATE 或合成任务频率推导物理成功率。2cm/1°、至少95%仍为待验收目标。
 
-原安装仍可作为运行回退；参数 `pre_resample_pose_output=false` / `fine_mode_diagnostics=false`关闭两条 AMCL 实验路径；Karto `SetReturnSelectedPoseScore(false)`为显式旧峰值返回兼容开关（完整旧行为可使用保留的旧 prefix），`SetSelectAttainedMode(false)`保持旧位姿选择。所有影子模块默认没有运行期接入。
+参数 `pre_resample_pose_output=false` / `fine_mode_diagnostics=false`关闭两条 AMCL 实验路径；Karto `SetReturnSelectedPoseScore(false)`为显式旧峰值返回兼容开关（完整旧行为可使用保留的旧 prefix），`SetSelectAttainedMode(false)`保持旧位姿选择。所有影子模块默认没有运行期接入。

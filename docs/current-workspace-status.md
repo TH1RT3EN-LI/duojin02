@@ -23,7 +23,7 @@
 
 先准备匹配的补丁版 SLAM 后端，再执行 `scripts/build_cuda_local.sh`。本地 CUDA 包修改后必须重新构建覆盖层；如果 SLAM 后端的版本、补丁和扫描几何未变且来源校验仍通过，可以复用。`source scripts/source_cuda_local.sh` 检查源码清单、架构与后端来源；常规 `source.sh` 不会选中 CUDA 覆盖层。
 
-`tests/README.md` 列出当前验证入口。`docs/evidence/` 保留可追溯的历史证据，`output/` 保留不进 Git 的本机实验产物。组件测试和合成回放只证明对应版本及输入范围，不能代替 Jetson 或实车闭环验收。
+`tests/README.md` 列出当前验证入口。`docs/evidence/cuda-local-v3/` 保留 CUDA v3 的历史验证数据，`output/` 保留不进 Git 的本机实验产物。组件测试和合成回放只证明对应版本及输入范围，不能代替 Jetson 或实车闭环验收。
 
 ## 仍未验证的边界
 

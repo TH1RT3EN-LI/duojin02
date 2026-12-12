@@ -1,8 +1,7 @@
 # 文档索引
 
 先读 [当前运行路径、配置与验收边界](current-workspace-status.md)，再按任务查阅以下文档。
-本机实验结果保存在忽略的
-`output/` 中，Git 同步不会备份它们。
+本机实验结果保存在 `output/`，Git 同步不会备份它们。
 
 ## 操作与维护
 
@@ -10,7 +9,7 @@
 - [目录与 Git 协作](../CONTRIBUTING.md)：源码职责、产物边界和同步约定。
 - [项目署名](../AUTHORS.md)：维护者身份、本地新增代码署名与上游来源。
 - [测试说明](../tests/README.md)：常规检查、原生组件与实验探针。
-- [底盘反馈与 IMU 发布加固](base-driver-hardening-20261108.md)：修改前后对比、本机安装与证据边界。
+- [底盘反馈与 IMU 发布加固](base-driver-hardening-20261108.md)：队列参数、诊断与串口回归。
 - [人工粗略起点与自动定位修正](local-initialization.md)：固定地图初始化。
 - [雷达水平角记录](lidar-yaw-calibration-20261107.md)：暂定标定值及适用范围。
 - [Foxglove 配置](../src/duojin02_bringup/config/foxglove/README.md)：建图和导航布局。
@@ -42,6 +41,6 @@
 
 ## 证据与来源
 
-- `evidence/`：已纳入版本管理的历史验证记录。
-- `chassis/`：底盘尺寸、测量数据和预览。
+- [CUDA v3 验证摘要](evidence/cuda-local-v3/summary.json)及[测试范围](cuda-local-v3.md)。历史导航试验包、CUDA v2 结果和旧维护记录可在 `git ls-tree -r --name-only 7ee907e3 docs/evidence/` 中查找。
+- 底盘[测量数据](chassis/measurements.json)、[模型](chassis/model.png)和[投影](chassis/projection.png)。
 - [AMCL 许可证](licenses/AMCL-LGPL-2.1.txt)。
