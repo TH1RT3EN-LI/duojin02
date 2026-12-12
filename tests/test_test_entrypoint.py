@@ -1,6 +1,5 @@
 import importlib.util
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -91,11 +90,20 @@ def test_navigation_build_enables_tests_and_requested_cuda_architectures(monkeyp
     monkeypatch.setattr(suites, "run", lambda command: commands.append(command))
     monkeypatch.setattr(suites, "load_overlay", lambda path: None)
     suites.build_packages(tmp_path, ["duojin02_navigation"])
+    assert ROOT / "src/duojin02_scan_geometry" in commands[0]
     assert "-DBUILD_TESTING=ON" in commands[0]
     assert "-DCMAKE_CUDA_ARCHITECTURES=87;120" in commands[0]
     assert "-DPython3_EXECUTABLE=/usr/bin/python3" in commands[0]
     assert "-DPYTHON_EXECUTABLE=/usr/bin/python3" in commands[0]
     assert commands[0][commands[0].index("--parallel-workers") + 1] == "2"
+
+
+def test_cpu_only_docker_does_not_request_a_gpu_even_with_driver_files(monkeypatch, tmp_path):
+    monkeypatch.setenv("DUOJIN_ENABLE_CUDA", "OFF")
+    monkeypatch.setattr(Path, "exists", lambda path: True)
+    command = suites.docker_command("navigation", tmp_path, "local:testing")
+    assert "DUOJIN_ENABLE_CUDA=OFF" in command
+    assert "--gpus" not in command
 
 
 def test_native_cuda_default_uses_desktop_without_overriding_image_defaults(monkeypatch, tmp_path):

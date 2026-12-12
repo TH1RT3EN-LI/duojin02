@@ -6,7 +6,6 @@ import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
-import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -143,7 +142,7 @@ def main():
             for package in PACKAGES:
                 stage = package + "-cpu-tests"
                 cpu(stage, cpu_setup + f"ctest --test-dir build/cpu-local-v3/{package} "
-                    "-E '^precise_mppi_gpu_limit_checks$' --no-tests=error --output-on-failure "
+                    "--no-tests=error --output-on-failure "
                     f"--output-junit {shlex.quote(inside_output + '/' + stage + '.xml')}")
                 cases = list(ET.parse(output / (stage + ".xml")).getroot().iter("testcase"))
                 if not cases or any(c.find("skipped") is not None or c.find("failure") is not None or

@@ -97,7 +97,7 @@ def docker_command(suite, test_root, image):
     for setting in ("CUDA_ARCHITECTURES", "DUOJIN_ENABLE_CUDA"):
         if setting in os.environ:
             command.extend(["-e", f"{setting}={os.environ[setting]}"])
-    if Path("/dev/nvidiactl").exists():
+    if os.environ.get("DUOJIN_ENABLE_CUDA", "ON") != "OFF" and Path("/dev/nvidiactl").exists():
         command.extend(["--gpus", "all", "-e", "NVIDIA_DRIVER_CAPABILITIES=compute,utility"])
     supplied = os.environ.get("PREPARED_SLAM_SOURCE")
     if supplied:
@@ -150,7 +150,12 @@ def run_ctest(directory, required):
 def build_packages(directory, packages):
     packages = list(packages)
     if "duojin02_navigation" in packages:
-        packages = ["duojin02_mppi_controller", "duojin02_amcl_cuda", *packages]
+        packages = [
+            "duojin02_scan_geometry",
+            "duojin02_mppi_controller",
+            "duojin02_amcl_cuda",
+            *packages,
+        ]
     python = os.environ["DUOJIN02_PYTHON"]
     options = [
         "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=ON",
@@ -217,6 +222,9 @@ def quick(directory, output, slam_source=None):
 def navigation(directory, output, slam_source=None):
     build_packages(directory, ["duojin02_navigation", "duojin02_base_driver",
                                "duojin02_bringup", "duojin02_teleop"])
+    run_ctest(directory / "build/duojin02_scan_geometry", ["scan_geometry_checks"])
+    run_ctest(directory / "build/duojin02_mppi_controller", ["mppi_core_cpu_checks"])
+    run_ctest(directory / "build/duojin02_amcl_cuda", ["amcl_cpu_observation"])
     run_ctest(directory / "build/duojin02_navigation", [
         "recovery_bt_checks", "gpu_geometry_checks", "guard_association_probe",
         "guard_admission_probe", "scan_validity_checks",
