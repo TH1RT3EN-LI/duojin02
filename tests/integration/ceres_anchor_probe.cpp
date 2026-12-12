@@ -94,8 +94,9 @@ struct Fixture {
 
   void add(int id, int ordinal) {
     require(solver->getGraph()->count(id) == 0, "duplicate live fixture node ID");
-    auto scan = std::make_unique<karto::LocalizedRangeScan>(karto::Name("anchor_probe_laser"),
-                                                            karto::RangeReadingsVector{});
+    auto scan = std::make_unique<karto::LocalizedRangeScan>(
+        karto::Name("anchor_probe_laser"), karto::RangeReadingsVector{},
+        karto::LocalizedRangeScan::LegacyRawTag{});
     scan->SetUniqueId(id);
     const Pose pose = initial_pose(ordinal);
     scan->SetCorrectedPose(karto::Pose2(pose.x(), pose.y(), pose.z()));
@@ -225,6 +226,24 @@ void check_compute(Fixture &fixture, const std::string &name, std::optional<int>
   }
   std::cout << "PROBE_SUMMARY_BEGIN " << name << '\n'
             << report << "PROBE_SUMMARY_END " << name << '\n';
+  if (!anchor) {
+    // Without constraints the backend rejects the graph before invoking Ceres.
+    const auto &result = fixture.solver->GetLastSolveResult();
+    require(expected_parameter_blocks == 0 && fixture.constraints.empty(),
+            name + ": expected a graph without constraints");
+    require(!result.attempted && !result.accepted && result.decision == "no_constrained_anchor",
+            name + ": unexpected decision for the unconstrained graph");
+    require(result.before.valid && result.before.free_dimension == 0 &&
+                fixture.solver->GetCorrections().empty() && *fixture.solver->getGraph() == before,
+            name + ": unconstrained solve changed the graph or emitted corrections");
+    std::ostringstream json;
+    json << "{\"case\":" << quoted(name) << ",\"pass\":true,\"node_count\":" << before.size()
+         << ",\"correction_count\":0,\"anchor_id\":null,\"decision\":" << quoted(result.decision)
+         << '}';
+    results.push_back(json.str());
+    std::cout << "PROBE_RESULT " << results.back() << std::endl;
+    return;
+  }
   std::smatch match;
   require(std::regex_search(report, match,
                             std::regex("Parameter blocks[[:space:]]+([0-9]+)[[:space:]]+([0-9]+)")),

@@ -163,7 +163,7 @@ def run():
                 assert scan.time_increment == 0.0
                 cloud = by_stamp[stamp(scan)]
                 assert cloud.header.frame_id == scan.header.frame_id
-                if all(math.isinf(value) for value in scan.ranges):
+                if all(math.isnan(value) for value in scan.ranges):
                     empty += 1
                     assert cloud.width == 0
                 else:

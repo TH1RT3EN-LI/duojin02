@@ -31,12 +31,15 @@ public:
   bool accepts(double x, double y, double yaw, double timestamp) {
     auto scan = std::make_shared<sensor_msgs::msg::LaserScan>();
     scan->header.stamp = rclcpp::Time(static_cast<int64_t>(timestamp * 1e9));
+    scan->ranges = {1.0F};
+    scan->range_max = 10.0F;
     const bool result = shouldProcessScan(scan, karto::Pose2(x, y, yaw));
     return result;
   }
 
 protected:
-  void laserCallback(sensor_msgs::msg::LaserScan::ConstSharedPtr) override {}
+  void laserCallback(sensor_msgs::msg::LaserScan::ConstSharedPtr,
+                     toolbox_types::GeometryPtr) override {}
 };
 
 void require(bool condition, const char *description) {
