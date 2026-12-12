@@ -37,7 +37,6 @@ extern "C" {
 
 // Forward declarations
 struct _pf_t;
-struct _rtk_fig_t;
 struct _pf_sample_set_t;
 
 // Function prototype for the initialization model; generates a sample pose from
@@ -214,17 +213,6 @@ int pf_get_cluster_stats(
 
 // Re-compute the cluster statistics for a sample set
 void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set);
-
-
-// Display the sample set
-void pf_draw_samples(pf_t * pf, struct _rtk_fig_t * fig, int max_samples);
-
-// Draw the histogram (kdtree)
-void pf_draw_hist(pf_t * pf, struct _rtk_fig_t * fig);
-
-
-// Draw the cluster statistics
-void pf_draw_cluster_stats(pf_t * pf, struct _rtk_fig_t * fig);
 
 // calculate if the particle filter has converged -
 // and sets the converged flag in the current set and the pf

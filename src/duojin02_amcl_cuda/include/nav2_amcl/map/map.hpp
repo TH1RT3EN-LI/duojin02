@@ -34,14 +34,6 @@
 extern "C" {
 #endif
 
-// Forward declarations
-struct _rtk_fig_t;
-
-
-// Limits
-#define MAP_WIFI_MAX_LEVELS 8
-
-
 // Description for a single map cell.
 typedef struct
 {
@@ -50,9 +42,6 @@ typedef struct
 
   // Distance to the nearest occupied cell
   double occ_dist;
-
-  // Wifi levels
-  // int wifi_levels[MAP_WIFI_MAX_LEVELS];
 } map_cell_t;
 
 
@@ -97,20 +86,6 @@ void map_update_cspace(map_t * map, double max_occ_dist);
 
 // Extract a single range reading from the map
 double map_calc_range(map_t * map, double ox, double oy, double oa, double max_range);
-
-
-/**************************************************************************
- * GUI/diagnostic functions
- **************************************************************************/
-
-// Draw the occupancy grid
-void map_draw_occ(map_t * map, struct _rtk_fig_t * fig);
-
-// Draw the cspace map
-void map_draw_cspace(map_t * map, struct _rtk_fig_t * fig);
-
-// Draw a wifi map
-void map_draw_wifi(map_t * map, struct _rtk_fig_t * fig, int index);
 
 
 /**************************************************************************

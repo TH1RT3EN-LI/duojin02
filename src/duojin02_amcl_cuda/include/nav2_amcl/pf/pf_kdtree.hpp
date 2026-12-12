@@ -28,11 +28,6 @@
 #ifndef NAV2_AMCL__PF__PF_KDTREE_HPP_
 #define NAV2_AMCL__PF__PF_KDTREE_HPP_
 
-#ifdef INCLUDE_RTKGUI
-#include <rtk.h>
-#endif
-
-
 // Info for a node in the tree
 typedef struct pf_kdtree_node
 {
@@ -94,12 +89,5 @@ extern void pf_kdtree_cluster(pf_kdtree_t * self);
 // Determine the cluster label for the given pose
 extern int pf_kdtree_get_cluster(pf_kdtree_t * self, pf_vector_t pose);
 
-
-#ifdef INCLUDE_RTKGUI
-
-// Draw the tree
-extern void pf_kdtree_draw(pf_kdtree_t * self, rtk_fig_t * fig);
-
-#endif
 
 #endif  // NAV2_AMCL__PF__PF_KDTREE_HPP_

@@ -33,6 +33,9 @@ set(CMAKE_BUILD_RPATH_USE_ORIGIN ON)
 set(CMAKE_INSTALL_RPATH "$ORIGIN")
 option(DUOJIN_ENABLE_CUDA "Build CUDA AMCL observation backend" ON)
 option(DUOJIN_CUDA_REQUIRED "Fail if requested CUDA compiler unavailable" OFF)
+if(DUOJIN_CUDA_REQUIRED AND NOT DUOJIN_ENABLE_CUDA)
+  message(FATAL_ERROR "DUOJIN_CUDA_REQUIRED=ON requires DUOJIN_ENABLE_CUDA=ON")
+endif()
 if(DUOJIN_ENABLE_CUDA)
   include(CheckLanguage)
   check_language(CUDA)
@@ -76,8 +79,6 @@ add_library(${library_name} SHARED
 )
 
 set_target_properties(${executable_name} PROPERTIES INSTALL_RPATH "$ORIGIN/..")
-
-target_include_directories(${library_name} PRIVATE src/include)
 
 if(HAVE_DRAND48)
   target_compile_definitions(${library_name} PRIVATE "HAVE_DRAND48")

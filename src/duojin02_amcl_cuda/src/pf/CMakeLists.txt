@@ -8,10 +8,8 @@ add_library(duojin02_amcl_pf_lib SHARED
   pf_pdf.c
   pf_vector.c
   eig3.c
-  pf_draw.c
 )
 
-target_include_directories(duojin02_amcl_pf_lib PRIVATE ../include)
 if(HAVE_DRAND48)
   target_compile_definitions(duojin02_amcl_pf_lib PRIVATE "HAVE_DRAND48")
 endif()
