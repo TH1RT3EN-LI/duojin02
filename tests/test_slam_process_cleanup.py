@@ -160,6 +160,30 @@ def test_unowned_process_is_rejected_before_poll_or_signal():
     stop_process(None)
 
 
+def test_cleanup_reaps_leader_that_exits_during_member_scan(monkeypatch):
+    from duojin02_slam_tools import offline
+
+    class Leader:
+        exited = False
+        returncode = None
+
+        def poll(self):
+            if self.exited:
+                self.returncode = 0
+            return self.returncode
+
+    leader = Leader()
+
+    def members(_owner):
+        # /proc no longer lists the leader as live, but poll has not reaped it yet.
+        leader.exited = True
+        return []
+
+    monkeypatch.setattr(offline, "_owned_members", members)
+    assert offline._wait_owned_empty(leader, {}, timeout=1)
+    assert leader.returncode == 0
+
+
 def test_disposable_metadata_child_cannot_ignore_timeout_termination():
     began = time.monotonic()
     completed = subprocess.run(

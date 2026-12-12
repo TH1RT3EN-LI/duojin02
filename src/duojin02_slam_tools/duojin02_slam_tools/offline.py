@@ -11,6 +11,7 @@ import subprocess
 import time
 import uuid
 from pathlib import Path
+from typing import NamedTuple
 
 import yaml
 
@@ -205,10 +206,25 @@ def inspect_bag(path, source, warmup=0.0):
 _OWNER_ENV = "DUOJIN02_SLAM_OFFLINE_PROCESS_OWNER"
 
 
+class _ProcessIdentity(NamedTuple):
+    pid: int
+    start_ticks: int
+    session_id: int
+    group_id: int
+    state: str
+
+
 def _process_identity(pid):
     try:
         fields = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()
-        return (int(pid), int(fields[19]), int(fields[3]), int(fields[2]), fields[0])
+        # After the final ')' the first field is state (field 3 of /proc/PID/stat).
+        return _ProcessIdentity(
+            pid=int(pid),
+            start_ticks=int(fields[19]),
+            session_id=int(fields[3]),
+            group_id=int(fields[2]),
+            state=fields[0],
+        )
     except (FileNotFoundError, ProcessLookupError):
         return None
 
@@ -218,7 +234,7 @@ def _process_token(pid):
         prefix = (_OWNER_ENV + "=").encode()
         for value in Path(f"/proc/{pid}/environ").read_bytes().split(b"\0"):
             if value.startswith(prefix):
-                return value[len(prefix):].decode("ascii")
+                return value.removeprefix(prefix).decode("ascii")
     except (FileNotFoundError, ProcessLookupError):
         return None
     return None
@@ -241,8 +257,8 @@ def spawn_owned_process(command, **kwargs):
     environment[_OWNER_ENV] = token
     process = subprocess.Popen(command, env=environment, start_new_session=True, **kwargs)
     identity = _process_identity(process.pid)
-    process._slam_process_owner = {"token": token, "sid": process.pid, "pgid": process.pid,
-                                   "leader_start_ticks": None if identity is None else identity[1]}
+    process._slam_process_owner = {"token": token, "sid": process.pid,
+                                   "leader_start_ticks": None if identity is None else identity.start_ticks}
     return process
 
 
@@ -252,30 +268,30 @@ def _owned_members(owner):
         if not entry.name.isdigit():
             continue
         identity = _process_identity(int(entry.name))
-        if identity is None or identity[4] == "Z":
+        if identity is None or identity.state == "Z":
             continue
         try:
-            token = _process_token(identity[0])
+            token = _process_token(identity.pid)
         except PermissionError:
-            if identity[2] == owner["sid"]:
+            if identity.session_id == owner["sid"]:
                 # Linux can revoke environ access before an exiting task becomes
                 # a zombie. Allow that short transition, but still refuse a live
                 # process whose ownership cannot be verified.
                 deadline = time.monotonic() + 0.05
                 while True:
-                    current = _process_identity(identity[0])
-                    if current is None or current[4] == "Z":
+                    current = _process_identity(identity.pid)
+                    if current is None or current.state == "Z":
                         break
                     if time.monotonic() >= deadline:
                         raise RuntimeError("Cannot verify member of the owned offline session")
                     time.sleep(0.005)
             continue
         if token == owner["token"]:
-            if (identity[0] == owner["sid"] and owner["leader_start_ticks"] is not None
-                    and identity[1] != owner["leader_start_ticks"]):
+            if (identity.pid == owner["sid"] and owner["leader_start_ticks"] is not None
+                    and identity.start_ticks != owner["leader_start_ticks"]):
                 raise RuntimeError("Owned offline leader identity changed")
             members.append(identity)
-        elif identity[2] == owner["sid"]:
+        elif identity.session_id == owner["sid"]:
             # A process can release its environment while exiting before /proc
             # reports Z. Count it as still present, but never signal it unless
             # its tag is independently verified below.
@@ -285,18 +301,23 @@ def _owned_members(owner):
 
 def _signal_owned(owner, sig, leader_only=False):
     for identity in _owned_members(owner):
-        if leader_only and identity[0] != owner["sid"]:
+        if leader_only and identity.pid != owner["sid"]:
             continue
         try:
-            descriptor = os.pidfd_open(identity[0])
+            descriptor = os.pidfd_open(identity.pid)
         except ProcessLookupError:
             continue
         try:
             # Opening a pidfd and then rechecking start ticks closes the PID reuse
             # gap between /proc enumeration and signal delivery.
-            current = _process_identity(identity[0])
-            if current is not None and current[:4] == identity[:4] and current[4] != "Z":
-                token = _process_token(identity[0])
+            current = _process_identity(identity.pid)
+            if current is not None and current.state != "Z" and (
+                current.pid == identity.pid
+                and current.start_ticks == identity.start_ticks
+                and current.session_id == identity.session_id
+                and current.group_id == identity.group_id
+            ):
+                token = _process_token(identity.pid)
                 if token == owner["token"]:
                     signal.pidfd_send_signal(descriptor, sig)
                 elif token is not None:
@@ -310,8 +331,10 @@ def _signal_owned(owner, sig, leader_only=False):
 def _wait_owned_empty(process, owner, timeout):
     deadline = time.monotonic() + timeout
     while True:
-        process.poll()  # Reap the leader even when its children outlive it.
-        if not _owned_members(owner):
+        # The leader may exit during /proc enumeration. Poll afterwards, even
+        # when live children remain, and require both conditions before returning.
+        members = _owned_members(owner)
+        if process.poll() is not None and not members:
             return True
         if time.monotonic() >= deadline:
             return False
