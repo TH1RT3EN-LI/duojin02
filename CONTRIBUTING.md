@@ -1,7 +1,7 @@
 # 目录与 Git 协作
 
 日常构建、启动和硬件配置见 [项目 README](README.MD)，实现合同和实验边界见
-[文档索引](docs/README.md)。当前开发分支是 `codex/local-cuda-v3`。
+[文档索引](docs/README.md)。默认开发分支是 `main`。
 
 ## 目录约定
 
@@ -65,19 +65,18 @@ git diff --check
 
 本机保留两个远端：`origin` 指向原本地仓库，`github` 指向
 [TH1RT3EN-LI/duojin02](https://github.com/TH1RT3EN-LI/duojin02)。
-`codex/local-cuda-v3` 跟踪 `github/codex/local-cuda-v3`：
+在这个工作区，本地 `main` 跟踪 `github/main`。同步前请核对两个分支的提交差异。
 
 ```bash
 git remote -v
 git fetch github --prune
 git status --short --branch
-git log --oneline HEAD..github/codex/local-cuda-v3
-git log --oneline github/codex/local-cuda-v3..HEAD
+git log --oneline HEAD..github/main
+git log --oneline github/main..HEAD
 git push
 ```
 
 在工作树干净且确认远端只有可快进更新后，可用 `git pull --ff-only` 更新当前分支。
-若本地与远端都有新提交，先检查差异再处理分叉。开发分支的同步不表示已合并到 `main`，
-也不表示硬件或完整闭环已经验收。
+若本地与远端都有新提交，先检查差异再处理分叉。硬件和完整闭环的验收结果以对应版本的验证记录为准。
 
 从 GitHub 新克隆时，`origin` 会直接指向 GitHub；以 `git remote -v` 和当前分支的实际跟踪配置为准。

@@ -1,6 +1,6 @@
 # 本机 MPPI / AMCL CUDA 实现
 
-版本 `0.3.0-local-cuda.1`，分支 `codex/local-cuda-v3`。在 `duojin02-cuda-local` 上继续开发，原 `duojin02` 工作区未改动。目标平台是本机 RTX 5070，不包含 Jetson 适配。
+版本 `0.3.0-local-cuda.1` 最初在 `codex/local-cuda-v3` 分支开发，现由 `main` 维护。目标平台是本机 RTX 5070，不包含 Jetson 适配。
 
 ## 源码与实际接入
 
