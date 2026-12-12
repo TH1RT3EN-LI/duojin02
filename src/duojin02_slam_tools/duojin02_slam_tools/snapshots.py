@@ -52,7 +52,10 @@ def validate_map(path, verify_snapshot=True, require_graph=False):
     bundle_manifest = path.parent / "snapshot.json"
     if verify_snapshot and bundle_manifest.exists():
         manifest, roles = validate_bundle(path.parent, require_graph=require_graph)
-        if roles["yaml"].resolve() != path.resolve() or roles["image"].resolve() != image.resolve():
+        if (
+            roles["yaml"].resolve() != path.resolve()
+            or roles["image"].resolve() != image.resolve()
+        ):
             raise ValueError("Selected raster does not match the snapshot bundle")
         return metadata, image.resolve()
     if verify_snapshot and manifest_path.exists():
@@ -137,19 +140,31 @@ def commit_snapshot(
         )
     geometry_path = artifact_path(staged_prefix, ".scan_geometry.json")
     parameters = provenance.get("slam_parameters", {})
-    geometry_required = parameters.get("scan_motion_compensation", False) or bool(
-        parameters.get("capture_time_offset_sec", 0.0)
-    ) or bool(parameters.get("scan_reference_fraction", 0.0)) or (
-        parameters.get("capture_time_mapping_id", "header-first-ray-assumed-v1") !=
-        "header-first-ray-assumed-v1"
-    ) or bool(parameters.get("capture_time_mapping_source", ""))
+    geometry_required = (
+        parameters.get("scan_motion_compensation", False)
+        or bool(parameters.get("capture_time_offset_sec", 0.0))
+        or bool(parameters.get("scan_reference_fraction", 0.0))
+        or (
+            parameters.get("capture_time_mapping_id", "header-first-ray-assumed-v1")
+            != "header-first-ray-assumed-v1"
+        )
+        or bool(parameters.get("capture_time_mapping_source", ""))
+    )
     # Raster-only saves do not call SerializePoseGraph. Read-only runtime geometry
     # parameters still define the same contract, so retain it without a graph.
     contract_keys = (
-        "scan_motion_compensation", "capture_time_offset_sec", "capture_time_mapping_id",
-        "capture_time_mapping_source", "scan_reference_fraction", "scan_max_tf_gap_sec",
+        "scan_motion_compensation",
+        "capture_time_offset_sec",
+        "capture_time_mapping_id",
+        "capture_time_mapping_source",
+        "scan_reference_fraction",
+        "scan_max_tf_gap_sec",
     )
-    if not include_graph and not geometry_path.exists() and all(key in parameters for key in contract_keys):
+    if (
+        not include_graph
+        and not geometry_path.exists()
+        and all(key in parameters for key in contract_keys)
+    ):
         contract = scan_contract(parameters)
         geometry_path.write_text(json.dumps(contract, indent=2, allow_nan=False) + "\n")
     if geometry_path.exists() or geometry_required:
@@ -217,16 +232,23 @@ def validate_bundle(directory, *, require_graph=True):
     """Verify one native immutable graph/raster bundle, including its identity."""
     directory = Path(directory)
     manifest = json.loads((directory / "snapshot.json").read_text())
-    if (not isinstance(manifest, dict) or manifest.get("schema_version") != 2
-            or manifest.get("consistency") != "single_graph_owner_boundary"
-            or manifest.get("producer") not in ("slam_toolbox.SaveSnapshot.v1", "slam_toolbox.SaveSnapshot.v2")):
+    if (
+        not isinstance(manifest, dict)
+        or manifest.get("schema_version") != 2
+        or manifest.get("consistency") != "single_graph_owner_boundary"
+        or manifest.get("producer")
+        not in ("slam_toolbox.SaveSnapshot.v1", "slam_toolbox.SaveSnapshot.v2")
+    ):
         raise ValueError("Unsupported snapshot bundle")
     operation = manifest.get("operation")
     request_id = manifest.get("request_id")
-    if (operation not in ("snapshot", "finalize") or not isinstance(request_id, str)
-            or type(manifest.get("finalized")) is not bool
-            or manifest["finalized"] != (operation == "finalize")
-            or (operation == "finalize") != bool(request_id)):
+    if (
+        operation not in ("snapshot", "finalize")
+        or not isinstance(request_id, str)
+        or type(manifest.get("finalized")) is not bool
+        or manifest["finalized"] != (operation == "finalize")
+        or (operation == "finalize") != bool(request_id)
+    ):
         raise ValueError("Invalid snapshot operation/request identity")
     entries = manifest.get("files")
     if not isinstance(entries, list):
@@ -237,17 +259,30 @@ def validate_bundle(directory, *, require_graph=True):
         if not isinstance(entry, dict):
             raise ValueError("Invalid bundle file record")
         role, name = entry.get("role"), entry.get("path")
-        if (not isinstance(role, str) or not role or role in roles
-                or not isinstance(name, str) or not name or name in names
-                or Path(name).name != name or name in (".", "..", "snapshot.json")):
+        if (
+            not isinstance(role, str)
+            or not role
+            or role in roles
+            or not isinstance(name, str)
+            or not name
+            or name in names
+            or Path(name).name != name
+            or name in (".", "..", "snapshot.json")
+        ):
             raise ValueError("Invalid or duplicate bundle role/path")
         artifact = directory / name
         size = entry.get("size_bytes")
         checksum = entry.get("sha256")
-        if (artifact.is_symlink() or not artifact.is_file() or type(size) is not int
-                or size <= 0 or artifact.stat().st_size != size
-                or not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum)
-                or digest(artifact) != checksum):
+        if (
+            artifact.is_symlink()
+            or not artifact.is_file()
+            or type(size) is not int
+            or size <= 0
+            or artifact.stat().st_size != size
+            or not isinstance(checksum, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", checksum)
+            or digest(artifact) != checksum
+        ):
             raise ValueError(f"Incomplete or modified bundle artifact: {artifact}")
         roles[role] = artifact
         names.add(name)
@@ -277,8 +312,9 @@ def validate_bundle(directory, *, require_graph=True):
     if hashlib.sha256(identity.encode()).hexdigest() != manifest.get("snapshot_id"):
         raise ValueError("Snapshot identity does not match its members")
     boundary = json.loads(roles["input_boundary"].read_text())
-    if operation == "finalize" and (boundary.get("admissions_paused") is not True
-                                    or boundary.get("queues_drained") is not True):
+    if operation == "finalize" and (
+        boundary.get("admissions_paused") is not True or boundary.get("queues_drained") is not True
+    ):
         raise ValueError("Finalize lacks a paused/drained input boundary")
     return manifest, roles
 

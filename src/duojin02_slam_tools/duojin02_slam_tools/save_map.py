@@ -16,7 +16,6 @@ from slam_toolbox.srv import SaveSnapshot
 
 from .snapshots import commit_bundle_snapshot, reserve_snapshot, validate_bundle
 
-
 DEFAULT_SAVE_TIMEOUT = 30.0
 
 
@@ -55,10 +54,14 @@ class SaveMapClient(Node):
         if not math.isfinite(self.save_timeout) or self.save_timeout <= 0:
             raise ValueError("save_timeout must be finite and positive")
         self.save_mode = self.declare_parameter("save_mode", "snapshot", descriptor).value
-        self.finalize_request_id = self.declare_parameter("finalize_request_id", "", descriptor).value
+        self.finalize_request_id = self.declare_parameter(
+            "finalize_request_id", "", descriptor
+        ).value
         if self.save_mode not in ("snapshot", "finalize"):
             raise ValueError("save_mode must be snapshot or finalize")
-        if self.save_mode == "finalize" and (not self.finalize_request_id or not self.serialize_graph):
+        if self.save_mode == "finalize" and (
+            not self.finalize_request_id or not self.serialize_graph
+        ):
             raise ValueError("Finalize requires finalize_request_id and serialize_graph=true")
         self.snapshot_client = self.create_client(SaveSnapshot, "/slam_toolbox/save_snapshot")
 
@@ -134,9 +137,13 @@ class SaveMapClient(Node):
                 final,
             ):
                 request = SaveSnapshot.Request()
-                request.mode = request.FINALIZE if self.save_mode == "finalize" else request.SNAPSHOT
+                request.mode = (
+                    request.FINALIZE if self.save_mode == "finalize" else request.SNAPSHOT
+                )
                 request.filename = str(pending)
-                request.request_id = self.finalize_request_id if self.save_mode == "finalize" else ""
+                request.request_id = (
+                    self.finalize_request_id if self.save_mode == "finalize" else ""
+                )
                 request.include_graph = self.serialize_graph
                 response = self.call(self.snapshot_client, request, "/slam_toolbox/save_snapshot")
                 if response.result != SaveSnapshot.Response.RESULT_SUCCESS:
@@ -146,10 +153,17 @@ class SaveMapClient(Node):
                 if response.finalized != (self.save_mode == "finalize"):
                     raise RuntimeError("Snapshot response operation mismatch")
                 native, _ = validate_bundle(pending, require_graph=self.serialize_graph)
-                if native["snapshot_id"] != response.snapshot_id or Path(response.manifest_path).resolve() != (pending / "snapshot.json").resolve():
+                if (
+                    native["snapshot_id"] != response.snapshot_id
+                    or Path(response.manifest_path).resolve()
+                    != (pending / "snapshot.json").resolve()
+                ):
                     raise RuntimeError("Snapshot response identity/path does not match its bundle")
                 saved = commit_bundle_snapshot(
-                    pending, final, self.provenance(), require_graph=self.serialize_graph,
+                    pending,
+                    final,
+                    self.provenance(),
+                    require_graph=self.serialize_graph,
                 )
                 self.get_logger().info(f"Saved complete map snapshot: {saved}")
                 return 0

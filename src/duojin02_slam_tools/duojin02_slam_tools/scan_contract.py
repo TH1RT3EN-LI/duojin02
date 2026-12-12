@@ -1,4 +1,5 @@
 """Fail closed when map and query use different scan geometry/time conventions."""
+
 import json
 import math
 from pathlib import Path
@@ -24,8 +25,11 @@ def motion_model(parameters):
     """Describe the implemented conditional model, without certifying TF noise."""
     return {
         "version": "conditional-trajectory.v1",
-        "trajectory": ("se2_interpolated" if parameters.get("scan_motion_compensation", False)
-                       else "rigid_at_reference"),
+        "trajectory": (
+            "se2_interpolated"
+            if parameters.get("scan_motion_compensation", False)
+            else "rigid_at_reference"
+        ),
         "provider": "tf_pose_history",
         "temporal_covariance": "not_supplied",
         "uncertainty": "conditional_not_marginalized",
@@ -36,20 +40,28 @@ def motion_model(parameters):
 
 
 def contract(parameters):
-    result = {"schema": SCHEMA, **MEASUREMENT_CONTRACT,
-              **{key: parameters.get(key, value) for key, value in DEFAULTS.items()}}
+    result = {
+        "schema": SCHEMA,
+        **MEASUREMENT_CONTRACT,
+        **{key: parameters.get(key, value) for key, value in DEFAULTS.items()},
+    }
     if type(result["scan_motion_compensation"]) is not bool:
         raise ValueError("scan_motion_compensation must be a YAML boolean")
     result["motion_model"] = motion_model(result)
     if "motion_model" in parameters and parameters["motion_model"] != result["motion_model"]:
-        raise ValueError("unsupported motion_model; only conditional deterministic trajectories are implemented")
+        raise ValueError(
+            "unsupported motion_model; only conditional deterministic trajectories are implemented"
+        )
     for key in ("capture_time_offset_sec", "scan_reference_fraction", "scan_max_tf_gap_sec"):
         value = result[key]
         if type(value) not in (int, float) or not math.isfinite(value):
             raise ValueError(f"{key} must be finite")
     if not 0 <= result["scan_reference_fraction"] <= 1 or result["scan_max_tf_gap_sec"] <= 0:
         raise ValueError("invalid scan reference fraction or TF gap")
-    if not isinstance(result["capture_time_mapping_id"], str) or not result["capture_time_mapping_id"]:
+    if (
+        not isinstance(result["capture_time_mapping_id"], str)
+        or not result["capture_time_mapping_id"]
+    ):
         raise ValueError("capture_time_mapping_id must be nonempty")
     if not isinstance(result["capture_time_mapping_source"], str):
         raise ValueError("capture_time_mapping_source must be text")
@@ -70,7 +82,9 @@ def validate_map_contract(map_yaml, parameters):
     expected = contract(parameters)
     path = Path(map_yaml).expanduser().resolve()
     bundled = (path.parent / "snapshot.json").is_file()
-    sidecar = path.parent / "scan_geometry.json" if bundled else path.with_suffix(".scan_geometry.json")
+    sidecar = (
+        path.parent / "scan_geometry.json" if bundled else path.with_suffix(".scan_geometry.json")
+    )
     if not sidecar.is_file():
         if not bundled and _uses_default_geometry(expected):
             return

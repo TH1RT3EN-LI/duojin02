@@ -19,7 +19,8 @@ from .playback_flow import PlaybackFlow
 
 
 class GeometryDropAudit:
-    """Incrementally audit explicit pre-dispatch rejections without rereading a growing log.
+    """
+    Incrementally audit explicit pre-dispatch rejections without rereading a growing log.
 
     The native queue counters start after physical geometry preparation. Its rejected
     source IDs therefore supplement `received`; they are not invalid native scans,
@@ -52,7 +53,9 @@ class GeometryDropAudit:
                 raise RuntimeError(f"Incomplete geometry rejection record: {line}")
             stamp = int(stamp.group(1))
             if stamp not in self.expected_stamps:
-                raise RuntimeError(f"Geometry rejection refers to a scan outside this bag: {stamp}")
+                raise RuntimeError(
+                    f"Geometry rejection refers to a scan outside this bag: {stamp}"
+                )
             value = reason.group(1).strip()
             if value == "pending_queue_limit":
                 raise RuntimeError("Physical scan queue overflowed; replay is incomplete")
@@ -66,13 +69,17 @@ class GeometryDropAudit:
         self.update()
         accounted = int(current["received"]) + len(self.drops)
         if accounted > expected_count:
-            raise RuntimeError(f"SLAM source accounting exceeds bag scan count: {accounted}>{expected_count}")
+            raise RuntimeError(
+                f"SLAM source accounting exceeds bag scan count: {accounted}>{expected_count}"
+            )
         return {
             "input_count": expected_count,
             "post_geometry_received_count": current["received"],
             "geometry_rejected_count": len(self.drops),
             "geometry_rejected_raw_stamps": sorted(self.drops),
-            "geometry_rejection_reasons": {str(key): self.drops[key] for key in sorted(self.drops)},
+            "geometry_rejection_reasons": {
+                str(key): self.drops[key] for key in sorted(self.drops)
+            },
             "duplicate_rejection_log_lines": self.duplicate_lines,
             "accounted_input_count": accounted,
             "input_accounting_closed": accounted == expected_count,
@@ -108,7 +115,9 @@ def await_response(node, future, deadline, description, processes=()):
     try:
         while not future.done():
             if any(process.poll() is not None for process in processes):
-                raise OfflineProcessStopped(f"Offline process stopped while waiting for {description}")
+                raise OfflineProcessStopped(
+                    f"Offline process stopped while waiting for {description}"
+                )
             rclpy.spin_once(node, timeout_sec=min(0.1, remaining(deadline, description)))
         if future.exception():
             raise future.exception()
@@ -241,7 +250,8 @@ def _process_token(pid):
 
 
 def spawn_owned_process(command, **kwargs):
-    """Own a fresh session and descendants retaining this private inherited tag.
+    """
+    Own a fresh session and descendants retaining this private inherited tag.
 
     The tag is an accidental PID-reuse guard, not a security boundary against
     another process of the same user. A child that clears it and escapes the
@@ -257,8 +267,11 @@ def spawn_owned_process(command, **kwargs):
     environment[_OWNER_ENV] = token
     process = subprocess.Popen(command, env=environment, start_new_session=True, **kwargs)
     identity = _process_identity(process.pid)
-    process._slam_process_owner = {"token": token, "sid": process.pid,
-                                   "leader_start_ticks": None if identity is None else identity.start_ticks}
+    process._slam_process_owner = {
+        "token": token,
+        "sid": process.pid,
+        "leader_start_ticks": None if identity is None else identity.start_ticks,
+    }
     return process
 
 
@@ -287,8 +300,11 @@ def _owned_members(owner):
                     time.sleep(0.005)
             continue
         if token == owner["token"]:
-            if (identity.pid == owner["sid"] and owner["leader_start_ticks"] is not None
-                    and identity.start_ticks != owner["leader_start_ticks"]):
+            if (
+                identity.pid == owner["sid"]
+                and owner["leader_start_ticks"] is not None
+                and identity.start_ticks != owner["leader_start_ticks"]
+            ):
                 raise RuntimeError("Owned offline leader identity changed")
             members.append(identity)
         elif identity.session_id == owner["sid"]:
@@ -311,11 +327,15 @@ def _signal_owned(owner, sig, leader_only=False):
             # Opening a pidfd and then rechecking start ticks closes the PID reuse
             # gap between /proc enumeration and signal delivery.
             current = _process_identity(identity.pid)
-            if current is not None and current.state != "Z" and (
-                current.pid == identity.pid
-                and current.start_ticks == identity.start_ticks
-                and current.session_id == identity.session_id
-                and current.group_id == identity.group_id
+            if (
+                current is not None
+                and current.state != "Z"
+                and (
+                    current.pid == identity.pid
+                    and current.start_ticks == identity.start_ticks
+                    and current.session_id == identity.session_id
+                    and current.group_id == identity.group_id
+                )
             ):
                 token = _process_token(identity.pid)
                 if token == owner["token"]:
@@ -417,10 +437,16 @@ def run(args):
 
     def save_flow():
         value = flow.report(time.monotonic())
-        value.update(outcome=outcome, failure=failure, requested_max_rate=args.rate,
-                     status_timeout_sec=args.flow_control_timeout,
-                     peak_status_response_sec=flow_status_peak_sec, transport=flow_transport,
-                     actual_playback_wall_s=actual_playback_wall_s, actual_drain_wall_s=actual_drain_wall_s)
+        value.update(
+            outcome=outcome,
+            failure=failure,
+            requested_max_rate=args.rate,
+            status_timeout_sec=args.flow_control_timeout,
+            peak_status_response_sec=flow_status_peak_sec,
+            transport=flow_transport,
+            actual_playback_wall_s=actual_playback_wall_s,
+            actual_drain_wall_s=actual_drain_wall_s,
+        )
         flow_path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
 
     def clock_callback(message):
@@ -436,23 +462,46 @@ def run(args):
 
     def control_source(action, deadline):
         """Confirm a producer command, then observe its actual dependency boundary."""
-        record = {"action": action, "requested_wall_monotonic_s": time.monotonic(),
-                  "acknowledged": False}
+        record = {
+            "action": action,
+            "requested_wall_monotonic_s": time.monotonic(),
+            "acknowledged": False,
+        }
         flow_transport.append(record)
         save_flow()
         local_deadline = min(deadline, time.monotonic() + args.flow_control_timeout)
         try:
-            client, request = (pause_client, Pause.Request()) if action.startswith("pause_") else (resume_client, Resume.Request())
-            await_response(node, client.call_async(request), local_deadline, "Bag producer " + action, (launch, player))
-            observed = await_response(node, paused_client.call_async(IsPaused.Request()), local_deadline,
-                                      "Bag producer state confirmation", (launch, player))
+            client, request = (
+                (pause_client, Pause.Request())
+                if action.startswith("pause_")
+                else (resume_client, Resume.Request())
+            )
+            await_response(
+                node,
+                client.call_async(request),
+                local_deadline,
+                "Bag producer " + action,
+                (launch, player),
+            )
+            observed = await_response(
+                node,
+                paused_client.call_async(IsPaused.Request()),
+                local_deadline,
+                "Bag producer state confirmation",
+                (launch, player),
+            )
             expected = action.startswith("pause_")
             if bool(observed.paused) != expected:
                 raise RuntimeError("Bag producer pause acknowledgement disagrees with its state")
             current = status(local_deadline)
-            record.update(acknowledged=True, paused=expected, confirmed_wall_monotonic_s=time.monotonic(),
-                          clock_nanoseconds=current["clock_nanoseconds"], physical_pending=current["physical_pending"],
-                          outstanding=current["outstanding"])
+            record.update(
+                acknowledged=True,
+                paused=expected,
+                confirmed_wall_monotonic_s=time.monotonic(),
+                clock_nanoseconds=current["clock_nanoseconds"],
+                physical_pending=current["physical_pending"],
+                outstanding=current["outstanding"],
+            )
             next_action = flow.acknowledged(action, current, time.monotonic())
             save_flow()
             return next_action
@@ -541,12 +590,17 @@ def run(args):
                         f"Offline nodes stopped while initializing recorded time; see {log}"
                     )
                 rclpy.spin_once(node, timeout_sec=min(0.1, remaining(deadline, "Offline startup")))
-                if playback_clock is not None and resume_client.wait_for_service(
-                    timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
-                ) and pause_client.wait_for_service(
-                    timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
-                ) and paused_client.wait_for_service(
-                    timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
+                if (
+                    playback_clock is not None
+                    and resume_client.wait_for_service(
+                        timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
+                    )
+                    and pause_client.wait_for_service(
+                        timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
+                    )
+                    and paused_client.wait_for_service(
+                        timeout_sec=min(0.1, remaining(deadline, "Offline startup"))
+                    )
                 ):
                     current = status(deadline)
                     if current["clock_active"] and current["clock_nanoseconds"] == playback_clock:
@@ -574,7 +628,9 @@ def run(args):
                     if playback_status.exception():
                         raise playback_status.exception()
                     current = json.loads(playback_status.result().message)
-                    flow_status_peak_sec = max(flow_status_peak_sec, time.monotonic() - playback_status_started)
+                    flow_status_peak_sec = max(
+                        flow_status_peak_sec, time.monotonic() - playback_status_started
+                    )
                     playback_status = None
                     if current["invalid"]:
                         raise RuntimeError(f"SLAM rejected invalid inputs: {current}; see {log}")
@@ -587,11 +643,20 @@ def run(args):
                     # Stop supplying new work before failing a stale consumer.
                     # This is a failed run, never a successful drained boundary.
                     try:
-                        local = min(playback_deadline, time.monotonic() + args.flow_control_timeout)
-                        await_response(node, pause_client.call_async(Pause.Request()), local,
-                                       "Emergency producer pause after stale queue status", (launch, player))
+                        local = min(
+                            playback_deadline, time.monotonic() + args.flow_control_timeout
+                        )
+                        await_response(
+                            node,
+                            pause_client.call_async(Pause.Request()),
+                            local,
+                            "Emergency producer pause after stale queue status",
+                            (launch, player),
+                        )
                     finally:
-                        raise TimeoutError(f"SLAM queue status exceeded {args.flow_control_timeout}s; see {log}")
+                        raise TimeoutError(
+                            f"SLAM queue status exceeded {args.flow_control_timeout}s; see {log}"
+                        )
             if playback_status is not None:
                 playback_status.cancel()
                 playback_status = None
@@ -632,14 +697,23 @@ def run(args):
                 queue=current,
                 geometry_rejected_raw_stamps=accounting["geometry_rejected_raw_stamps"],
                 input_accounting=accounting,
-                accounting_contract="native post-geometry received + unique explicit geometry-rejected bag source IDs == input count; zero queued/in-flight work and accepted == completed; keyframe omissions are not rejections",
+                accounting_contract=(
+                    "native post-geometry received + unique explicit geometry-rejected bag "
+                    "source IDs == input count; zero queued/in-flight work and accepted == "
+                    "completed; keyframe omissions are not rejections"
+                ),
                 rate=args.rate,
-                rate_semantics="maximum source rate; bounded producer pauses are included in wall time",
+                rate_semantics=(
+                    "maximum source rate; bounded producer pauses are included in wall time"
+                ),
                 producer_flow=flow.report(time.monotonic()),
                 producer_flow_path=str(flow_path),
                 actual_playback_wall_s=actual_playback_wall_s,
                 actual_drain_wall_s=actual_drain_wall_s,
-                phase_wall_semantics="controller monotonic intervals: initial Resume request to observed successful producer exit; exit to complete native/geometry input closure",
+                phase_wall_semantics=(
+                    "controller monotonic intervals: initial Resume request to observed "
+                    "successful producer exit; exit to complete native/geometry input closure"
+                ),
                 domain_id=args.domain_id,
                 clock_primed=True,
                 backend=json.loads((share / "hardware_build.json").read_text()),
@@ -660,7 +734,9 @@ def run(args):
             lambda: playback_status.cancel() if playback_status is not None else None,
             lambda: stop_process(player),
             lambda: stop_process(launch, launch=True),
-            node.destroy_node, rclpy.shutdown, lease.close,
+            node.destroy_node,
+            rclpy.shutdown,
+            lease.close,
         ]
         for action in actions:
             try:
@@ -669,15 +745,20 @@ def run(args):
                 cleanup_errors.append(error)
         if cleanup_errors:
             prior = "" if failure is None else failure + "; "
-            failure = prior + "cleanup_failed: " + "; ".join(
-                f"{type(error).__name__}: {error}" for error in cleanup_errors)
+            failure = (
+                prior
+                + "cleanup_failed: "
+                + "; ".join(f"{type(error).__name__}: {error}" for error in cleanup_errors)
+            )
             outcome = "failed"
         try:
             save_flow()
         except BaseException as error:
             cleanup_errors.append(error)
         if cleanup_errors:
-            raise RuntimeError(f"Offline cleanup failed: {failure or cleanup_errors[0]}") from cleanup_errors[0]
+            raise RuntimeError(
+                f"Offline cleanup failed: {failure or cleanup_errors[0]}"
+            ) from cleanup_errors[0]
 
 
 def main():
@@ -694,20 +775,34 @@ def main():
     parser.add_argument("--map-name", default="auto")
     parser.add_argument("--slam-params-file", type=Path)
     parser.add_argument("--domain-id", type=int, default=97)
-    parser.add_argument("--rate", type=float, default=0.5,
-                        help="Maximum source playback multiplier; dependency-aware pauses add wall time")
+    parser.add_argument(
+        "--rate",
+        type=float,
+        default=0.5,
+        help="Maximum source playback multiplier; dependency-aware pauses add wall time",
+    )
     parser.add_argument(
         "--ekf-warmup",
         type=float,
         default=0.5,
-        help="Skip this many seconds of scans while replayed odom/IMU initialize EKF; recorded route skips none",
+        help=(
+            "Skip this many seconds of scans while replayed odom/IMU initialize EKF; recorded "
+            "route skips none"
+        ),
     )
     parser.add_argument("--startup-timeout", type=float, default=60.0)
     parser.add_argument("--drain-timeout", type=float, default=60.0)
     parser.add_argument("--playback-timeout", type=float, default=3600.0)
     parser.add_argument("--save-timeout", type=float, default=DEFAULT_SAVE_TIMEOUT)
-    parser.add_argument("--flow-control-timeout", type=float, default=2.0,
-                        help="Finite producer command/consumer status deadline; pauses preserve original data and clock")
+    parser.add_argument(
+        "--flow-control-timeout",
+        type=float,
+        default=2.0,
+        help=(
+            "Finite producer command/consumer status deadline; pauses preserve original data "
+            "and clock"
+        ),
+    )
     args = parser.parse_args()
     if not math.isfinite(args.rate) or args.rate <= 0:
         parser.error("--rate must be finite and positive")
