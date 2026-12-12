@@ -56,7 +56,7 @@ int main(int argc, char **argv) {
   NativeOracle oracle;
   OmniVelocityLimits reference;
   reference.configure({.5, -.2, .3, .65});
-  for (const auto request : std::vector<std::pair<double, bool>>{
+  for (const auto &request : std::vector<std::pair<double, bool>>{
            {20, true}, {60, true}, {.1, false}, {0, false}, {0, true}}) {
     oracle.setSpeedLimit(request.first, request.second);
     reference.update(request.first, request.second);
@@ -129,7 +129,7 @@ int main(int argc, char **argv) {
       pose(.4, 0), pose(-.4, 0), pose(0, .4), pose(.3, .3, 1), pose(0, 0, 1),
       pose(.8, 0), pose(-.8, 0), pose(0, .8), pose(.8, .2, 1)};
   int count = 0;
-  for (const auto request :
+  for (const auto &request :
        std::vector<std::pair<double, bool>>{{20, true},
                                             {60, true},
                                             {20, true},
@@ -205,9 +205,12 @@ int main(int argc, char **argv) {
     batch_path.poses.push_back(pose(i * .01, 0));
   controller.setPlan(batch_path);
   cpu_controller.setPlan(batch_path);
+  const geometry_msgs::msg::Twist stationary_velocity{};
   const auto before_batch = controller.controllerStatistics();
-  const auto cpu_command = cpu_controller.computeVelocityCommands(batch_start, {}, &checker).twist;
-  const auto batch_command = controller.computeVelocityCommands(batch_start, {}, &checker).twist;
+  const auto cpu_command =
+      cpu_controller.computeVelocityCommands(batch_start, stationary_velocity, &checker).twist;
+  const auto batch_command =
+      controller.computeVelocityCommands(batch_start, stationary_velocity, &checker).twist;
   assert(std::abs(batch_command.linear.x - cpu_command.linear.x) < 1e-12);
   assert(std::abs(batch_command.linear.y - cpu_command.linear.y) < 1e-12);
   assert(std::abs(batch_command.angular.z - cpu_command.angular.z) < 1e-12);
@@ -290,7 +293,7 @@ int main(int argc, char **argv) {
     path.poses = {start, pose(.1, 0)};
     controller.setPlan(path);
     const auto before_fault = controller.controllerStatistics();
-    out = controller.computeVelocityCommands(start, {}, &checker).twist;
+    out = controller.computeVelocityCommands(start, stationary_velocity, &checker).twist;
     bounded(out, {}, true);
     const auto after_fault = controller.controllerStatistics();
     assert(after_fault.compute_failures == before_fault.compute_failures + 1);
@@ -298,7 +301,7 @@ int main(int argc, char **argv) {
     // Restore valid geometry and make a small clear query. This path would
     // normally take CPU early exits and must still honor the controller latch.
     map->setRobotFootprint(valid_footprint);
-    out = controller.computeVelocityCommands(start, {}, &checker).twist;
+    out = controller.computeVelocityCommands(start, stationary_velocity, &checker).twist;
     bounded(out, {}, true);
     const auto after_latched = controller.controllerStatistics();
     assert(after_latched.compute_failures == after_fault.compute_failures);

@@ -359,8 +359,9 @@ TEST_F(X10Test, FiltersRawDistancesAndStillPublishesSparseSweeps) {
     EXPECT_GT(valid, 0);
     EXPECT_LT(valid, 50);
     for (float range : scan.ranges) {
-      if (std::isfinite(range))
+      if (std::isfinite(range)) {
         EXPECT_NEAR(range, 2.3f, 1e-5);
+      }
     }
   }
 }
@@ -390,8 +391,9 @@ TEST_F(X10Test, MotorCommandsUseFixedProtocolAndResumeAcquisition) {
     EXPECT_EQ(bytes[185], value);
     EXPECT_EQ(bytes[186], 0xFA);
     EXPECT_EQ(bytes[187], 0xFB);
-    if (value == 0)
+    if (value == 0) {
       EXPECT_TRUE(actual.poll());
+    }
   }
   auto source = std::make_shared<PacketSource>();
   source->packets.push_back(makePacket(0, 1500));

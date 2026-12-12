@@ -2,19 +2,23 @@
 
 #include <cstdint>
 
-namespace duojin02 {
-struct QuaternionWxyz {
+namespace duojin02
+{
+struct QuaternionWxyz
+{
   float w{1.0f};
   float x{0.0f};
   float y{0.0f};
   float z{0.0f};
 };
 
-class QuaternionSolution {
+class QuaternionSolution
+{
 public:
   QuaternionSolution() = default;
 
-  explicit QuaternionSolution(float kp, float ki) {
+  explicit QuaternionSolution(float kp, float ki)
+  {
     set_gains(kp, ki);
   }
 
@@ -22,39 +26,46 @@ public:
 
   void set_gains(float kp, float ki) noexcept;
 
-  float kp() const noexcept {
+  float kp() const noexcept
+  {
     return kp_;
   }
 
-  float ki() const noexcept {
+  float ki() const noexcept
+  {
     return ki_;
   }
 
   void set_g_ref(float g_ref) noexcept;
 
-  float g_ref() const noexcept {
+  float g_ref() const noexcept
+  {
     return g_ref_;
   }
 
   void set_gate_width_g(float gate_width_g) noexcept;
 
-  float gate_width_g() const noexcept {
+  float gate_width_g() const noexcept
+  {
     return gate_width_g_;
   }
 
   void set_gate_min_weight(float w_min) noexcept;
 
-  float gate_min_weight() const noexcept {
+  float gate_min_weight() const noexcept
+  {
     return gate_min_weight_;
   }
 
   void set_accel_lpf_alpha(float alpha) noexcept;
 
-  float accel_lpf_alpha() const noexcept {
+  float accel_lpf_alpha() const noexcept
+  {
     return accel_lpf_alpha_;
   }
 
-  QuaternionWxyz quaternion() const noexcept {
+  QuaternionWxyz quaternion() const noexcept
+  {
     return q_;
   }
 

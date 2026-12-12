@@ -33,8 +33,9 @@ endif()
 add_executable(duojin02_base_driver_node src/duojin02_base_driver.cpp src/quaternion_solution.cpp)
 
 target_include_directories(
-  duojin02_base_driver_node PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-                                   $<INSTALL_INTERFACE:include>)
+  duojin02_base_driver_node PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>)
 
 ament_target_dependencies(
   duojin02_base_driver_node

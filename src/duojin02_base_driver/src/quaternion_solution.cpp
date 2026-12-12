@@ -3,62 +3,76 @@
 #include <cmath>
 #include <limits>
 
-namespace duojin02 {
+namespace duojin02
+{
 
-inline bool QuaternionSolution::finite(float v) noexcept {
+inline bool QuaternionSolution::finite(float v) noexcept
+{
   return std::isfinite(static_cast<double>(v));
 }
 
-inline float QuaternionSolution::inv_sqrt(float v) noexcept {
+inline float QuaternionSolution::inv_sqrt(float v) noexcept
+{
   return 1.0f / std::sqrt(v);
 }
 
-inline float QuaternionSolution::clamp(float v, float lo, float hi) noexcept {
+inline float QuaternionSolution::clamp(float v, float lo, float hi) noexcept
+{
   return (v < lo) ? lo : (v > hi) ? hi : v;
 }
 
-void QuaternionSolution::reset() noexcept {
+void QuaternionSolution::reset() noexcept
+{
   q_ = QuaternionWxyz{};
   ex_int_ = ey_int_ = ez_int_ = 0.0f;
   accel_lpf_init_ = false;
   ax_lpf_ = ay_lpf_ = az_lpf_ = 0.0f;
 }
 
-void QuaternionSolution::set_gains(float kp, float ki) noexcept {
+void QuaternionSolution::set_gains(float kp, float ki) noexcept
+{
   kp_ = (kp >= 0.0f) ? kp : 0.0f;
   ki_ = (ki >= 0.0f) ? ki : 0.0f;
 }
 
-void QuaternionSolution::set_g_ref(float g_ref) noexcept {
+void QuaternionSolution::set_g_ref(float g_ref) noexcept
+{
   if (finite(g_ref) && g_ref > 1e-6f) {
     g_ref_ = g_ref;
   }
 }
 
-void QuaternionSolution::set_gate_width_g(float gate_width_g) noexcept {
+void QuaternionSolution::set_gate_width_g(float gate_width_g) noexcept
+{
   if (finite(gate_width_g) && gate_width_g > 0.0f) {
     gate_width_g_ = gate_width_g;
   }
 }
 
-void QuaternionSolution::set_gate_min_weight(float w_min) noexcept {
+void QuaternionSolution::set_gate_min_weight(float w_min) noexcept
+{
   if (finite(w_min)) {
     gate_min_weight_ = clamp(w_min, 0.0f, 1.0f);
   }
 }
 
-void QuaternionSolution::set_accel_lpf_alpha(float alpha) noexcept {
+void QuaternionSolution::set_accel_lpf_alpha(float alpha) noexcept
+{
   if (finite(alpha)) {
     accel_lpf_alpha_ = clamp(alpha, 0.0f, 1.0f);
   }
 }
 
-bool QuaternionSolution::update(float gx, float gy, float gz, float ax, float ay, float az,
-                                float dt) noexcept {
-  if (!finite(dt) || dt <= 0.0f)
+bool QuaternionSolution::update(
+  float gx, float gy, float gz, float ax, float ay, float az,
+  float dt) noexcept
+{
+  if (!finite(dt) || dt <= 0.0f) {
     return false;
-  if (dt > 0.5f)
+  }
+  if (dt > 0.5f) {
     return false;
+  }
 
   if (!finite(gx) || !finite(gy) || !finite(gz) || !finite(ax) || !finite(ay) || !finite(az)) {
     return false;

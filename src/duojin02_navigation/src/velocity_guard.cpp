@@ -158,7 +158,7 @@ private:
     pending_scans_.clear();
     have_scan_ = false;
     scan_invalid_ = true;
-    publish({}, "scan_invalid", 0, Clock::now());
+    publish(geometry_msgs::msg::Twist{}, "scan_invalid", 0, Clock::now());
   }
 
   void receiveScan(const sensor_msgs::msg::LaserScan::ConstSharedPtr &m) {

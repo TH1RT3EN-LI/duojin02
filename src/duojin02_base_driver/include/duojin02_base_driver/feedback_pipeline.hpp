@@ -12,34 +12,40 @@
 
 #include "duojin02_base_driver/driver_types.hpp"
 
-namespace duojin02 {
+namespace duojin02
+{
 
-class FeedbackParser {
+class FeedbackParser
+{
 public:
   using Frame = std::array<uint8_t, RECEIVE_DATA_SIZE>;
 
-  bool push(uint8_t byte, Frame &frame) {
+  bool push(uint8_t byte, Frame & frame)
+  {
     ++bytes_received;
     if (size_ == 0 && byte != FRAME_HEADER) {
       ++bytes_discarded;
       return false;
     }
     buffer_[size_++] = byte;
-    if (size_ != buffer_.size())
+    if (size_ != buffer_.size()) {
       return false;
+    }
     uint8_t checksum = 0;
-    for (size_t i = 0; i < buffer_.size() - 2; ++i)
+    for (size_t i = 0; i < buffer_.size() - 2; ++i) {
       checksum ^= buffer_[i];
+    }
     if (buffer_.back() == FRAME_TAIL && checksum == buffer_[buffer_.size() - 2]) {
       frame = buffer_;
       size_ = 0;
       ++frames_received;
       return true;
     }
-    if (buffer_.back() != FRAME_TAIL)
+    if (buffer_.back() != FRAME_TAIL) {
       ++tail_errors;
-    else
+    } else {
       ++checksum_errors;
+    }
     const auto next = std::find(buffer_.begin() + 1, buffer_.end(), FRAME_HEADER);
     const size_t skipped = static_cast<size_t>(next - buffer_.begin());
     std::move(next, buffer_.end(), buffer_.begin());
@@ -48,7 +54,8 @@ public:
     return false;
   }
 
-  void reset() {
+  void reset()
+  {
     bytes_discarded += size_;
     size_ = 0;
   }
@@ -62,14 +69,20 @@ private:
 };
 
 // The caller serializes access; overflow keeps recent feedback and is accounted.
-template<class Sample> class FeedbackQueue {
+template<class Sample>
+class FeedbackQueue
+{
 public:
-  explicit FeedbackQueue(size_t capacity = 256) : capacity_(capacity) {
-    if (!capacity)
+  explicit FeedbackQueue(size_t capacity = 256)
+  : capacity_(capacity)
+  {
+    if (!capacity) {
       throw std::invalid_argument("feedback_queue_capacity must be positive");
+    }
   }
 
-  void push(Sample sample) {
+  void push(Sample sample)
+  {
     if (samples_.size() == capacity_) {
       samples_.pop_front();
       ++overflow_dropped;
@@ -79,7 +92,8 @@ public:
     high_watermark = std::max(high_watermark, samples_.size());
   }
 
-  std::vector<Sample> take(size_t maximum) {
+  std::vector<Sample> take(size_t maximum)
+  {
     std::vector<Sample> result;
     result.reserve(std::min(maximum, samples_.size()));
     while (!samples_.empty() && result.size() < maximum) {
@@ -90,7 +104,8 @@ public:
     return result;
   }
 
-  void clear() {
+  void clear()
+  {
     discarded += samples_.size();
     samples_.clear();
   }
