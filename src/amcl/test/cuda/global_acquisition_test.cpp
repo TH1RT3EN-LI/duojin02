@@ -23,10 +23,10 @@ namespace
 {
 void check(bool condition, const char * message)
 {if (!condition) {throw std::runtime_error(message);}}
-using Map = std::unique_ptr<map_t, decltype(&map_free)>;
+using Map = std::unique_ptr<map_t, decltype(&dj_map_free)>;
 Map makeMap(bool asymmetric, double ox = 0, double oy = 0)
 {
-  Map map(map_alloc(), map_free);
+  Map map(dj_map_alloc(), dj_map_free);
   map->size_x = map->size_y = 120;
   map->scale = .05; map->origin_x = ox; map->origin_y = oy;
   map->cells = static_cast<map_cell_t *>(std::calloc(120 * 120, sizeof(map_cell_t)));
@@ -38,7 +38,7 @@ Map makeMap(bool asymmetric, double ox = 0, double oy = 0)
       map->cells[MAP_INDEX(map.get(), x, y)].occ_state = boundary || object1 || object2 ? 1 : -1;
     }
   }
-  map_update_cspace(map.get(), 2.0);
+  dj_map_update_cspace(map.get(), 2.0);
   return map;
 }
 std::vector<AcquisitionPoint> scan(const map_t & map, AcquisitionPose pose)
@@ -46,7 +46,7 @@ std::vector<AcquisitionPoint> scan(const map_t & map, AcquisitionPose pose)
   std::vector<AcquisitionPoint> points;
   for (int beam = 0; beam < 120; ++beam) {
     const double angle = -M_PI + beam * 2 * M_PI / 120;
-    const double range = map_calc_range(const_cast<map_t *>(&map), pose.x, pose.y,
+    const double range = dj_map_calc_range(const_cast<map_t *>(&map), pose.x, pose.y,
       pose.yaw + angle, 8.0);
     if (range < 8.0) {points.push_back({range * std::cos(angle), range * std::sin(angle)});}
   }

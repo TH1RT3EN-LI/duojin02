@@ -118,7 +118,7 @@ inline FineModeSet resolveFineModes(const pf_sample_set_t &set, double position_
   FineModeSet result;
   result.position_bandwidth = position_bandwidth;
   result.yaw_bandwidth = yaw_bandwidth;
-  result.modes.resize(mode_ids.size(), {0.0, pf_vector_zero(), pf_matrix_zero(), true});
+  result.modes.resize(mode_ids.size(), {0.0, dj_pf_vector_zero(), dj_pf_matrix_zero(), true});
   std::vector<double> cosines(mode_ids.size(), 0), sines(mode_ids.size(), 0),
       min_yaw(mode_ids.size(), INFINITY), max_yaw(mode_ids.size(), -INFINITY);
   std::map<std::tuple<double, double, double>, int> labels;

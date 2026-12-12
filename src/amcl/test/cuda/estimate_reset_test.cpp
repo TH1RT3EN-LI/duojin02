@@ -25,7 +25,7 @@ public:
 class LaserSpy : public dj::amcl::Laser {
 public:
   explicit LaserSpy(map_t * map) : Laser(120, map) {
-    pf_vector_t pose = pf_vector_zero(); SetLaserPose(pose);
+    pf_vector_t pose = dj_pf_vector_zero(); SetLaserPose(pose);
   }
   bool sensorUpdate(pf_t *, dj::amcl::LaserData *) override
   {throw std::runtime_error("acquisition scan entered PF sensor likelihood");}
@@ -53,13 +53,13 @@ public:
   explicit ResetProbe(bool enabled = false) : AmclNode(rclcpp::NodeOptions().parameter_overrides(
     {rclcpp::Parameter("global_acquisition_enabled", enabled)})), enabled_(enabled) {}
   void run() {
-    map_ = map_alloc();
+    map_ = dj_map_alloc();
     map_->size_x = map_->size_y = 20;
     map_->scale = 0.05;
     map_->cells = static_cast<map_cell_t *>(std::calloc(400, sizeof(map_cell_t)));
     for (int i = 0; i < 400; ++i) {map_->cells[i].occ_state = -1;}
     createFreeSpaceVector();
-    pf_ = pf_alloc(2, 16, 0, 0, uniformPoseGenerator);
+    pf_ = dj_pf_alloc(2, 16, 0, 0, uniformPoseGenerator);
     sigma_hit_ = .025;
     latest_tf_valid_ = first_pose_sent_ = sent_first_transform_ = true;
     estimate_contract_.recordAccepted("laser:10", 10, 12, 13, 14);
@@ -78,7 +78,7 @@ public:
       lasers_update_.push_back(true); frame_to_laser_["laser"] = 0;
       scan_geometry_config_.enabled = true;
       active_ = true; first_map_received_ = true; pf_init_ = true;
-      pf_odom_pose_ = pf_vector_zero();
+      pf_odom_pose_ = dj_pf_vector_zero();
       d_thresh_ = a_thresh_ = .01; laser_min_range_ = 0; laser_max_range_ = 8; max_beams_ = 120;
       auto scan = std::make_shared<sensor_msgs::msg::LaserScan>();
       scan->header.frame_id = "laser"; scan->header.stamp.sec = 1;
@@ -95,7 +95,7 @@ public:
       active_ = false;
     } else {check(!global_acquisition_pending_, "compatibility path entered acquisition");}
     // Dynamic PF reinitialization and configure both enter initParticleFilter.
-    pf_free(pf_); pf_ = nullptr;
+    dj_pf_free(pf_); pf_ = nullptr;
     min_particles_ = 2; max_particles_ = 16;
     alpha_slow_ = alpha_fast_ = 0; pf_err_ = .05; pf_z_ = .99;
     for (int i=0; i<3; ++i) {init_pose_[i]=0; init_cov_[i]=.001;}

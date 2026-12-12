@@ -56,18 +56,18 @@ int64_t floor_div(int64_t numerator, int64_t denominator)
 // occupied cell in each column, then take the lower envelope of the horizontal
 // squared-distance parabolas. Selecting the envelope uses integer arithmetic;
 // only the final square root and conversion to metres are floating point.
-void map_update_cspace(map_t * map, double max_occ_dist)
+void dj_map_update_cspace(map_t * map, double max_occ_dist)
 {
   if (!map || !map->cells || map->size_x <= 0 || map->size_y <= 0 ||
     !std::isfinite(map->scale) || map->scale <= 0.0 ||
     !std::isfinite(max_occ_dist) || max_occ_dist < 0.0)
   {
-    throw std::invalid_argument("map_update_cspace: invalid map or distance limit");
+    throw std::invalid_argument("dj_map_update_cspace: invalid map or distance limit");
   }
   const size_t width = static_cast<size_t>(map->size_x);
   const size_t height = static_cast<size_t>(map->size_y);
   if (height > std::numeric_limits<size_t>::max() / width) {
-    throw std::length_error("map_update_cspace: map dimensions overflow");
+    throw std::length_error("dj_map_update_cspace: map dimensions overflow");
   }
   const size_t count = width * height;
   constexpr int32_t absent = std::numeric_limits<int32_t>::max();

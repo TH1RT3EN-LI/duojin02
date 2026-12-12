@@ -75,7 +75,7 @@ BeamModel::sensorFunction(LaserData * data, pf_sample_set_t * set)
     sample = set->samples + j;
     pose = sample->pose;
 
-    pose = pf_vector_coord_add(self->laser_pose_, pose);
+    pose = dj_pf_vector_coord_add(self->laser_pose_, pose);
 
     p = 1.0;
 
@@ -89,7 +89,7 @@ BeamModel::sensorFunction(LaserData * data, pf_sample_set_t * set)
 
       obs_bearing = data->ranges[i][1];
 
-      map_range = map_calc_range(
+      map_range = dj_map_calc_range(
         self->map_, pose.v[0], pose.v[1],
         pose.v[2] + obs_bearing, data->range_max);
       pz = 0.0;
@@ -136,7 +136,7 @@ BeamModel::sensorUpdate(pf_t * pf, LaserData * data)
   if (max_beams_ < 2) {
     return false;
   }
-  pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
+  dj_pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
 
   return true;
 }

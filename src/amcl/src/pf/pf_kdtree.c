@@ -66,7 +66,7 @@ static void pf_kdtree_cluster_node(pf_kdtree_t * self, pf_kdtree_node_t * node, 
 
 
 // Create a tree
-pf_kdtree_t * pf_kdtree_alloc(int max_size)
+pf_kdtree_t * dj_pf_kdtree_alloc(int max_size)
 {
   pf_kdtree_t * self;
 
@@ -89,7 +89,7 @@ pf_kdtree_t * pf_kdtree_alloc(int max_size)
 
 
 // Destroy a tree
-void pf_kdtree_free(pf_kdtree_t * self)
+void dj_pf_kdtree_free(pf_kdtree_t * self)
 {
   free(self->nodes);
   free(self);
@@ -97,7 +97,7 @@ void pf_kdtree_free(pf_kdtree_t * self)
 
 
 // Clear all entries from the tree
-void pf_kdtree_clear(pf_kdtree_t * self)
+void dj_pf_kdtree_clear(pf_kdtree_t * self)
 {
   self->root = NULL;
   self->leaf_count = 0;
@@ -106,7 +106,7 @@ void pf_kdtree_clear(pf_kdtree_t * self)
 
 
 // Insert a pose into the tree.
-void pf_kdtree_insert(pf_kdtree_t * self, pf_vector_t pose, double value)
+void dj_pf_kdtree_insert(pf_kdtree_t * self, pf_vector_t pose, double value)
 {
   int key[3];
 
@@ -120,7 +120,7 @@ void pf_kdtree_insert(pf_kdtree_t * self, pf_vector_t pose, double value)
 
 
 // Determine the cluster label for the given pose
-int pf_kdtree_get_cluster(pf_kdtree_t * self, pf_vector_t pose)
+int dj_pf_kdtree_get_cluster(pf_kdtree_t * self, pf_vector_t pose)
 {
   int key[3];
   pf_kdtree_node_t * node;
@@ -260,7 +260,7 @@ pf_kdtree_node_t * pf_kdtree_find_node(pf_kdtree_t * self, pf_kdtree_node_t * no
 
 
 // Cluster the leaves in the tree
-void pf_kdtree_cluster(pf_kdtree_t * self)
+void dj_pf_kdtree_cluster(pf_kdtree_t * self)
 {
   int i;
   int queue_count, cluster_count;

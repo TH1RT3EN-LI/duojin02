@@ -30,7 +30,7 @@ class ControlledLaser : public dj::amcl::LikelihoodFieldModelProb
 public:
   explicit ControlledLaser(map_t * map)
   : LikelihoodFieldModelProb(.85, .15, .025, 2.0, false, .5, .3, .9, 120, map)
-  {pf_vector_t origin = pf_vector_zero(); SetLaserPose(origin);}
+  {pf_vector_t origin = dj_pf_vector_zero(); SetLaserPose(origin);}
   int mode{0}, calls{0};
   bool sensorUpdate(pf_t * pf, dj::amcl::LaserData * data) override
   {
@@ -56,7 +56,7 @@ public:
   {
     initParameters(); initTransforms(); initPubSub();
     pose_pub_->on_activate(); particle_cloud_pub_->on_activate(); estimate_contract_pub_->on_activate();
-    map_ = map_alloc(); map_->size_x = map_->size_y = 120; map_->scale = .05;
+    map_ = dj_map_alloc(); map_->size_x = map_->size_y = 120; map_->scale = .05;
     map_->cells = static_cast<map_cell_t *>(std::calloc(120 * 120, sizeof(map_cell_t)));
     for (int y = 0; y < 120; ++y) {
       for (int x = 0; x < 120; ++x) {
@@ -66,7 +66,7 @@ public:
       }
     }
     createFreeSpaceVector();
-    pf_ = pf_alloc(100, 300, 0, 0, uniformPoseGenerator);
+    pf_ = dj_pf_alloc(100, 300, 0, 0, uniformPoseGenerator);
     auto motion = std::make_shared<MotionRecorder>(); motion_model_ = motion;
     auto laser = std::make_unique<ControlledLaser>(map_); auto * control = laser.get();
     lasers_.push_back(std::move(laser)); lasers_update_.push_back(true); frame_to_laser_["laser"] = 0;
@@ -102,7 +102,7 @@ public:
         geometry.odom_from_base_reference = {odom_x, 0, 0};
         for (int i = 0; i < 120; ++i) {
           const double angle = -M_PI + 2 * M_PI * i / 120;
-          const double range = map_calc_range(map_, .45, -.65, .73 + angle, 8);
+          const double range = dj_map_calc_range(map_, .45, -.65, .73 + angle, 8);
           scan->ranges.push_back(invalid ? NAN : range);
           if (invalid) {
             geometry.beams.push_back(dj::scan_geometry::Beam::invalid(i,

@@ -47,8 +47,8 @@ int main() {
   check(!c.duplicate_source_consumed && c.first_available_steady_ns == 37,
     "new accepted source did not advance availability");
   c.resetObservation(); check(!c.valid_observation && c.source_id == "none", "reset stale observation");
-  pf_t * pf = pf_alloc(700, 3000, 0.0, 0.0, zero);
-  pf_init_model(pf, zero, nullptr);
+  pf_t * pf = dj_pf_alloc(700, 3000, 0.0, 0.0, zero);
+  dj_pf_init_model(pf, zero, nullptr);
   std::vector<double> resampled_means;
   double squares = 0.0;
   for (int trial = 0; trial < 100; ++trial) {
@@ -60,7 +60,7 @@ int main() {
     check(std::abs(fixed_mean) < 1e-15, "weighted pre-resample output is not fixed");
     check(std::abs(snapshot->clusters[0].covariance.m[0][0] - .0016) < 1e-15,
       "weighted covariance not refreshed");
-    pf_update_resample(pf, nullptr);
+    dj_pf_update_resample(pf, nullptr);
     const auto & after = pf->sets[pf->current_set];
     resampled_means.push_back(after.mean.v[0]); squares += after.mean.v[0] * after.mean.v[0];
     std::vector<pf_sample_t> actual(after.samples, after.samples + after.sample_count);
@@ -68,7 +68,7 @@ int main() {
     const int actual_count = after.sample_count;
     // Resampling the same posterior with the same seed without the snapshot must
     // produce the exact same next-step representation and the same next random.
-    seedPosterior(pf); srand48(10000 + trial); pf_update_resample(pf, nullptr);
+    seedPosterior(pf); srand48(10000 + trial); dj_pf_update_resample(pf, nullptr);
     const auto & control = pf->sets[pf->current_set];
     check(control.sample_count == actual_count, "snapshot changed KLD sample count");
     for (int i = 0; i < control.sample_count; ++i) {
@@ -84,7 +84,7 @@ int main() {
     check(snapshot->clusters[0].mean.v[0] == fixed_mean, "snapshot aliases PF buffer");
   }
   check(squares > 0.0, "control did not expose post-resample noise");
-  pf_free(pf);
+  dj_pf_free(pf);
   std::cout << "{\"passed\":true,\"trials\":100,\"snapshot_rng_path_exact\":true,"
     "\"snapshot_mean_rms_m\":0,\"post_resample_mean_rms_m\":" << std::sqrt(squares / 100)
     << ",\"scope\":\"synthetic PF contract; no physical accuracy claim\"}\n";

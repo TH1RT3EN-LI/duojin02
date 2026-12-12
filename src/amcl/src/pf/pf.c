@@ -65,7 +65,7 @@ static int pf_compare_lineage(const void * a, const void * b)
 
 
 // Create a new filter
-pf_t * pf_alloc(
+pf_t * dj_pf_alloc(
   int min_samples, int max_samples,
   double alpha_slow, double alpha_fast,
   pf_init_model_fn_t random_pose_fn)
@@ -112,14 +112,14 @@ pf_t * pf_alloc(
     }
 
     // HACK: is 3 times max_samples enough?
-    set->kdtree = pf_kdtree_alloc(3 * max_samples);
+    set->kdtree = dj_pf_kdtree_alloc(3 * max_samples);
 
     set->cluster_count = 0;
     set->cluster_max_count = max_samples;
     set->clusters = calloc(set->cluster_max_count, sizeof(pf_cluster_t));
 
-    set->mean = pf_vector_zero();
-    set->cov = pf_matrix_zero();
+    set->mean = dj_pf_vector_zero();
+    set->cov = dj_pf_matrix_zero();
   }
 
   pf->w_slow = 0.0;
@@ -129,19 +129,19 @@ pf_t * pf_alloc(
   pf->alpha_slow = alpha_slow;
   pf->alpha_fast = alpha_fast;
 
-  pf_init_converged(pf);
+  dj_pf_init_converged(pf);
 
   return pf;
 }
 
 // Free an existing filter
-void pf_free(pf_t * pf)
+void dj_pf_free(pf_t * pf)
 {
   int i;
 
   for (i = 0; i < 2; i++) {
     free(pf->sets[i].clusters);
-    pf_kdtree_free(pf->sets[i].kdtree);
+    dj_pf_kdtree_free(pf->sets[i].kdtree);
     free(pf->sets[i].samples);
     free(pf->sets[i].log_likelihoods);
     free(pf->sets[i].sensor_prior_weights);
@@ -150,7 +150,7 @@ void pf_free(pf_t * pf)
 }
 
 // Initialize the filter using a guassian
-void pf_init(pf_t * pf, pf_vector_t mean, pf_matrix_t cov)
+void dj_pf_init(pf_t * pf, pf_vector_t mean, pf_matrix_t cov)
 {
   int i;
   pf_sample_set_t * set;
@@ -160,34 +160,34 @@ void pf_init(pf_t * pf, pf_vector_t mean, pf_matrix_t cov)
   set = pf->sets + pf->current_set;
 
   // Create the kd tree for adaptive sampling
-  pf_kdtree_clear(set->kdtree);
+  dj_pf_kdtree_clear(set->kdtree);
 
   set->sample_count = pf->max_samples;
 
-  pdf = pf_pdf_gaussian_alloc(mean, cov);
+  pdf = dj_pf_pdf_gaussian_alloc(mean, cov);
 
   for (i = 0; i < set->sample_count; i++) {
     sample = set->samples + i;
     sample->weight = 1.0 / pf->max_samples;
     sample->lineage = ++pf->next_lineage;
-    sample->pose = pf_pdf_gaussian_sample(pdf);
+    sample->pose = dj_pf_pdf_gaussian_sample(pdf);
 
-    pf_kdtree_insert(set->kdtree, sample->pose, sample->weight);
+    dj_pf_kdtree_insert(set->kdtree, sample->pose, sample->weight);
   }
 
   pf->w_slow = pf->w_fast = 0.0;
   pf->log_w_slow = pf->log_w_fast = -INFINITY;
 
-  pf_pdf_gaussian_free(pdf);
+  dj_pf_pdf_gaussian_free(pdf);
 
-  pf_cluster_stats(pf, set);
+  dj_pf_cluster_stats(pf, set);
 
-  pf_init_converged(pf);
+  dj_pf_init_converged(pf);
 }
 
 
 // Initialize the filter using some model
-void pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data)
+void dj_pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data)
 {
   int i;
   pf_sample_set_t * set;
@@ -196,7 +196,7 @@ void pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data)
   set = pf->sets + pf->current_set;
 
   // Create the kd tree for adaptive sampling
-  pf_kdtree_clear(set->kdtree);
+  dj_pf_kdtree_clear(set->kdtree);
 
   set->sample_count = pf->max_samples;
 
@@ -206,18 +206,18 @@ void pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data)
     sample->lineage = ++pf->next_lineage;
     sample->pose = (*init_fn)(init_data);
 
-    pf_kdtree_insert(set->kdtree, sample->pose, sample->weight);
+    dj_pf_kdtree_insert(set->kdtree, sample->pose, sample->weight);
   }
 
   pf->w_slow = pf->w_fast = 0.0;
   pf->log_w_slow = pf->log_w_fast = -INFINITY;
 
-  pf_cluster_stats(pf, set);
+  dj_pf_cluster_stats(pf, set);
 
-  pf_init_converged(pf);
+  dj_pf_init_converged(pf);
 }
 
-void pf_init_converged(pf_t * pf)
+void dj_pf_init_converged(pf_t * pf)
 {
   pf_sample_set_t * set;
   set = pf->sets + pf->current_set;
@@ -225,7 +225,7 @@ void pf_init_converged(pf_t * pf)
   pf->converged = 0;
 }
 
-int pf_update_converged(pf_t * pf)
+int dj_pf_update_converged(pf_t * pf)
 {
   int i;
   pf_sample_set_t * set;
@@ -274,7 +274,7 @@ static double pf_log_average(double previous, double value, double alpha)
   if (alpha == 1.0) {return value;}
   return pf_log_add(log1p(-alpha) + previous, log(alpha) + value);
 }
-const char * pf_sensor_status_name(pf_sensor_status_t status)
+const char * dj_pf_sensor_status_name(pf_sensor_status_t status)
 {
   switch (status) {
     case PF_SENSOR_OK: return "ok";
@@ -284,7 +284,7 @@ const char * pf_sensor_status_name(pf_sensor_status_t status)
     default: return "unknown";
   }
 }
-const char * pf_resample_stop_name(pf_resample_stop_t reason)
+const char * dj_pf_resample_stop_name(pf_resample_stop_t reason)
 {
   switch (reason) {
     case PF_RESAMPLE_SINGLE_BIN_CAP: return "single_bin_cap";
@@ -293,7 +293,7 @@ const char * pf_resample_stop_name(pf_resample_stop_t reason)
     default: return "none";
   }
 }
-double pf_kld_probability_to_z(double probability)
+double dj_pf_kld_probability_to_z(double probability)
 {
   if (!isfinite(probability) || probability <= 0.0 || probability >= 1.0) {return NAN;}
   // Invert the normal CDF, using its lower tail to avoid upper-tail cancellation.
@@ -306,7 +306,7 @@ double pf_kld_probability_to_z(double probability)
   double z = (lo + hi) / 2.0;
   return probability <= 0.5 ? z : -z;
 }
-int pf_should_resample(const pf_t * pf, double ratio)
+int dj_pf_should_resample(const pf_t * pf, double ratio)
 {
   if (!isfinite(ratio) || ratio < 0.0 || ratio > 1.0) {return -1;}
   return ratio == 0.0 || pf->diagnostics.ess < ratio * pf->sets[pf->current_set].sample_count;
@@ -314,7 +314,7 @@ int pf_should_resample(const pf_t * pf, double ratio)
 
 // Update sensor weights only after all log weights have been validated. A rejected
 // observation retains the prior and does not train the recovery averages.
-void pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_data)
+void dj_pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_data)
 {
   pf_sample_set_t * set = pf->sets + pf->current_set;
   const int n = set->sample_count;
@@ -375,7 +375,7 @@ void pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_d
     for (int i = 0; i < n; ++i) {set->samples[i].weight = prior[i];}
     ++pf->diagnostics.rejected_updates;
     fprintf(stderr, "AMCL_SENSOR_REJECTED update=%llu status=%s prior_preserved=1\n",
-      pf->diagnostics.update_count + 1, pf_sensor_status_name(status));
+      pf->diagnostics.update_count + 1, dj_pf_sensor_status_name(status));
   }
   double sum = 0.0, square_sum = 0.0, posterior_max = 0.0, entropy = 0.0;
   for (int i = 0; i < n; ++i) {
@@ -396,7 +396,7 @@ void pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_d
 
 
 // Resample the distribution
-void pf_update_resample(pf_t * pf, void * random_pose_data)
+void dj_pf_update_resample(pf_t * pf, void * random_pose_data)
 {
   int i;
   double total;
@@ -438,7 +438,7 @@ void pf_update_resample(pf_t * pf, void * random_pose_data)
   for (i = 1; i <= set_a->sample_count; ++i) {c[i] /= cdf_mass;}
 
   // Create the kd tree for adaptive sampling
-  pf_kdtree_clear(set_b->kdtree);
+  dj_pf_kdtree_clear(set_b->kdtree);
 
   // Draw samples from set a to create set b.
   total = 0;
@@ -483,7 +483,7 @@ void pf_update_resample(pf_t * pf, void * random_pose_data)
     total += sample_b->weight;
 
     lineages[set_b->sample_count - 1] = sample_b->lineage;
-    pf_kdtree_insert(set_b->kdtree, sample_b->pose, sample_b->weight);
+    dj_pf_kdtree_insert(set_b->kdtree, sample_b->pose, sample_b->weight);
     if (!diagnostics->second_bin_sample && set_b->kdtree->leaf_count >= 2) {
       diagnostics->second_bin_sample = set_b->sample_count;
     }
@@ -506,11 +506,11 @@ void pf_update_resample(pf_t * pf, void * random_pose_data)
     sample_b->weight /= total;
   }
 
-  pf_cluster_stats(pf, set_b);
+  dj_pf_cluster_stats(pf, set_b);
 
   pf->current_set = (pf->current_set + 1) % 2;
 
-  pf_update_converged(pf);
+  dj_pf_update_converged(pf);
 
   diagnostics->resample_output_count = set_b->sample_count;
   diagnostics->occupied_bins = set_b->kdtree->leaf_count;
@@ -550,37 +550,37 @@ int pf_resample_limit(pf_t * pf, int k)
 }
 
 static double pf_wrap(double angle) {return atan2(sin(angle), cos(angle));}
-void pf_recompute_stats(pf_t * pf)
+void dj_pf_recompute_stats(pf_t * pf)
 {
   pf_sample_set_t * set = pf->sets + pf->current_set;
-  pf_kdtree_clear(set->kdtree);
+  dj_pf_kdtree_clear(set->kdtree);
   for (int i = 0; i < set->sample_count; ++i) {
-    pf_kdtree_insert(set->kdtree, set->samples[i].pose, set->samples[i].weight);
+    dj_pf_kdtree_insert(set->kdtree, set->samples[i].pose, set->samples[i].weight);
   }
-  pf_cluster_stats(pf, set);
-  pf_update_converged(pf);
+  dj_pf_cluster_stats(pf, set);
+  dj_pf_update_converged(pf);
 }
 
 // Re-compute the cluster statistics for a sample set
-void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set)
+void dj_pf_cluster_stats(pf_t * pf, pf_sample_set_t * set)
 {
   (void)pf;
-  pf_kdtree_cluster(set->kdtree);
+  dj_pf_kdtree_cluster(set->kdtree);
   set->cluster_count = 0;
-  set->mean = pf_vector_zero();
-  set->cov = pf_matrix_zero();
+  set->mean = dj_pf_vector_zero();
+  set->cov = dj_pf_matrix_zero();
   double total = 0.0, cosine = 0.0, sine = 0.0;
   for (int i = 0; i < set->cluster_max_count; ++i) {
     pf_cluster_t * cluster = set->clusters + i;
     cluster->count = 0; cluster->weight = 0.0;
-    cluster->mean = pf_vector_zero(); cluster->cov = pf_matrix_zero();
+    cluster->mean = dj_pf_vector_zero(); cluster->cov = dj_pf_matrix_zero();
     for (int j = 0; j < 4; ++j) {cluster->m[j] = 0.0;}
   }
   // Choose circular anchors, then use one explicit local unwrapped chart for
   // each random variable. All three covariance coordinates use these same means.
   for (int i = 0; i < set->sample_count; ++i) {
     pf_sample_t * sample = set->samples + i;
-    int cidx = pf_kdtree_get_cluster(set->kdtree, sample->pose);
+    int cidx = dj_pf_kdtree_get_cluster(set->kdtree, sample->pose);
     assert(cidx >= 0 && cidx < set->cluster_max_count);
     if (cidx + 1 > set->cluster_count) {set->cluster_count = cidx + 1;}
     pf_cluster_t * cluster = set->clusters + cidx;
@@ -611,7 +611,7 @@ void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set)
   for (int i = 0; i < set->sample_count; ++i) {
     pf_sample_t * sample = set->samples + i;
     if (sample->weight <= 0.0) {continue;}
-    pf_cluster_t * cluster = set->clusters + pf_kdtree_get_cluster(set->kdtree, sample->pose);
+    pf_cluster_t * cluster = set->clusters + dj_pf_kdtree_get_cluster(set->kdtree, sample->pose);
     double offset = pf_wrap(sample->pose.v[2] - cluster->m[0]);
     cluster->mean.v[2] += sample->weight * offset / cluster->weight;
     cluster->m[1] = fmin(cluster->m[1], offset); cluster->m[2] = fmax(cluster->m[2], offset);
@@ -631,7 +631,7 @@ void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set)
   for (int i = 0; i < set->sample_count; ++i) {
     pf_sample_t * sample = set->samples + i;
     if (sample->weight <= 0.0) {continue;}
-    pf_cluster_t * cluster = set->clusters + pf_kdtree_get_cluster(set->kdtree, sample->pose);
+    pf_cluster_t * cluster = set->clusters + dj_pf_kdtree_get_cluster(set->kdtree, sample->pose);
     double local[3], overall[3];
     for (int j = 0; j < 3; ++j) {
       local[j] = sample->pose.v[j] - cluster->mean.v[j];
@@ -649,7 +649,7 @@ void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set)
 
 
 // Get the statistics for a particular cluster.
-int pf_get_cluster_stats(
+int dj_pf_get_cluster_stats(
   pf_t * pf, int clabel, double * weight,
   pf_vector_t * mean, pf_matrix_t * cov)
 {

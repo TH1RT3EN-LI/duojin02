@@ -401,7 +401,7 @@ AmclNode::on_cleanup(const rclcpp_lifecycle::State & /*state*/)
 
   map_sub_.reset();  //  map_sub_ may access map_, so it should be reset earlier
   if (map_ != NULL) {
-    map_free(map_);
+    dj_map_free(map_);
     map_ = nullptr;
   }
   first_map_received_ = false;
@@ -416,7 +416,7 @@ AmclNode::on_cleanup(const rclcpp_lifecycle::State & /*state*/)
 
   motion_model_.reset();
 
-  pf_free(pf_);
+  dj_pf_free(pf_);
   pf_ = nullptr;
   global_acquisition_.reset();
   global_acquisition_pending_ = false;
@@ -590,7 +590,7 @@ AmclNode::globalLocalizationCallback(
   global_acquisition_status_ = "compatibility_uniform";
   RCLCPP_INFO(get_logger(), "Initializing with uniform distribution");
 
-  pf_init_model(
+  dj_pf_init_model(
     pf_, (pf_init_model_fn_t)AmclNode::uniformPoseGenerator,
     reinterpret_cast<void *>(map_));
   estimate_contract_.resetObservation();
@@ -693,12 +693,12 @@ AmclNode::handleInitialPose(geometry_msgs::msg::PoseWithCovarianceStamped & msg)
     pose_new.getOrigin().y(),
     tf2::getYaw(pose_new.getRotation()));
 
-  pf_vector_t pf_init_pose_mean = pf_vector_zero();
+  pf_vector_t pf_init_pose_mean = dj_pf_vector_zero();
   pf_init_pose_mean.v[0] = pose_new.getOrigin().x();
   pf_init_pose_mean.v[1] = pose_new.getOrigin().y();
   pf_init_pose_mean.v[2] = tf2::getYaw(pose_new.getRotation());
 
-  pf_matrix_t pf_init_pose_cov = pf_matrix_zero();
+  pf_matrix_t pf_init_pose_cov = dj_pf_matrix_zero();
   // Copy in the covariance, converting from 6-D to 3-D
   constexpr int pose_axes[] = {0, 1, 5};
   for (int i = 0; i < 3; i++) {
@@ -707,7 +707,7 @@ AmclNode::handleInitialPose(geometry_msgs::msg::PoseWithCovarianceStamped & msg)
     }
   }
 
-  pf_init(pf_, pf_init_pose_mean, pf_init_pose_cov);
+  dj_pf_init(pf_, pf_init_pose_mean, pf_init_pose_cov);
   global_acquisition_.reset();
   global_acquisition_pending_ = false;
   global_tracking_confirmation_pending_ = false;
@@ -878,7 +878,7 @@ void AmclNode::processLaserScan(sensor_msgs::msg::LaserScan::ConstSharedPtr lase
     return;
   }
   if (global_tracking_confirmation_pending_) {force_update_ = true;}
-  pf_vector_t delta = pf_vector_zero();
+  pf_vector_t delta = dj_pf_vector_zero();
   bool force_publication = false;
   if (!pf_init_) {
     pf_odom_pose_ = pose;
@@ -921,7 +921,7 @@ void AmclNode::processLaserScan(sensor_msgs::msg::LaserScan::ConstSharedPtr lase
     }
     if (global_tracking_confirmation_pending_) {
       // A geometric seed is not a normal PF observation. In particular an
-      // old PF_SENSOR_OK left across pf_init must not authorize publication.
+      // old PF_SENSOR_OK left across dj_pf_init must not authorize publication.
       acquisition_consumed_stamp_ns_ = std::max(acquisition_consumed_stamp_ns_,
         rclcpp::Time(laser_scan->header.stamp).nanoseconds());
       if (!observation_processed || pf_->diagnostics.status != PF_SENSOR_OK ||
@@ -936,7 +936,7 @@ void AmclNode::processLaserScan(sensor_msgs::msg::LaserScan::ConstSharedPtr lase
           "sensor_return=%d fresh_pf_update=%d pf_status=%s pose_published=0 motion_reference_consumed=1",
           raw_stamp_ns, rclcpp::Time(laser_scan->header.stamp).nanoseconds(), observation_processed,
           pf_->diagnostics.update_count > observation_count_before,
-          pf_sensor_status_name(pf_->diagnostics.status));
+          dj_pf_sensor_status_name(pf_->diagnostics.status));
         publishEstimateContract();
         return;
       }
@@ -971,12 +971,12 @@ void AmclNode::processLaserScan(sensor_msgs::msg::LaserScan::ConstSharedPtr lase
 
     if (observation_processed && pf_->diagnostics.status == PF_SENSOR_OK &&
       !(++resample_count_ % resample_interval_) &&
-      pf_should_resample(pf_, get_parameter("resample_ess_ratio").as_double()) == 1)
+      dj_pf_should_resample(pf_, get_parameter("resample_ess_ratio").as_double()) == 1)
     {
-      pf_update_resample(pf_, reinterpret_cast<void *>(map_));
+      dj_pf_update_resample(pf_, reinterpret_cast<void *>(map_));
       resampled = true;
     } else {
-      pf_recompute_stats(pf_);
+      dj_pf_recompute_stats(pf_);
     }
 
     pf_sample_set_t * set = pf_->sets + pf_->current_set;
@@ -999,10 +999,10 @@ void AmclNode::processLaserScan(sensor_msgs::msg::LaserScan::ConstSharedPtr lase
         "prior_ess=%.17g prior_max_weight=%.17g posterior_max_weight=%.17g "
         "posterior_entropy=%.17g observation_input=%d largest_cluster_mass=%.17g diversity=%s",
         raw_stamp_ns, rclcpp::Time(laser_scan->header.stamp).nanoseconds(), d.update_count,
-        pf_sensor_status_name(d.status), d.log_evidence, d.log_weight_min, d.log_weight_max,
+        dj_pf_sensor_status_name(d.status), d.log_evidence, d.log_weight_min, d.log_weight_max,
         observation_ess, d.ess, set->sample_count, static_cast<int>(resampled),
         d.resample_input_count, d.resample_output_count, d.occupied_bins, d.second_bin_sample,
-        d.kld_unclipped_limit, d.kld_limit, pf_resample_stop_name(d.stop_reason),
+        d.kld_unclipped_limit, d.kld_limit, dj_pf_resample_stop_name(d.stop_reason),
         d.unique_parents, d.duplicate_fraction, d.distinct_lineages, d.random_injections,
         set->cluster_count, get_parameter("likelihood_temperature_beta").as_double(),
         d.prior_ess, d.prior_max_weight, d.posterior_max_weight, d.posterior_entropy,
@@ -1322,13 +1322,13 @@ bool AmclNode::updateFilter(
     if (dispatch.completed_certificate && result.acquired) {
       const auto & chosen = result.modes.front().pose;
       pf_vector_t mean{{chosen.x, chosen.y, chosen.yaw}};
-      pf_matrix_t covariance = pf_matrix_zero();
+      pf_matrix_t covariance = dj_pf_matrix_zero();
       // Tracking search envelope, not a calibrated covariance inferred from
       // geometric scores. The first subsequent scan gets the normal PF update.
       const double spread = std::max(2.0 * sigma_hit_, map_->scale);
       covariance.m[0][0] = covariance.m[1][1] = spread * spread;
       covariance.m[2][2] = 0.017453292519943295 * 0.017453292519943295;
-      pf_init(pf_, mean, covariance);
+      dj_pf_init(pf_, mean, covariance);
       // Compose the original discrete motion kernels. A single aggregated
       // delta is not equivalent: existing alpha*d^2 noise depends on the
       // partition. This preserves that software model, not its calibration.
@@ -1417,7 +1417,7 @@ AmclNode::getMaxWeightHyp(
     if (snapshot) {
       const auto & cluster = snapshot->clusters[hyp_count];
       weight = cluster.weight; pose_mean = cluster.mean; pose_cov = cluster.covariance;
-    } else if (!pf_get_cluster_stats(pf_, hyp_count, &weight, &pose_mean, &pose_cov)) {
+    } else if (!dj_pf_get_cluster_stats(pf_, hyp_count, &weight, &pose_mean, &pose_cov)) {
       RCLCPP_ERROR(get_logger(), "Couldn't get stats on cluster %d", hyp_count);
       return false;
     }
@@ -1689,7 +1689,7 @@ AmclNode::initParameters()
     throw std::invalid_argument("pf_z and kld_confidence_probability are mutually exclusive");
   }
   if (confidence != -1.0) {
-    const double quantile = pf_kld_probability_to_z(confidence);
+    const double quantile = dj_pf_kld_probability_to_z(confidence);
     if (!std::isfinite(quantile)) {
       throw std::invalid_argument("kld_confidence_probability must be finite and in (0,1)");
     }
@@ -2022,7 +2022,7 @@ AmclNode::dynamicParametersCallback(
 
   if (reinit_pf) {
     if (pf_ != NULL) {
-      pf_free(pf_);
+      dj_pf_free(pf_);
       pf_ = NULL;
     }
     initParticleFilter();
@@ -2136,7 +2136,7 @@ AmclNode::freeMapDependentMemory()
   acquisition_consumed_stamp_ns_ = std::numeric_limits<int64_t>::min();
   global_acquisition_status_ = "map_unavailable";
   if (map_ != NULL) {
-    map_free(map_);
+    dj_map_free(map_);
     map_ = NULL;
   }
 
@@ -2152,7 +2152,7 @@ AmclNode::freeMapDependentMemory()
 map_t *
 AmclNode::convertMap(const nav_msgs::msg::OccupancyGrid & map_msg)
 {
-  map_t * map = map_alloc();
+  map_t * map = dj_map_alloc();
 
   map->size_x = map_msg.info.width;
   map->size_y = map_msg.info.height;
@@ -2380,23 +2380,23 @@ AmclNode::initParticleFilter()
   global_acquisition_status_ = "filter_reset";
   estimate_contract_.resetObservation();
   fine_modes_valid_ = false;
-  pf_ = pf_alloc(
+  pf_ = dj_pf_alloc(
     min_particles_, max_particles_, alpha_slow_, alpha_fast_,
     (pf_init_model_fn_t)AmclNode::uniformPoseGenerator);
   pf_->pop_err = pf_err_;
   pf_->pop_z = pf_z_;
 
-  pf_vector_t pf_init_pose_mean = pf_vector_zero();
+  pf_vector_t pf_init_pose_mean = dj_pf_vector_zero();
   pf_init_pose_mean.v[0] = init_pose_[0];
   pf_init_pose_mean.v[1] = init_pose_[1];
   pf_init_pose_mean.v[2] = init_pose_[2];
 
-  pf_matrix_t pf_init_pose_cov = pf_matrix_zero();
+  pf_matrix_t pf_init_pose_cov = dj_pf_matrix_zero();
   pf_init_pose_cov.m[0][0] = init_cov_[0];
   pf_init_pose_cov.m[1][1] = init_cov_[1];
   pf_init_pose_cov.m[2][2] = init_cov_[2];
 
-  pf_init(pf_, pf_init_pose_mean, pf_init_pose_cov);
+  dj_pf_init(pf_, pf_init_pose_mean, pf_init_pose_cov);
 
   pf_init_ = false;
   resample_count_ = 0;

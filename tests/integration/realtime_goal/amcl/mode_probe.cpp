@@ -21,11 +21,11 @@ int main(int argc,char**argv) {
  const std::string backend=argc>1?argv[1]:"cpu";
  using namespace dj::amcl;
  check(occupancyIdentity("map",2,1,.05,{0,-.12345678912345678,0,0,0,0,1},{0,100})=="occupancy_fnv1a64:526bf651ce37d530","map identity mismatch with Python");
- auto*pf=pf_alloc(2,1000,0,0,zero);pf_init_model(pf,zero,nullptr);
+ auto*pf=dj_pf_alloc(2,1000,0,0,zero);dj_pf_init_model(pf,zero,nullptr);
  auto&s=pf->sets[pf->current_set];s.sample_count=1000;
  for(double gap:{.04,.10,.20}) {
   for(int i=0;i<1000;++i){s.samples[i].pose={{i<500?-gap*.5:gap*.5,0,0}};s.samples[i].weight=.001;}
-  pf_recompute_stats(pf);const int bins=s.kdtree->leaf_count;
+  dj_pf_recompute_stats(pf);const int bins=s.kdtree->leaf_count;
   srand48(77);const auto fine=resolveFineModes(s,.01,M_PI/180);const double next=drand48();srand48(77);
   check(next==drand48(),"diagnostic consumed RNG");
   check(s.kdtree->leaf_count==bins,"fine modes changed KLD bins");
@@ -51,6 +51,6 @@ int main(int argc,char**argv) {
   gap_score=model.scorePoseOnLastSupport(d,{{-.04,0,0}})-model.scorePoseOnLastSupport(d,{{0,0,0}});updates+=count;
  }
  check(maximum_error<1e-10,"same support re-score mismatch");check(gap_score>100,"diagnostic failed low-score mean counterexample");
- pf_free(pf);map_free(m);
+ dj_pf_free(pf);dj_map_free(m);
  std::cout<<std::setprecision(17)<<"{\"passed\":true,\"backend\":\""<<backend<<"\",\"double_peak_gaps_m\":[0.04,0.1,0.2],\"single_mode_wrap\":true,\"kld_bins_unchanged\":true,\"map_identity_python_fixture\":true,\"max_same_support_score_error\":"<<maximum_error<<",\"peak_minus_mean_score\":"<<gap_score<<",\"cuda_updates\":"<<updates<<",\"physical_precision\":\"unvalidated\"}\n";
 }

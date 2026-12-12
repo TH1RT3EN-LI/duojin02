@@ -25,6 +25,7 @@
 
 源码目录按功能命名。ROS 包、Python 包和共享库加 `dj_` 前缀，避免与系统 Nav2 和上游驱动重名。
 C++ 用 `dj::` 命名空间，头文件路径与模块对应，例如 `dj::mppi` 和 `dj/mppi/optimizer.hpp`。
+AMCL 导出的 C 函数使用 `dj_` 前缀，例如 `dj_pf_alloc`。
 使用 `colcon --base-paths` 时传源码目录，使用 `--packages-select`、`ros2 launch` 或 `ros2 run` 时传 ROS 包名。
 
 | 源码目录 | ROS 包 | 职责 |

@@ -40,7 +40,7 @@ inline std::shared_ptr<const PosteriorSnapshot> buildPosteriorSnapshot(pf_t * pf
 {
   // Motion changes both histogram membership and weighted moments. Refresh both,
   // without changing poses, weights, sensor likelihoods or any RNG state.
-  pf_recompute_stats(pf);
+  dj_pf_recompute_stats(pf);
   auto result = std::make_shared<PosteriorSnapshot>();
   const auto & set = pf->sets[pf->current_set];
   result->sample_count = set.sample_count;

@@ -20,7 +20,7 @@ they do not establish a new localization ATE or calibrate a new noise model.
 - KLD still uses independent multinomial draws, the single-bin maximum-sample
   branch, and the legacy strict `sample_count > limit` boundary. `pf_z` retains its
   numerical-standard-normal-quantile meaning. An explicit confidence probability
-  can be converted by `pf_kld_probability_to_z`; parameter conflict handling lives
+  can be converted by `dj_pf_kld_probability_to_z`; parameter conflict handling lives
   in the node. ESS gating is optional and defaults to disabled. The CDF is scaled
   by its actual mass so trailing zero-weight particles receive no artificial
   floating-point tail interval.
@@ -29,7 +29,7 @@ they do not establish a new localization ATE or calibrate a new noise model.
   limit, stop reason, immediate unique parents, inherited duplicate fraction,
   persistent distinct lineages, and random recovery samples. A raw limit of
   infinity is intentional for the undefined single-bin KLD expression.
-- `pf_recompute_stats` rebuilds the KD-tree from current particles/weights before
+- `dj_pf_recompute_stats` rebuilds the KD-tree from current particles/weights before
   clustering when a node skips resampling. Means and complete 3x3 covariance use
   the same normalized cluster and local unwrapped angular chart, with centered
   second moments to avoid cancellation at large coordinates. Chart spans of pi

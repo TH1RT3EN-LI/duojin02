@@ -281,7 +281,7 @@ static void tql2(double V[n][n], double d[n], double e[n])
   }
 }
 
-void eigen_decomposition(double A[n][n], double V[n][n], double d[n])
+void dj_eigen_decomposition(double A[n][n], double V[n][n], double d[n])
 {
   int i, j;
   double e[n];  // NOLINT

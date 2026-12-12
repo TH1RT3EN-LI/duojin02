@@ -116,7 +116,7 @@ void ObservationBackend::recordDiagnostics(const ObservationSettings & settings,
     stats_.random_floor_fraction = std::numeric_limits<double>::quiet_NaN();
   if (stats_.diagnostic_particle < 0 || effective_indices.empty()) {return;}
   auto pose = set->samples[stats_.diagnostic_particle].pose;
-  if (!data->endpoints) {pose = pf_vector_coord_add(laser_pose, pose);}
+  if (!data->endpoints) {pose = dj_pf_vector_coord_add(laser_pose, pose);}
   std::vector<double> distances;
   int floor_count = 0;
   const double random = settings.z_rand * (1.0 / data->range_max);
@@ -163,7 +163,7 @@ bool ObservationBackend::score(const ObservationSettings & settings, const pf_ve
     actual_settings.endpoints_in_base_frame = data->endpoints != nullptr;
     poses_.resize(set->sample_count); factors_.resize(set->sample_count);
     for (int i=0;i<set->sample_count;++i) {
-      const auto pose=data->endpoints ? set->samples[i].pose : pf_vector_coord_add(laser_pose, set->samples[i].pose);
+      const auto pose=data->endpoints ? set->samples[i].pose : dj_pf_vector_coord_add(laser_pose, set->samples[i].pose);
       poses_[i]={pose.v[0],pose.v[1],pose.v[2]};
     }
     const int step=std::max(1, settings.probability_model ?

@@ -46,7 +46,7 @@ void check(map_t & map, double cap, const std::string & name)
       if (state == 1) {obstacles.emplace_back(x, y);}
     }
   }
-  map_update_cspace(&map, cap);
+  dj_map_update_cspace(&map, cap);
   bool failed = map.max_occ_dist != cap;
   for (int y = 0; y < map.size_y; ++y) {
     for (int x = 0; x < map.size_x; ++x) {
@@ -151,7 +151,7 @@ int main()
     for (auto & cell : map.cells) {cell.occ_state = 1;}
     check(map.map, .217, "same-address-all-occupied");
     if (map.map.cells != address) {
-      std::cerr << "map_update_cspace changed the caller-owned cell pointer\n";
+      std::cerr << "dj_map_update_cspace changed the caller-owned cell pointer\n";
       return 2;
     }
   }

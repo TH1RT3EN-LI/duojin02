@@ -187,52 +187,52 @@ typedef struct _pf_t
 
 
 // Create a new filter
-pf_t * pf_alloc(
+pf_t * dj_pf_alloc(
   int min_samples, int max_samples,
   double alpha_slow, double alpha_fast,
   pf_init_model_fn_t random_pose_fn);
 
 // Free an existing filter
-void pf_free(pf_t * pf);
+void dj_pf_free(pf_t * pf);
 
 // Initialize the filter using a guassian
-void pf_init(pf_t * pf, pf_vector_t mean, pf_matrix_t cov);
+void dj_pf_init(pf_t * pf, pf_vector_t mean, pf_matrix_t cov);
 
 // Initialize the filter using some model
-void pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data);
+void dj_pf_init_model(pf_t * pf, pf_init_model_fn_t init_fn, void * init_data);
 
 
 // Update the filter with some new sensor observation
-void pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_data);
+void dj_pf_update_sensor(pf_t * pf, pf_sensor_model_fn_t sensor_fn, void * sensor_data);
 
 // Rebuild the histogram and weighted moments after an update without resampling.
-void pf_recompute_stats(pf_t * pf);
+void dj_pf_recompute_stats(pf_t * pf);
 // ESS gate; ratio=0 preserves legacy unconditional resampling. Invalid ratios return -1.
-int pf_should_resample(const pf_t * pf, double ratio);
+int dj_pf_should_resample(const pf_t * pf, double ratio);
 // Standard normal quantile for a new explicit probability contract; invalid p returns NaN.
-double pf_kld_probability_to_z(double probability);
-const char * pf_sensor_status_name(pf_sensor_status_t status);
-const char * pf_resample_stop_name(pf_resample_stop_t reason);
+double dj_pf_kld_probability_to_z(double probability);
+const char * dj_pf_sensor_status_name(pf_sensor_status_t status);
+const char * dj_pf_resample_stop_name(pf_resample_stop_t reason);
 
 // Resample the distribution
-void pf_update_resample(pf_t * pf, void * random_pose_data);
+void dj_pf_update_resample(pf_t * pf, void * random_pose_data);
 
 
 // Compute the statistics for a particular cluster.  Returns 0 if
 // there is no such cluster.
-int pf_get_cluster_stats(
+int dj_pf_get_cluster_stats(
   pf_t * pf, int cluster, double * weight,
   pf_vector_t * mean, pf_matrix_t * cov);
 
 // Re-compute the cluster statistics for a sample set
-void pf_cluster_stats(pf_t * pf, pf_sample_set_t * set);
+void dj_pf_cluster_stats(pf_t * pf, pf_sample_set_t * set);
 
 // calculate if the particle filter has converged -
 // and sets the converged flag in the current set and the pf
-int pf_update_converged(pf_t * pf);
+int dj_pf_update_converged(pf_t * pf);
 
 // sets the current set and pf converged values to zero
-void pf_init_converged(pf_t * pf);
+void dj_pf_init_converged(pf_t * pf);
 
 #ifdef __cplusplus
 }

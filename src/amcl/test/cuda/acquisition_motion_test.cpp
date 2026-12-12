@@ -132,12 +132,12 @@ public:
   MotionProbe() : AmclNode(rclcpp::NodeOptions())
   {
     d_thresh_ = a_thresh_ = .125;
-    pf_ = pf_alloc(50, 512, 0, 0, uniformPoseGenerator);
+    pf_ = dj_pf_alloc(50, 512, 0, 0, uniformPoseGenerator);
   }
 
   ~MotionProbe() override
   {
-    pf_free(pf_);
+    dj_pf_free(pf_);
     pf_ = nullptr;
   }
 
@@ -221,7 +221,7 @@ private:
     force_update_ = false;
     for (size_t i = 0; i < dispatch.motion_history.size(); ++i) {
       const auto current = vector(dispatch.motion_history[i].odom);
-      pf_vector_t delta = pf_vector_zero();
+      pf_vector_t delta = dj_pf_vector_zero();
       const bool selected = shouldUpdateFilter(current, delta);
       if (selected || i + 1 == dispatch.motion_history.size()) {
         if (delta.v[0] != 0 || delta.v[1] != 0 || delta.v[2] != 0) {

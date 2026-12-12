@@ -48,7 +48,7 @@
 // Extract a single range reading from the map.  Unknown cells and/or
 // out-of-bound cells are treated as occupied, which makes it easy to
 // use Stage bitmap files.
-double map_calc_range(map_t * map, double ox, double oy, double oa, double max_range)
+double dj_map_calc_range(map_t * map, double ox, double oy, double oa, double max_range)
 {
   // Bresenham raytracing
   int x0, x1, y0, y1;

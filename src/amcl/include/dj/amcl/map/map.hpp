@@ -84,13 +84,13 @@ typedef struct
  **************************************************************************/
 
 // Create a new (empty) map
-map_t * map_alloc(void);
+map_t * dj_map_alloc(void);
 
 // Destroy a map
-void map_free(map_t * map);
+void dj_map_free(map_t * map);
 
 // Update the cspace distances
-void map_update_cspace(map_t * map, double max_occ_dist);
+void dj_map_update_cspace(map_t * map, double max_occ_dist);
 
 
 /**************************************************************************
@@ -98,7 +98,7 @@ void map_update_cspace(map_t * map, double max_occ_dist);
  **************************************************************************/
 
 // Extract a single range reading from the map
-double map_calc_range(map_t * map, double ox, double oy, double oa, double max_range);
+double dj_map_calc_range(map_t * map, double ox, double oy, double oa, double max_range);
 
 
 /**************************************************************************

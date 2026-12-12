@@ -61,7 +61,7 @@ LikelihoodFieldModelProb::LikelihoodFieldModelProb(
   beam_skip_distance_ = beam_skip_distance;
   beam_skip_threshold_ = beam_skip_threshold;
   beam_skip_error_threshold_ = beam_skip_error_threshold;
-  map_update_cspace(map, max_occ_dist);
+  dj_map_update_cspace(map, max_occ_dist);
 }
 
 // Determine the probability for the given pose
@@ -95,11 +95,11 @@ LikelihoodFieldModelProb::sensorFunction(LaserData * data, pf_sample_set_t * set
   for (int i = 0; i < data->range_count; i += step) {
     if (data->acceptsHit(i)) {valid_indices.push_back(i);}
   }
-  // No callback writes prior weights. pf_update_sensor combines log prior and
+  // No callback writes prior weights. dj_pf_update_sensor combines log prior and
   // log likelihood, validates the entire update, then commits normalization.
   for (int j = 0; j < set->sample_count; ++j) {
     pf_vector_t pose = data->endpoints ? set->samples[j].pose :
-      pf_vector_coord_add(self->laser_pose_, set->samples[j].pose);
+      dj_pf_vector_coord_add(self->laser_pose_, set->samples[j].pose);
     double log_score = 0.0;
     for (int i : valid_indices) {
       double x, y;
@@ -167,7 +167,7 @@ LikelihoodFieldModelProb::scorePoseOnLastSupport(const LaserData & data, const p
   if (!observation_ || observation_->stats().effective_source_indices == "none") {
     return std::numeric_limits<double>::quiet_NaN();
   }
-  auto pose = data.endpoints ? input : pf_vector_coord_add(laser_pose_, input);
+  auto pose = data.endpoints ? input : dj_pf_vector_coord_add(laser_pose_, input);
   std::istringstream indices(observation_->stats().effective_source_indices);
   double value = 0.0;
   int i;
@@ -201,7 +201,7 @@ LikelihoodFieldModelProb::sensorUpdate(pf_t * pf, LaserData * data)
   if (max_beams_ < 2) {
     return false;
   }
-  pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
+  dj_pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
 
   return true;
 }

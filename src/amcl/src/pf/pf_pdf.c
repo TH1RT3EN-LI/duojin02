@@ -58,7 +58,7 @@ static unsigned int pf_pdf_seed;
  *************************************************************************/
 
 // Create a gaussian pdf
-pf_pdf_gaussian_t * pf_pdf_gaussian_alloc(pf_vector_t x, pf_matrix_t cx)
+pf_pdf_gaussian_t * dj_pf_pdf_gaussian_alloc(pf_vector_t x, pf_matrix_t cx)
 {
   pf_matrix_t cd;
   pf_pdf_gaussian_t * pdf;
@@ -71,7 +71,7 @@ pf_pdf_gaussian_t * pf_pdf_gaussian_alloc(pf_vector_t x, pf_matrix_t cx)
 
   // Decompose the convariance matrix into a rotation
   // matrix and a diagonal matrix.
-  pf_matrix_unitary(&pdf->cr, &cd, pdf->cx);
+  dj_pf_matrix_unitary(&pdf->cr, &cd, pdf->cx);
   pdf->cd.v[0] = sqrt(cd.m[0][0]);
   pdf->cd.v[1] = sqrt(cd.m[1][1]);
   pdf->cd.v[2] = sqrt(cd.m[2][2]);
@@ -86,7 +86,7 @@ pf_pdf_gaussian_t * pf_pdf_gaussian_alloc(pf_vector_t x, pf_matrix_t cx)
 
 
 // Destroy the pdf
-void pf_pdf_gaussian_free(pf_pdf_gaussian_t * pdf)
+void dj_pf_pdf_gaussian_free(pf_pdf_gaussian_t * pdf)
 {
   // gsl_rng_free(pdf->rng);
   free(pdf);
@@ -101,7 +101,7 @@ double pf_pdf_gaussian_value(pf_pdf_gaussian_t *pdf, pf_vector_t x)
   pf_vector_t z;
   double zz, p;
 
-  z = pf_vector_sub(x, pdf->x);
+  z = dj_pf_vector_sub(x, pdf->x);
 
   zz = 0;
   for (i = 0; i < 3; i++)
@@ -116,7 +116,7 @@ double pf_pdf_gaussian_value(pf_pdf_gaussian_t *pdf, pf_vector_t x)
 
 
 // Generate a sample from the pdf.
-pf_vector_t pf_pdf_gaussian_sample(pf_pdf_gaussian_t * pdf)
+pf_vector_t dj_pf_pdf_gaussian_sample(pf_pdf_gaussian_t * pdf)
 {
   int i, j;
   pf_vector_t r;
@@ -125,7 +125,7 @@ pf_vector_t pf_pdf_gaussian_sample(pf_pdf_gaussian_t * pdf)
   // Generate a random vector
   for (i = 0; i < 3; i++) {
     // r.v[i] = gsl_ran_gaussian(pdf->rng, pdf->cd.v[i]);
-    r.v[i] = pf_ran_gaussian(pdf->cd.v[i]);
+    r.v[i] = dj_pf_ran_gaussian(pdf->cd.v[i]);
   }
 
   for (i = 0; i < 3; i++) {
@@ -142,7 +142,7 @@ pf_vector_t pf_pdf_gaussian_sample(pf_pdf_gaussian_t * pdf)
 // deviation sigma.
 // We use the polar form of the Box-Muller transformation, explained here:
 //   http://www.taygeta.com/random/gaussian.html
-double pf_ran_gaussian(double sigma)
+double dj_pf_ran_gaussian(double sigma)
 {
   double x1, x2, w, r;
 

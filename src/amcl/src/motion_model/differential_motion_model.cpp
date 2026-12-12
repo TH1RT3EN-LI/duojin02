@@ -58,7 +58,7 @@ DifferentialMotionModel::odometryUpdate(
   pf_sample_set_t * set;
 
   set = pf->sets + pf->current_set;
-  pf_vector_t old_pose = pf_vector_sub(pose, delta);
+  pf_vector_t old_pose = dj_pf_vector_sub(pose, delta);
 
   // Implement sample_motion_odometry (Prob Rob p 136)
   double delta_rot1, delta_trans, delta_rot2;
@@ -98,19 +98,19 @@ DifferentialMotionModel::odometryUpdate(
     // Sample pose differences
     delta_rot1_hat = angleutils::angle_diff(
       delta_rot1,
-      pf_ran_gaussian(
+      dj_pf_ran_gaussian(
         sqrt(
           alpha1_ * delta_rot1_noise * delta_rot1_noise +
           alpha2_ * delta_trans * delta_trans)));
     delta_trans_hat = delta_trans -
-      pf_ran_gaussian(
+      dj_pf_ran_gaussian(
       sqrt(
         alpha3_ * delta_trans * delta_trans +
         alpha4_ * delta_rot1_noise * delta_rot1_noise +
         alpha4_ * delta_rot2_noise * delta_rot2_noise));
     delta_rot2_hat = angleutils::angle_diff(
       delta_rot2,
-      pf_ran_gaussian(
+      dj_pf_ran_gaussian(
         sqrt(
           alpha1_ * delta_rot2_noise * delta_rot2_noise +
           alpha2_ * delta_trans * delta_trans)));

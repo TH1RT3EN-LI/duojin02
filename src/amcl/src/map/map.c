@@ -48,7 +48,7 @@
 
 
 // Create a new map
-map_t * map_alloc(void)
+map_t * dj_map_alloc(void)
 {
   map_t * map;
 
@@ -71,7 +71,7 @@ map_t * map_alloc(void)
 
 
 // Destroy a map
-void map_free(map_t * map)
+void dj_map_free(map_t * map)
 {
   free(map->cells);
   free(map);

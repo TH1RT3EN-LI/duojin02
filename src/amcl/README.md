@@ -5,8 +5,10 @@ This package vendors `nav2_amcl` from Nav2 Humble **1.1.20**, commit
 original source file. The original LGPL notices are retained. Its native executable
 is `ros2 run dj_amcl amcl`. The node name remains `amcl`. Set `robot_model_type`
 to `dj::amcl::OmniMotionModel` or `dj::amcl::DifferentialMotionModel`.
-All library filenames and the motion plugin resource registry are private to this
-package, so an installed stock AMCL does not override the new implementation.
+The library names, component type and motion plugin registry are specific to this
+package. Exported C functions use the `dj_` prefix, including `dj_pf_alloc` and
+`dj_map_alloc`, to prevent symbol collisions when loading the stock AMCL libraries
+in the same process.
 
 ## Execution contract
 
@@ -33,7 +35,7 @@ field cubic sum and probabilistic log product retain the upstream formulas.
 CUDA uses double precision without FMA contraction or fast-math. One GPU thread
 computes each particle/beam likelihood; a second pass accumulates each particle's
 beams in source order. The final host weight multiplication and total sum retain
-source order. `pf_update_sensor`, normalization, recovery averages, motion models,
+source order. `dj_pf_update_sensor`, normalization, recovery averages, motion models,
 KLD tree, adaptive resampling and publication remain native CPU code unchanged.
 
 Device map distances are uploaded once per laser model, with persistent capacities

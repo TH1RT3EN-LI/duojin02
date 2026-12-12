@@ -23,12 +23,12 @@
 #include "scan_geometry_fixture.hpp"
 using namespace dj::amcl;
 void require(bool condition, const std::string & message) { if (!condition) { throw std::runtime_error(message); } }
-struct MapDeleter { void operator()(map_t * p) const { map_free(p); } };
-struct PfDeleter { void operator()(pf_t * p) const { pf_free(p); } };
+struct MapDeleter { void operator()(map_t * p) const { dj_map_free(p); } };
+struct PfDeleter { void operator()(pf_t * p) const { dj_pf_free(p); } };
 using Map=std::unique_ptr<map_t,MapDeleter>;
 using Pf=std::unique_ptr<pf_t,PfDeleter>;
 Map makeMap(int variant=0) {
-  Map map(map_alloc()); map->size_x=151; map->size_y=129; map->scale=.05;
+  Map map(dj_map_alloc()); map->size_x=151; map->size_y=129; map->scale=.05;
   map->origin_x=variant ? 1234.013 : .013; map->origin_y=variant ? -987.017 : -.017;
   map->cells=static_cast<map_cell_t *>(calloc(map->size_x*map->size_y,sizeof(map_cell_t)));
   for(int y=0;y<map->size_y;++y) for(int x=0;x<map->size_x;++x) {
@@ -42,7 +42,7 @@ pf_vector_t sample(void * value) {
   return {{ .3*std::sin(i*1.17), .22*std::cos(i*.37), .1*std::sin(i*.23)}};
 }
 Pf makePf(int n, double ox=0, double oy=0) {
-  Pf pf(pf_alloc(70,n,0,0,sample)); int index=0; pf_init_model(pf.get(),sample,&index);
+  Pf pf(dj_pf_alloc(70,n,0,0,sample)); int index=0; dj_pf_init_model(pf.get(),sample,&index);
   auto & set=pf->sets[pf->current_set];
   for(int i=0;i<set.sample_count;++i) { set.samples[i].pose.v[0]+=ox; set.samples[i].pose.v[1]+=oy; }
   pf->pop_err=.05; pf->pop_z=.99;
@@ -204,7 +204,7 @@ void realReferenceInvariance(const std::string & backend) {
   const auto first=fixture.prepare(0.0);
   const geometry::Pose map_from_odom=geometry::compose({.013,.017,.21},
     geometry::inverse(first.odom_from_base_reference));
-  Map map(map_alloc()); map->size_x=601; map->size_y=601; map->scale=.04;
+  Map map(dj_map_alloc()); map->size_x=601; map->size_y=601; map->scale=.04;
   map->origin_x=.0063; map->origin_y=-.0087;
   map->cells=static_cast<map_cell_t *>(calloc(map->size_x*map->size_y,sizeof(map_cell_t)));
   for(int i=0;i<map->size_x*map->size_y;++i) {map->cells[i].occ_state=-1;}
@@ -317,8 +317,8 @@ int main(int argc,char ** argv) {
         data.laser=cpu.get(); require(cpu->sensorUpdate(a.get(),&data),"CPU update rejected");
         data.laser=accelerated.get(); require(accelerated->sensorUpdate(b.get(),&data),"GPU update rejected");
         max_error=std::max(max_error,compare(a.get(),b.get()));
-        int index=0; srand48(4242+frame); pf_update_resample(a.get(),&index);
-        index=0; srand48(4242+frame); pf_update_resample(b.get(),&index);
+        int index=0; srand48(4242+frame); dj_pf_update_resample(a.get(),&index);
+        index=0; srand48(4242+frame); dj_pf_update_resample(b.get(),&index);
         compare(a.get(),b.get());
       }
       cuda_updates+=accelerated->observationStats()->cuda_updates;

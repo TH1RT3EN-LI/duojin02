@@ -58,7 +58,7 @@ OmniMotionModel::odometryUpdate(
   pf_sample_set_t * set;
 
   set = pf->sets + pf->current_set;
-  pf_vector_t old_pose = pf_vector_sub(pose, delta);
+  pf_vector_t old_pose = dj_pf_vector_sub(pose, delta);
 
   double delta_trans, delta_rot, delta_bearing;
   double delta_trans_hat, delta_rot_hat, delta_strafe_hat;
@@ -89,9 +89,9 @@ OmniMotionModel::odometryUpdate(
     double sn_bearing = sin(delta_bearing);
 
     // Sample pose differences
-    delta_trans_hat = delta_trans + pf_ran_gaussian(trans_hat_stddev);
-    delta_rot_hat = delta_rot + pf_ran_gaussian(rot_hat_stddev);
-    delta_strafe_hat = 0 + pf_ran_gaussian(strafe_hat_stddev);
+    delta_trans_hat = delta_trans + dj_pf_ran_gaussian(trans_hat_stddev);
+    delta_rot_hat = delta_rot + dj_pf_ran_gaussian(rot_hat_stddev);
+    delta_strafe_hat = 0 + dj_pf_ran_gaussian(strafe_hat_stddev);
     // Apply sampled update to particle pose
     sample->pose.v[0] += (delta_trans_hat * cs_bearing +
       delta_strafe_hat * sn_bearing);

@@ -50,7 +50,7 @@ LikelihoodFieldModel::LikelihoodFieldModel(
   z_hit_ = z_hit;
   z_rand_ = z_rand;
   sigma_hit_ = sigma_hit;
-  map_update_cspace(map, max_occ_dist);
+  dj_map_update_cspace(map, max_occ_dist);
 }
 
 double
@@ -93,7 +93,7 @@ LikelihoodFieldModel::sensorFunction(LaserData * data, pf_sample_set_t * set)
     sample = set->samples + j;
     pose = sample->pose;
 
-    if (!data->endpoints) {pose = pf_vector_coord_add(self->laser_pose_, pose);}
+    if (!data->endpoints) {pose = dj_pf_vector_coord_add(self->laser_pose_, pose);}
 
     p = 1.0;
 
@@ -159,7 +159,7 @@ LikelihoodFieldModel::sensorUpdate(pf_t * pf, LaserData * data)
   if (max_beams_ < 2) {
     return false;
   }
-  pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
+  dj_pf_update_sensor(pf, (pf_sensor_model_fn_t) sensorFunction, data);
 
   return true;
 }
