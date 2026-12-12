@@ -21,10 +21,6 @@
       <description>duojin_mppi critic for aligning to path</description>
     </class>
 
-    <class type="duojin_mppi::critics::PathAlignLegacyCritic" base_class_type="duojin_mppi::critics::CriticFunction">
-      <description>duojin_mppi critic for aligning to path (legacy)</description>
-    </class>
-
     <class type="duojin_mppi::critics::PathAngleCritic" base_class_type="duojin_mppi::critics::CriticFunction">
       <description>duojin_mppi critic for tracking the path in the correct heading</description>
     </class>

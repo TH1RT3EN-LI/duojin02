@@ -14,7 +14,7 @@ from pathlib import Path
 import yaml
 
 from .raster import validate_trinary_raster
-from .scan_contract import contract as scan_contract, SCHEMA as SCAN_GEOMETRY_SCHEMA
+from .scan_contract import contract as scan_contract
 
 
 def digest(path):
@@ -156,8 +156,8 @@ def commit_snapshot(
         if not geometry_path.is_file():
             raise ValueError("Scan motion/time mapping requires a scan_geometry sidecar")
         contract = json.loads(geometry_path.read_text())
-        if not isinstance(contract, dict) or contract.get("schema") not in ("duojin02.scan_geometry.v1", SCAN_GEOMETRY_SCHEMA):
-            raise ValueError("Unsupported scan_geometry sidecar schema")
+        if not isinstance(contract, dict) or contract != scan_contract(contract):
+            raise ValueError("Unsupported or incomplete scan_geometry sidecar contract")
         files["scan_geometry"] = geometry_path
     for artifact in files.values():
         if not artifact.is_file() or artifact.stat().st_size == 0:

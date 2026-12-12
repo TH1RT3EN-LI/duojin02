@@ -5,12 +5,11 @@ import sys
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).parents[1] / "src/duojin02_bringup"))
 sys.path.insert(0, str(Path(__file__).parents[1] / "src/duojin02_slam_tools"))
-from duojin02_bringup.scan_geometry import DEFAULTS, contract, validate_map_contract
+from duojin02_slam_tools.scan_contract import DEFAULTS, contract, validate_map_contract
 
 
-def test_legacy_map_keeps_identity_convention(tmp_path):
+def test_plain_occupancy_map_keeps_default_geometry(tmp_path):
     validate_map_contract(tmp_path / "map.yaml", {})
 
 
@@ -46,10 +45,11 @@ def test_v1_compensated_map_requires_rebuild(tmp_path):
         validate_map_contract(tmp_path / "map.yaml", old)
 
 
-def test_v1_rigid_legacy_map_is_explicitly_compatible(tmp_path):
+def test_v1_rigid_sidecar_requires_current_export(tmp_path):
     (tmp_path / "map.scan_geometry.json").write_text(json.dumps(
         {"schema": "duojin02.scan_geometry.v1", **DEFAULTS}))
-    validate_map_contract(tmp_path / "map.yaml", {})
+    with pytest.raises(ValueError, match="contracts differ"):
+        validate_map_contract(tmp_path / "map.yaml", {})
 
 
 def test_matching_map_and_query_accepts(tmp_path):
@@ -70,10 +70,13 @@ def test_motion_model_declares_conditional_uncalibrated_processing(tmp_path, ena
     assert model["shared_motion"] == "conditioned_not_marginalized"
     assert model["beam_noise_model"] == "consumer_defined"
     assert "beam_independence" not in model
-    # Existing v2 maps are interpreted as legacy deterministic, never perfect.
-    del value["motion_model"]
-    (tmp_path / "map.scan_geometry.json").write_text(json.dumps(value))
+    sidecar = tmp_path / "map.scan_geometry.json"
+    sidecar.write_text(json.dumps(value))
     validate_map_contract(tmp_path / "map.yaml", parameters)
+    del value["motion_model"]
+    sidecar.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="contracts differ"):
+        validate_map_contract(tmp_path / "map.yaml", parameters)
 
 
 def test_unsupported_uncertainty_model_fails_closed(tmp_path):

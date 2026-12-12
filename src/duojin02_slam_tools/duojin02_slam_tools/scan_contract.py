@@ -68,34 +68,25 @@ def from_parameter_file(path, node):
     return contract(data[node]["ros__parameters"])
 
 
-def legacy_compatible(value):
+def _uses_default_geometry(value):
     return all(value.get(key) == DEFAULTS[key] for key in DEFAULTS if key != "scan_max_tf_gap_sec")
 
 
 def validate_map_contract(map_yaml, parameters):
-    """Old maps are usable only under the historical identity/no-deskew convention."""
+    """Require the current contract whenever the map declares one."""
     expected = contract(parameters)
     prefix = Path(map_yaml).expanduser().resolve().with_suffix("")
     bundle_sidecar = Path(map_yaml).parent / "scan_geometry.json"
     sidecar = (bundle_sidecar if (Path(map_yaml).parent / "snapshot.json").is_file()
                else prefix.with_name(prefix.name + ".scan_geometry.json"))
     if not sidecar.is_file():
-        if legacy_compatible(expected):
+        if _uses_default_geometry(expected):
             return
         raise ValueError(
             f"Map lacks its scan geometry contract: {sidecar}. Rebuild the map with the same "
             "time mapping and scan_motion_compensation setting before localization."
         )
     actual = json.loads(sidecar.read_text())
-    # Historical v2 rays used this same deterministic algorithm. Missing model
-    # metadata means legacy conditional processing, never zero motion error.
-    if actual.get("schema") == SCHEMA and "motion_model" not in actual:
-        actual["motion_model"] = motion_model(actual)
-    # Only the explicitly historical rigid path can reuse a v1 sidecar. A v1
-    # compensated map may contain mixed coarse/fine geometry and must be rebuilt.
-    if actual.get("schema") == "duojin02.scan_geometry.v1":
-        if not actual.get("scan_motion_compensation", True) and legacy_compatible(actual):
-            actual = contract(actual)
     if actual != expected:
         raise ValueError(
             f"Map/query scan geometry contracts differ: {sidecar}. Select matching mapping "

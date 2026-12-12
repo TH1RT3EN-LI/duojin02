@@ -86,7 +86,7 @@ Invalid/Hit/NoReturn 显式区分；Invalid 无可访问的端点或射线原点
 传感器无返回政策明确为 `max-or-positive-infinity`，不是把所有无效束改作清空空间。
 合同固定记录 `capture_time_evidence_status=uncalibrated` 和
 `beam_order_evidence_status=original-index-increasing-time-assumed`；自定义映射名称或来源
-文字不构成已校准证据。旧 v1 补偿地图必须重建，不能仅更换 sidecar 宣称升级。
+文字不构成已校准证据。定位入口不再转换旧版或缺字段的几何 sidecar。应使用当前建图和导出流程重建地图；不能只补字段来冒充重新采集。
 
 当前束时间模型是原始束索引乘 `time_increment` 的顺序均匀采集模型。D1 对多束扫描要求正的、有限的 `time_increment`；无法确认历史束序或采集时刻时，应保留默认 D0，并先取得设备/驱动时钟证据。内部动态运动必须为平面 SE(2)，邻接旋转使用主值分支；不支持倾斜激光扫描、动态 roll/pitch 或可从间隔内任意额外整圈转动恢复真实轨迹的推断。
 

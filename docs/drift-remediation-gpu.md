@@ -29,7 +29,7 @@ source ./scripts/source_cuda_local.sh
 源归档、顺序补丁和完整准备树均有哈希验证。测试文件及原始实验结果保留在各自证据目录。
 
 开启补偿前，在建图和定位参数中设置完全一致的时间/几何合同，并从原始扫描重新建图。
-新地图随 `<prefix>.scan_geometry.json` 保存合同，快照提交将其一并校验、哈希和发布；定位入口拒绝合同不一致。没有合同的旧地图仅允许旧 D0/identity 解释。
+新地图随 `<prefix>.scan_geometry.json` 保存合同，快照提交将其一并校验、哈希和发布；定位入口要求完整合同相同，不改写旧版元数据。无元数据的普通占用图只允许默认刚体几何。
 非零 offset 必须同时提供独立命名的 `capture_time_mapping_id` 和非空 `capture_time_mapping_source`。
 这些字段记录来源，不能自动认证真实硬件已完成校时。
 

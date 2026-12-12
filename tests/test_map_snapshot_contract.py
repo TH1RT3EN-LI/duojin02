@@ -7,6 +7,7 @@ import zlib
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/duojin02_slam_tools"))
+from duojin02_slam_tools.scan_contract import contract as scan_contract
 from duojin02_slam_tools.snapshots import (
     artifact_path,
     commit_snapshot,
@@ -131,7 +132,7 @@ def test_scan_geometry_sidecar_is_published_hashed_and_checked(tmp_path):
         artifact_path(pending, ".pgm").write_bytes(b"P5\n1 1\n255\n\xfe")
         artifact_path(pending, ".posegraph").write_bytes(b"graph")
         artifact_path(pending, ".data").write_bytes(b"scans")
-        contract = {"schema": "duojin02.scan_geometry.v1", "scan_motion_compensation": True}
+        contract = scan_contract({"scan_motion_compensation": True})
         artifact_path(pending, ".scan_geometry.json").write_text(json.dumps(contract))
         selected = commit_snapshot(pending, final, {"slam_parameters": {"scan_motion_compensation": True}})
     manifest = json.loads(selected.with_suffix(".snapshot.json").read_text())
@@ -140,6 +141,25 @@ def test_scan_geometry_sidecar_is_published_hashed_and_checked(tmp_path):
     selected.with_suffix(".scan_geometry.json").write_text("{}")
     with pytest.raises(ValueError, match="modified snapshot"):
         validate_map(selected)
+
+
+
+@pytest.mark.parametrize("obsolete", ["v1", "missing-motion-model"])
+def test_snapshot_does_not_publish_obsolete_scan_geometry(tmp_path, obsolete):
+    with reserve_snapshot(tmp_path, "old") as (pending, final):
+        artifact_path(pending, ".yaml").write_text(
+            "image: old.pgm\nresolution: 0.01\norigin: [0, 0, 0]\n"
+        )
+        artifact_path(pending, ".pgm").write_bytes(b"P5\n1 1\n255\n\xfe")
+        metadata = scan_contract({})
+        if obsolete == "v1":
+            metadata["schema"] = "duojin02.scan_geometry.v1"
+        else:
+            del metadata["motion_model"]
+        artifact_path(pending, ".scan_geometry.json").write_text(json.dumps(metadata))
+        with pytest.raises(ValueError, match="sidecar contract"):
+            commit_snapshot(pending, final, {}, include_graph=False)
+    assert not list(tmp_path.glob("old.*"))
 
 
 @pytest.mark.parametrize("parameter,value", [("scan_motion_compensation", True), ("capture_time_offset_sec", .01), ("scan_reference_fraction", .5), ("capture_time_mapping_id", "custom-v1"), ("capture_time_mapping_source", "device-log")])
@@ -163,6 +183,5 @@ def test_raster_only_export_preserves_complete_read_only_geometry_contract(tmp_p
         artifact_path(pending, ".yaml").write_text("image: raster.pgm\nresolution: 0.01\norigin: [0, 0, 0]\n")
         artifact_path(pending, ".pgm").write_bytes(b"P5\n1 1\n255\n\xfe")
         selected = commit_snapshot(pending, final, {"slam_parameters": parameters}, include_graph=False)
-    from duojin02_bringup.scan_geometry import contract
-    assert json.loads(selected.with_suffix(".scan_geometry.json").read_text()) == contract(parameters)
+    assert json.loads(selected.with_suffix(".scan_geometry.json").read_text()) == scan_contract(parameters)
     validate_map(selected)

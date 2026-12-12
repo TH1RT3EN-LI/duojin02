@@ -8,7 +8,7 @@
 
 - MPPI：GPU 高斯采样、速度/位姿展开、控制代价、softmax、加权控制更新，以及五类 critic；地图碰撞和路径对齐评分仍用原生 CPU 实现。
 - AMCL：GPU 粒子×光束评分，支持当前 `likelihood_field_prob`、普通 `likelihood_field` 和 beam skipping；归一化、运动模型、KLD 重采样保留 CPU 实现。
-- 原有几何 CUDA、制动复验和下游速度保护继续生效。详见 [实现、验证与边界](docs/cuda-local-v3.md)，上一版本证据见 [v2 记录](docs/cuda-local-v2.md)。
+- 原有几何 CUDA、制动复验和下游速度保护继续生效。详见 [实现、验证与边界](docs/cuda-local-v3.md)。
 
 2026-10-16 漂移修正已接入扫描时间/逐束几何、地图保存、图诊断与 AMCL 数值路径；配置、构建和验收边界见 [GPU 漂移修正实现](docs/drift-remediation-gpu.md)。
 
@@ -26,15 +26,13 @@ python3 scripts/validate_cuda_algorithms.py --architecture 120 --jobs 2 --frames
 source ./scripts/source_cuda_local.sh
 ```
 
-CUDA 入口会校验本地六个组件包的源码清单与编译安装记录，并核对本地 SLAM 后端的版本及补丁清单；不匹配时会拒绝加载并提示重建。此校验不涵盖系统依赖、二进制篡改或直接绕过此入口的其他启动方式。修改后先构建 SLAM 后端，再构建 CUDA 组件。普通 `source ./source.sh` 是原硬件环境入口，不会选择或核验 CUDA 本地覆盖层。
+CUDA 入口会校验本地六个组件包的源码清单与编译安装记录，并核对本地 SLAM 后端的版本及补丁清单；不匹配时会拒绝加载并提示重建。此校验不涵盖系统依赖、二进制篡改或直接绕过此入口的其他启动方式。修改 CUDA 本地包后重建 CUDA 覆盖层；若改了 SLAM 补丁或扫描几何，先重建 SLAM 后端。普通 `source ./source.sh` 是原硬件环境入口，不会选择或核验 CUDA 本地覆盖层。
 
 2026-11-08 已将通过对比测试的底盘接收队列、错帧恢复和 IMU 姿态可用性修正安装到本机，
 并重建匹配当前源码的后端与 CUDA 覆盖层。行为、验证范围和回退位置见
 [底盘反馈与 IMU 发布加固](docs/base-driver-hardening-20261108.md)。
 
 导航中的被动任务采集器默认在 `ROS_LOG_DIR`（未设时为 `~/.ros/log`）创建唯一的 `task-goal-*.jsonl`，启动日志会显示文件路径，包含目标、地图身份、命令、里程计和诊断。长时间运行会持续占用磁盘；按需要归档或清理。独立运行时可用 `--output 新文件路径` 指定位置，或用 `--no-record` 只发布在线目标元数据。文件创建失败会明确报错，不会伪称已保存；直接 Action 请求的原始目标并不会自动记录。
-
-算法待确认事项及历史证据见 [当前算法问题清单](docs/algorithm-issues-20261106.md)。
 
 `use_gpu:=false` 将几何、MPPI 和 AMCL 全部切为 CPU。开启时分别使用 YAML 的 `optimizer_backend` 与 `observation_backend`：`auto` 允许无设备回退，`cuda` 强制设备可用，`cpu` 固定 CPU。默认确定性采样种子为 42；`optimizer_seed: -1` 可保留 Nav2 的 CPU 噪声生成器，此时仍可加速展开和更新。
 
@@ -91,9 +89,7 @@ sudo ./scripts/set_dev.sh /dev/ttyACM_LIDAR lslidar Lslidar
 ros2 run duojin02_teleop keyboard_teleop_node
 ```
 
-按住键盘运动键或手柄使能键接管，松开后交回导航。仅仍在运行的目标会继续；已失败的目标需重新发送。键盘 `X` 只归零键盘输入，不是全局急停。
-
-键盘和手柄遥控直接进入速度仲裁，不经过雷达避障或定位检查；操作时由操作者确认周围空间。导航指令仍经过速度保护，传感器、TF 或指令断流及制动路径碰撞会使导航减速或停车；诊断话题为 `/navigation/guard_status`。遥控输入停止后保留指令超时停车；如导航目标仍在运行，释放遥控后仍会交回导航。键盘 `X` 仅停止键盘输入，不是全局急停。软件停车输出不代表已验证实物制动距离，仍需下位机通信超时与实物验收。
+按住键盘运动键或手柄使能键接管，松开后交回导航；已失败的目标需重新发送。键盘和手柄遥控直接进入速度仲裁，不经过雷达避障或定位检查；操作时由操作者确认周围空间。导航指令仍经过速度保护，传感器、TF 或指令断流及制动路径碰撞会使导航减速或停车；诊断话题为 `/navigation/guard_status`。遥控输入停止后保留指令超时停车；如导航目标仍在运行，释放遥控后仍会交回导航。键盘 `X` 仅停止键盘输入，不是全局急停。软件停车输出不代表已验证实物制动距离，仍需下位机通信超时与实物验收。
 
 ## 地图与录包
 
@@ -102,6 +98,8 @@ ros2 run duojin02_teleop keyboard_teleop_node
 ```bash
 ros2 launch duojin02_bringup save_map.launch.py map_name:=site_a
 ```
+
+定位要求带扫描几何元数据的地图使用本版完整合同；没有附带元数据的普通占用图，只能使用默认刚体几何。旧版元数据不再自动转换。
 
 默认输出到工作区 `maps/`：`.yaml` 与图像用于导航，`.posegraph` 与 `.data` 用于同版本后端续建。需要续建时，停止原入口，将示例坐标替换为机器人在旧地图中的真实起点：
 
@@ -174,7 +172,7 @@ DEV_LIST=/dev/duojin02_controller,/dev/lslidar ./scripts/dev.sh
 | 建图 | [slam_toolbox.yaml](src/duojin02_bringup/config/slam_toolbox.yaml) |
 | 定位质量报警 | [localization_monitor.yaml](src/duojin02_bringup/config/localization_monitor.yaml) |
 
-修改源码或 `src/` 下的配置后，重新执行 `./scripts/build_hardware.sh` 并重启对应节点。底盘模型见 [chassis_geometry.xacro](src/duojin02_description/urdf/chassis_geometry.xacro)，来源与测量保存在 [measurements.json](docs/chassis/measurements.json)；雷达扫描高度和 IMU 外参仍需实测标定。
+修改源码或配置后，按运行方式重建对应的硬件安装或 CUDA 覆盖层，再重启对应节点。底盘模型见 [chassis_geometry.xacro](src/duojin02_description/urdf/chassis_geometry.xacro)，来源与测量保存在 [measurements.json](docs/chassis/measurements.json)；雷达扫描高度和 IMU 外参仍需实测标定。
 
 历史试验数据保留在 `docs/evidence/`，旧报告可从 Git 历史查阅。
 

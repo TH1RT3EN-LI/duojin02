@@ -322,45 +322,21 @@ def stop_process(process, launch=False):
     if process is None:
         return
     owner = getattr(process, "_slam_process_owner", None)
-    if owner is not None:
-        leader_running = process.poll() is None
-        if leader_running:
-            # ros2 launch forwards this one INT to its own nodes. Sending INT to
-            # both the wrapper and its children would deliver duplicate signals.
-            _signal_owned(owner, signal.SIGINT, leader_only=launch)
-            if _wait_owned_empty(process, owner, 10):
-                return
-        elif not _owned_members(owner):
+    if owner is None:
+        raise ValueError("Offline cleanup requires spawn_owned_process ownership")
+    if process.poll() is None:
+        # Forward one SIGINT via ros2 launch, not twice to its children.
+        _signal_owned(owner, signal.SIGINT, leader_only=launch)
+        if _wait_owned_empty(process, owner, 10):
             return
-        _signal_owned(owner, signal.SIGTERM)
-        if _wait_owned_empty(process, owner, 5):
-            return
-        _signal_owned(owner, signal.SIGKILL)
-        if not _wait_owned_empty(process, owner, 5):
-            raise RuntimeError("Owned offline processes survived bounded cleanup")
+    elif not _owned_members(owner):
         return
-    # Compatibility for existing callers that supply an untagged Popen. Only
-    # spawn_owned_process can prove ownership after its leader has exited.
-    if process.poll() is not None:
+    _signal_owned(owner, signal.SIGTERM)
+    if _wait_owned_empty(process, owner, 5):
         return
-    try:
-
-        if launch:
-            process.send_signal(signal.SIGINT)
-        else:
-            os.killpg(process.pid, signal.SIGINT)
-        try:
-            process.wait(timeout=10)
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait(timeout=5)
-    except ProcessLookupError:
-
-        return
+    _signal_owned(owner, signal.SIGKILL)
+    if not _wait_owned_empty(process, owner, 5):
+        raise RuntimeError("Owned offline processes survived bounded cleanup")
 
 
 def run(args):

@@ -15,8 +15,9 @@ metadata, dimensions, emitter errors and metadata stream flush/close. Image
 encoding and occupancy thresholds are unchanged. The snapshot publisher still
 stages artifacts before publishing the YAML; it now preserves and hashes the
 `<prefix>.scan_geometry.json` contract emitted by SLAM. New motion/time mapping
-settings require this sidecar. Existing snapshots without it retain the legacy
-D0 identity interpretation; the geometry consumer checks semantic compatibility.
+settings require this sidecar. Plain occupancy maps without one can only use
+the default rigid geometry. Declared contracts must match exactly; old sidecars
+are not upgraded during localization.
 Snapshot provenance records the map saver source build as well as the SLAM build.
 
 Ceres adds two startup parameters:

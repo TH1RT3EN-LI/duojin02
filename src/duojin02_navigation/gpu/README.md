@@ -21,7 +21,8 @@ passes the original CPU braking oracle before admission. Sampling, native Nav2
 trajectory critics, MPPI weight reduction, AMCL, SLAM and EDT remain outside this
 backend. This is local desktop validation; no Jetson result is claimed.
 
-`FollowPath.use_gpu` is the sole runtime choice. CUDA is optional at build time;
+`FollowPath.use_gpu` selects the geometry path. MPPI and AMCL have separate
+backend settings. CUDA is optional at build time;
 `DUOJIN_ENABLE_CUDA=OFF` forces a build with no CUDA dependency. A missing device
 or incompatible kernel at startup falls back to the original CPU path. A CUDA
 runtime fault stops the current command and latches the device executor until
@@ -42,5 +43,6 @@ For this local version, CUDA builds default to `native` with CMake 3.24 or later
 use `-DCMAKE_CUDA_ARCHITECTURES=120` explicitly for the RTX 5070 or a build without
 device visibility. `DUOJIN_CUDA_REQUIRED=ON` requires a CUDA compiler and makes
 unavailable-device test results fail. Optional builds still support skip code 77;
-skips do not establish device validation. The reproducible local validation entry
-is `python3 scripts/validate_cuda_local.py --architecture 120 --samples 40`.
+skips do not establish device validation. Use the maintained v3 validator,
+`python3 scripts/validate_cuda_algorithms.py --architecture 120 --jobs 2 --frames 60`,
+for current integration checks.

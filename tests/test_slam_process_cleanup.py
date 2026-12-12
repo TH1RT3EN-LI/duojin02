@@ -2,6 +2,7 @@ import ctypes
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import time
@@ -150,3 +151,29 @@ def test_live_owned_process_with_unreadable_environment_is_not_signalled(monkeyp
             assert leader.poll() is None
     finally:
         stop_process(leader, launch=True)
+
+
+def test_unowned_process_is_rejected_before_poll_or_signal():
+    # No process methods are available; ownership must be checked first.
+    with pytest.raises(ValueError, match="requires spawn_owned_process ownership"):
+        stop_process(object())
+    stop_process(None)
+
+
+def test_disposable_metadata_child_cannot_ignore_timeout_termination():
+    began = time.monotonic()
+    completed = subprocess.run(
+        [
+            "timeout",
+            "--kill-after=1s",
+            "0.2s",
+            sys.executable,
+            "-c",
+            "import signal,time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(10)",
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=3,
+    )
+    assert completed.returncode == -signal.SIGKILL or completed.returncode == 128 + signal.SIGKILL
+    assert time.monotonic() - began < 2.5

@@ -152,9 +152,9 @@ def main():
     require(parameters['scan_motion_compensation'] == expected_deskew, 'Wrong arm deskew setting')
     require(parameters['capture_time_offset_sec'] == 0.0, 'T0 requires zero offset; uncalibrated offsets are prohibited')
     require(parameters['scan_reference_fraction'] == (.5 if expected_deskew else 0.), 'Wrong reference fraction')
-    import duojin02_bringup.scan_geometry as contract_module
+    import duojin02_slam_tools.scan_contract as contract_module
     report['geometry_contract_module'] = {'path': contract_module.__file__, 'sha256': sha(Path(contract_module.__file__))}
-    from duojin02_bringup.scan_geometry import validate_map_contract, contract
+    from duojin02_slam_tools.scan_contract import validate_map_contract, contract
     validate_map_contract(map_path, parameters)
     map_sidecar = map_path.with_suffix('.scan_geometry.json')
     require(map_sidecar.is_file(), 'New map must have native scan geometry sidecar')

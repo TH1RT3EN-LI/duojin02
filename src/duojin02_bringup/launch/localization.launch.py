@@ -1,15 +1,25 @@
 """Fixed-map localization using the source-pinned CUDA-capable AMCL node."""
 import os
+from pathlib import Path
+
+import yaml
 
 from ament_index_python.packages import get_package_share_directory
 from duojin02_bringup.gpu_profile import gpu_parameters, use_gpu_argument
-from duojin02_bringup.scan_geometry import validate_localization_launch
+from duojin02_slam_tools.scan_contract import validate_map_contract
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterFile, ParameterValue
 from nav2_common.launch import RewrittenYaml
+
+
+def validate_localization_launch(context):
+    source = Path(LaunchConfiguration("params_file").perform(context))
+    parameters = yaml.safe_load(source.read_text())["amcl"]["ros__parameters"]
+    validate_map_contract(LaunchConfiguration("map").perform(context), parameters)
+    return []
 
 
 def generate_launch_description():
