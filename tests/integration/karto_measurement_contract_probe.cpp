@@ -176,7 +176,7 @@ int run(int argc, char ** argv)
         else{const auto p=beam.endpointPoint(),o=beam.originPoint();ends.emplace_back(p.x,p.y);from.emplace_back(o.x,o.y);}}
       scan->SetScanTimeProvenance(timed.raw_stamp_ns,timed.reference_stamp_ns,timed.mapping_id,timed.mapping_source);
       scan->SetDeskewGeometry(ends,from,times,indices,kind);
-      const auto relative=duojin02_scan_geometry::compose(duojin02_scan_geometry::inverse(origin),timed.odom_from_base_reference);
+      const auto relative=dj::scan_geometry::compose(dj::scan_geometry::inverse(origin),timed.odom_from_base_reference);
       scan->SetCorrectedPose(Pose2(relative.x,relative.y,relative.yaw));references.push_back(std::move(scan));
     }
     check(invalid==4,"recorded 811-beam scan contains exactly four finite short invalid returns");

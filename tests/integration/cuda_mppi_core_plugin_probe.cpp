@@ -25,7 +25,7 @@
 #include <nav2_controller/plugins/simple_goal_checker.hpp>
 #include <nav2_core/controller.hpp>
 #include <nav2_costmap_2d/costmap_2d_ros.hpp>
-#include <duojin02_mppi_controller/controller.hpp>
+#include <dj/mppi/controller.hpp>
 #include <pluginlib/class_loader.hpp>
 #include <rclcpp_lifecycle/lifecycle_node.hpp>
 #include <tf2_ros/buffer.h>
@@ -33,7 +33,7 @@
 
 using Json = nlohmann::json;
 using Clock = std::chrono::steady_clock;
-using Controller = duojin02_mppi_controller::MPPIController;
+using Controller = dj::mppi::MPPIController;
 
 namespace {
 void require(bool ok, const std::string &reason) { if (!ok) throw std::runtime_error(reason); }
@@ -53,7 +53,7 @@ geometry_msgs::msg::PoseStamped pose(double x = 0, double y = 0, double yaw = 0)
   p.pose.orientation.z = std::sin(yaw / 2); p.pose.orientation.w = std::cos(yaw / 2);
   return p;
 }
-Json statistics(const duojin_mppi::OptimizerStatistics &s) {
+Json statistics(const dj::mppi::OptimizerStatistics &s) {
   return {{"cuda_noise_batches", s.cuda_noise_batches}, {"cuda_rollout_batches", s.cuda_rollout_batches},
     {"cuda_update_batches", s.cuda_update_batches}, {"cuda_critic_batches", s.cuda_critic_batches},
     {"cpu_rollout_batches", s.cpu_rollout_batches}, {"cpu_update_batches", s.cpu_update_batches}, {"failures", s.failures}};
@@ -111,8 +111,8 @@ Arm createArm(pluginlib::ClassLoader<nav2_core::Controller> &loader,
   arm.node = std::make_shared<rclcpp_lifecycle::LifecycleNode>("controller_server", options);
   arm.tf = std::make_shared<tf2_ros::Buffer>(arm.node->get_clock());
   arm.listener = std::make_shared<tf2_ros::TransformListener>(*arm.tf);
-  auto plugin = loader.createSharedInstance(precise ? "duojin02_navigation::PreciseMPPI" :
-    "duojin02_mppi_controller::MPPIController");
+  auto plugin = loader.createSharedInstance(precise ? "dj::navigation::PreciseMPPI" :
+    "dj::mppi::MPPIController");
   arm.controller = std::dynamic_pointer_cast<Controller>(plugin);
   require(static_cast<bool>(arm.controller), "Loaded plugin is not the CUDA-capable MPPI implementation");
   arm.controller->configure(arm.node, "FollowPath", arm.tf, map);

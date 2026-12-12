@@ -22,10 +22,10 @@ import hashlib, importlib.util, json, sys
 from pathlib import Path
 repo, source, output = (Path(x).resolve() for x in sys.argv[1:4])
 phase = sys.argv[4]
-spec = importlib.util.spec_from_file_location("verified_slam_source", repo / "scripts/prepare_slam_backend.py")
+spec = importlib.util.spec_from_file_location("verified_slam_source", repo / "scripts/build/prepare_slam_backend.py")
 module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
 module.verify_prepared_source(repo, source)
-inputs = [repo / "src/duojin02_scan_geometry/include/duojin02_scan_geometry/geometry.hpp",
+inputs = [repo / "src/scan_geometry/include/dj/scan_geometry/geometry.hpp",
           repo / "tests/integration/scan_geometry_fixture.hpp",
           repo / "tests/integration/karto_deskew_probe.cpp",
           repo / "tests/integration/karto_measurement_contract_probe.cpp",
@@ -42,7 +42,7 @@ path.write_text(json.dumps(value, indent=2) + "\n")
 SNAPSHOT_PY
 }
 verify_snapshot before
-flags=(-I"$repo/src/duojin02_scan_geometry/include" -std=c++17 -O1 -g0 -fPIC -fsanitize=undefined,float-cast-overflow -fno-sanitize-recover=all -I"$base/include" -I/usr/include/eigen3)
+flags=(-I"$repo/src/scan_geometry/include" -std=c++17 -O1 -g0 -fPIC -fsanitize=undefined,float-cast-overflow -fno-sanitize-recover=all -I"$base/include" -I/usr/include/eigen3)
 for pkg in rclcpp ament_index_cpp libstatistics_collector builtin_interfaces rosidl_runtime_c rcutils rosidl_typesupport_interface fastcdr rosidl_runtime_cpp rosidl_typesupport_fastrtps_cpp rmw rosidl_typesupport_fastrtps_c rosidl_typesupport_introspection_c rosidl_typesupport_introspection_cpp rcl rcl_interfaces rcl_logging_interface rcl_yaml_param_parser libyaml_vendor tracetools rcpputils statistics_msgs rosgraph_msgs rosidl_typesupport_cpp rosidl_typesupport_c; do flags+=(-isystem "/opt/ros/humble/include/$pkg"); done
 for src in Karto Mapper; do
   ${CXX:-g++} "${flags[@]}" -c "$base/src/$src.cpp" -o "$out/$src.o"

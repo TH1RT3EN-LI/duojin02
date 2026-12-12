@@ -2,7 +2,7 @@
 
 本合同适用于 GPU 工程的固定版本 slam_toolbox 依赖。持久实现由
 `patches/slam_toolbox/source.json` 中的 `graph-update-transaction.patch`
-维护；准备入口仍为 `scripts/prepare_slam_backend.py`。CPU 工程不参与修改。
+维护；准备入口仍为 `scripts/build/prepare_slam_backend.py`。CPU 工程不参与修改。
 
 ## 状态与调用关系
 

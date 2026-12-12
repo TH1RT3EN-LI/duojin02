@@ -62,7 +62,7 @@ def main():
             report["arms"].append(arm)
             with log_path.open("w") as log:
                 process = subprocess.Popen([
-                    "ros2", "launch", "duojin02_bringup", "localization.launch.py",
+                    "ros2", "launch", "dj_bringup", "localization.launch.py",
                     f"map:={map_file.resolve()}", f"use_gpu:={enabled}"],
                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
                 try:
@@ -83,7 +83,7 @@ def main():
                     arm["parameters"] = dict(zip(request.names, [v.string_value for v in values]))
                     assert arm["parameters"]["observation_backend"] == expected
                     assert arm["parameters"]["laser_model_type"] == "likelihood_field_prob"
-                    assert arm["parameters"]["robot_model_type"] == "nav2_amcl::OmniMotionModel"
+                    assert arm["parameters"]["robot_model_type"] == "dj::amcl::OmniMotionModel"
                     arm["both_active"] = True
                 finally:
                     if process.poll() is None:

@@ -1,0 +1,8 @@
+<library path="dj_amcl_motions">
+  <class type="dj::amcl::DifferentialMotionModel" base_class_type="dj::amcl::MotionModel">
+    <description>This is a diff plugin.</description>
+  </class>
+  <class type="dj::amcl::OmniMotionModel" base_class_type="dj::amcl::MotionModel">
+    <description>This is a omni plugin.</description>
+  </class>
+</library>

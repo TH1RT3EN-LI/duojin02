@@ -13,7 +13,7 @@
 
 `PreciseMPPI` 现在继承新包中的控制器，优化器真实调用 CUDA。直接跟踪与终点微调仍可绕过 MPPI；这类调用不能当作优化器加速证据。MPPI 是混合 CPU/CUDA 优化器：为保留原地图与路径评分，候选数组仍需回传主机。
 
-固定地图导航从项目自己的 `localization.launch.py` 启动 `duojin02_amcl_cuda/amcl`，节点名仍为 `amcl`，当前 `likelihood_field_prob`、120 束、700–3000 粒子和运动模型参数保持原配置。静态链接 CUDA runtime，安装产物无需额外设置 toolkit 的动态库目录。
+固定地图导航从项目自己的 `localization.launch.py` 启动 `dj_amcl/amcl`，节点名仍为 `amcl`。运动模型的插件名为 `dj::amcl::OmniMotionModel`，继续使用 `likelihood_field_prob`、120 束和 700–3000 粒子。静态链接 CUDA runtime，安装产物无需额外设置 toolkit 的动态库目录。
 
 ## 参数、失败与行为变化
 
@@ -26,14 +26,14 @@
 - AMCL 概率模型 beam skipping 的无效/填充槽初始化为中性似然 1，修复上游零值或旧扫描值污染；CPU/GPU 两条路径共同应用该修复。当前 `do_beamskip: false` 的有效输入路径保持原公式。
 - AMCL 接近取格边界时会回到完整 CPU 观测更新，计入 `boundary_fallbacks`，严格 CUDA 模式也保留该数值保护。`1e-10` 取格阈值经过边界夹具验证，但不构成任意坐标尺度下的浮点形式化证明。射线 `beam` 模型仍为 CPU，严格 CUDA 会拒绝它。
 
-完整接口见 [MPPI 包说明](../src/duojin02_mppi_controller/README.md)和 [AMCL 包说明](../src/duojin02_amcl_cuda/README.md)。MPPI 保留上游 MIT 全文及逐文件 Apache-2.0 声明，新增 CUDA 文件采用 Apache-2.0；AMCL 为 LGPL-2.1-or-later。完整许可证、来源清单和包说明同时随源码与安装包保存。
+完整接口见 [MPPI 包说明](../src/mppi_controller/README.md)和 [AMCL 包说明](../src/amcl/README.md)。MPPI 保留上游 MIT 全文及逐文件 Apache-2.0 声明，新增 CUDA 文件采用 Apache-2.0；AMCL 为 LGPL-2.1-or-later。完整许可证、来源清单和包说明同时随源码与安装包保存。
 
 ## 复现
 
 使用已经具有 Humble/CUDA 构建依赖的本地镜像，不映射底盘或雷达。主验证器创建隔离容器，清理旧目标后重新编译，记录源码、安装文件哈希和每一阶段退出码；零测试、设备跳过、源码或安装产物变更均不能通过。
 
 ```bash
-python3 scripts/validate_cuda_algorithms.py \
+python3 scripts/tools/validate_cuda_algorithms.py \
   --architecture 120 --jobs 2 --frames 60 \
   --cpu-image duojin02:hardware-humble-cpu
 ```
@@ -43,18 +43,18 @@ python3 scripts/validate_cuda_algorithms.py \
 在已进入 Humble/CUDA 环境的容器中：
 
 ```bash
-BUILD_JOBS=2 CUDA_ARCHITECTURES=120 ./scripts/build_cuda_local.sh
-source ./scripts/source_cuda_local.sh
+BUILD_JOBS=2 CUDA_ARCHITECTURES=120 ./scripts/build/build_cuda_local.sh
+source ./scripts/setup/source_cuda_local.sh
 ```
 
 纯 CPU 构建使用独立前缀：
 
 ```bash
-DUOJIN_ENABLE_CUDA=OFF ./scripts/build_cuda_local.sh
-DUOJIN_ENABLE_CUDA=OFF source ./scripts/source_cuda_local.sh
+DUOJIN_ENABLE_CUDA=OFF ./scripts/build/build_cuda_local.sh
+DUOJIN_ENABLE_CUDA=OFF source ./scripts/setup/source_cuda_local.sh
 ```
 
-安装位置分别为 `install/cuda-local-v3` 和 `install/cpu-local-v3`；不要只 source 旧镜像后就假定使用了新库。完整硬件构建入口仍为 `scripts/build_hardware.sh`，会按包依赖关系编译新增包。独立 `localization.launch.py` 默认接受完整导航 YAML；仅提供 AMCL 参数文件时，应显式传 `use_gpu:=true/false`。
+安装位置分别为 `install/cuda-local-v3` 和 `install/cpu-local-v3`；不要只 source 旧镜像后就假定使用了新库。完整硬件构建入口仍为 `scripts/build/build_hardware.sh`，会按包依赖关系编译新增包。独立 `localization.launch.py` 默认接受完整导航 YAML；仅提供 AMCL 参数文件时，应显式传 `use_gpu:=true/false`。
 
 ## 2026-10-16 的验证结果
 

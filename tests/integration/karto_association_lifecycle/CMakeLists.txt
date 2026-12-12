@@ -23,7 +23,7 @@ add_executable(lifecycle_probe lifecycle_probe.cpp "${SLAM_SOURCE}/lib/karto_sdk
 # Include exact Mapper.cpp in the probe TU: manager accessors are defined inline
 # in that implementation. This still runs the complete production implementation.
 target_compile_definitions(lifecycle_probe PRIVATE KARTO_MAPPER_IMPLEMENTATION="${SLAM_SOURCE}/lib/karto_sdk/src/Mapper.cpp")
-target_include_directories(lifecycle_probe BEFORE PRIVATE "${ROOT}/src/duojin02_scan_geometry/include" "${SLAM_SOURCE}" "${SLAM_SOURCE}/lib/karto_sdk/include" "${SLAM_SOURCE}/include")
+target_include_directories(lifecycle_probe BEFORE PRIVATE "${ROOT}/src/scan_geometry/include" "${SLAM_SOURCE}" "${SLAM_SOURCE}/lib/karto_sdk/include" "${SLAM_SOURCE}/include")
 ament_target_dependencies(lifecycle_probe rclcpp slam_toolbox pluginlib)
 target_link_libraries(lifecycle_probe Ceres::ceres Boost::serialization Boost::thread Boost::filesystem Boost::system TBB::tbb)
 target_compile_options(lifecycle_probe PRIVATE -O1 -g0 -fsanitize=undefined,float-cast-overflow -fno-sanitize-recover=all)

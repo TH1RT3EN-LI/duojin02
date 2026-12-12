@@ -1,6 +1,6 @@
 # 共享误差实验模型与证据采集
 
-`duojin02_slam_tools.shared_evidence` 是可执行的离线/影子算子，不连接 AMCL 权重、TF 或控制命令。默认定位仍由 PF 唯一拥有。独立真实标定、保留查询和实际停止政策验收缺失时，该模型不进入默认生产权重。
+`dj_slam_tools.shared_evidence` 是可执行的离线/影子算子，不连接 AMCL 权重、TF 或控制命令。默认定位仍由 PF 唯一拥有。独立真实标定、保留查询和实际停止政策验收缺失时，该模型不进入默认生产权重。
 
 旧近似将每束、每帧的势函数独立相乘，无法表达持续地图/表面误差。本算子在明确的固定线性化下使用
 
@@ -17,9 +17,9 @@
 在具有 NumPy 的项目 ROS 环境运行：
 
 ```bash
-python3 -B tests/realtime_goal/statistics/test_shared_evidence.py
-python3 scripts/realtime_goal/shared_model_shadow.py --input explicit-model.json --output new-result.json
-python3 scripts/realtime_goal/export_calibration_capture.py --residuals raw-shadow-residuals.jsonl --output new-capture.json
+python3 -B tests/integration/realtime_goal/statistics/test_shared_evidence.py
+python3 scripts/tools/realtime_goal/shared_model_shadow.py --input explicit-model.json --output new-result.json
+python3 scripts/tools/realtime_goal/export_calibration_capture.py --residuals raw-shadow-residuals.jsonl --output new-capture.json
 ```
 
 `explicit-model.json` 必须提供 state_dimension、variables、shared_covariance、geometry_identity、linearization_identity、max_observations、evaluation_state、covariance_assumption_provenance 及 blocks；每个 block 完整给出 evidence_id、measurement_ids、query_source、geometry_identity、reference_time_ns、y/J/B/R。没有默认噪声。完整示例及运行结果在本轮独立实施目录 `statistics/synthetic-input.json`，其数字仅为代数 fixture。

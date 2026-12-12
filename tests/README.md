@@ -23,10 +23,11 @@ Docker 测试环境；已有 Humble 时直接运行，也可显式传 `--docker`
 
 ## 目录入口
 
-- `test_*.py`：环境脚本、配置、定位就绪、地图快照和进程生命周期等回归。
+- `unit/test_*.py` 覆盖环境脚本、配置、定位就绪、地图快照和进程生命周期等回归。
 - `integration/`：ROS / C++ 集成探针；其中 `karto_*`、`map_graph/` 检查测量和图更新合同。
 - `integration/fixtures/`：小型归档与实际扫描输入，旁边的 JSON 记录来源和校验值。
-- `realtime_goal/`：AMCL、建图、控制、共享证据和回放的实验检查；部分入口需要独立构建、
+- `performance/` 包含几何、空间索引、路径目标与先验关联的基准测试。
+- `integration/realtime_goal/` 包含 AMCL、建图、控制、共享证据和回放的实验检查。部分入口需要独立构建、
   已冻结的地图、录包及本机历史产物，先读 [实施与运行合同](../docs/realtime-goal-implementation.md)。
 - `../src/*/test/`：各包的 C++、CUDA 或 Python 测试；完整列表以对应 `CMakeLists.txt` 为准。
 
@@ -37,8 +38,8 @@ Docker 测试环境；已有 Humble 时直接运行，也可显式传 `--docker`
 
 ```bash
 python3 tests/integration/base_driver_hardening_probe.py \
-  --baseline /path/to/baseline/lib/duojin02_base_driver/duojin02_base_driver_node \
-  --candidate /path/to/candidate/lib/duojin02_base_driver/duojin02_base_driver_node \
+  --baseline /path/to/baseline/lib/dj_base_driver/base_driver_node \
+  --candidate /path/to/candidate/lib/dj_base_driver/base_driver_node \
   --output-dir output/base-driver-comparison
 ```
 
@@ -47,7 +48,7 @@ python3 tests/integration/base_driver_hardening_probe.py \
 错帧恢复、溢出计数、时间跳变和非法参数，并保存 JSON 与节点日志。
 
 ```bash
-python3 scripts/validate_cuda_algorithms.py --architecture 120 --jobs 2 --frames 60
+python3 scripts/tools/validate_cuda_algorithms.py --architecture 120 --jobs 2 --frames 60
 ```
 
 这是 RTX 5070 / x86_64 的现有本机入口，会重建所选目录并生成新的 `output/cuda-local-v3/`

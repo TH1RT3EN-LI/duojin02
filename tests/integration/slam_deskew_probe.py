@@ -30,7 +30,7 @@ def main():
     parser.add_argument("--executable", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--parameters", type=Path, default=Path(__file__).resolve().parents[2] /
-                        "src/duojin02_bringup/config/slam_toolbox.yaml")
+                        "src/bringup/config/slam_toolbox.yaml")
     args = parser.parse_args()
     if args.executable.name != "sync_slam_toolbox_node":
         parser.error("this queue-contract probe requires sync_slam_toolbox_node and its processing_status service")

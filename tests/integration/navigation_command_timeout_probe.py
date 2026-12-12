@@ -24,7 +24,7 @@ import rclpy
 import yaml
 
 from navigation_probe_fixture import ROOT, SensorFixture
-from duojin02_bringup.safety_profile import mux_parameters
+from dj_bringup.safety_profile import mux_parameters
 from ros_isolation import configure_isolation
 
 
@@ -82,7 +82,7 @@ def run(args):
             {
                 "twist_mux": {
                     "ros__parameters": mux_parameters(
-                        ROOT / "src/duojin02_bringup/config/twist_mux.yaml"
+                        ROOT / "src/bringup/config/twist_mux.yaml"
                     )
                 }
             }
@@ -114,7 +114,7 @@ def run(args):
                 str(args.guard_binary),
                 "--ros-args",
                 "--params-file",
-                str(ROOT / "src/duojin02_bringup/config/safety.yaml"),
+                str(ROOT / "src/bringup/config/safety.yaml"),
                 "-p",
                 "velocity_guard:use_sim_time:=true",
                 "-r",
@@ -129,7 +129,7 @@ def run(args):
                 str(args.driver_binary),
                 "--ros-args",
                 "--params-file",
-                str(ROOT / "src/duojin02_bringup/config/safety.yaml"),
+                str(ROOT / "src/bringup/config/safety.yaml"),
                 "-p",
                 f"usart_port_name:={os.ttyname(slave)}",
                 "-p",

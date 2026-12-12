@@ -1,0 +1,5 @@
+<library path="dj_stable_goal_checker">
+  <class name="dj::navigation::StableStoppedGoalChecker" type="dj::navigation::StableStoppedGoalChecker" base_class_type="nav2_core::GoalChecker">
+    <description>Recheck pose and stopped velocity throughout a bounded, continuous settling interval.</description>
+  </class>
+</library>

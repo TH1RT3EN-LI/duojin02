@@ -3,7 +3,7 @@
 The GPU workspace builds `nav2_map_server` 1.1.20 from commit
 `a097086719c88f781aa59788eca29ac6ca5e56db`, alongside the pinned SLAM Toolbox
 backend. Both upstream archives and the ordered patches have checked SHA256
-values. `scripts/build_slam_backend.sh` installs these into the same backend
+values. `scripts/build/build_slam_backend.sh` installs these into the same backend
 overlay. Source that overlay before starting SLAM: its `ros2 run
 nav2_map_server map_saver_cli` resolves the patched executable and `libmap_io`.
 The Docker source/builder stages include both dependencies. This does not

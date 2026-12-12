@@ -7,7 +7,7 @@
 导航入口会自动运行被动采集器，并默认在 `ROS_LOG_DIR`（未设置时为 `~/.ros/log`）生成唯一的 `task-goal-*.jsonl`；启动日志显示实际路径。文件持续记录相关话题，长时间运行需要按磁盘容量管理。也可在同一 ROS 图内独立运行并指定文件：
 
 ```bash
-python3 -m duojin02_bringup.task_goal_capture --output /absolute/new-directory/task-ledger.jsonl --ros-args -p use_sim_time:=true
+python3 -m dj_bringup.task_goal_capture --output /absolute/new-directory/task-ledger.jsonl --ros-args -p use_sim_time:=true
 ```
 
 指定的输出文件必须不存在；独立运行时 `--no-record` 可关闭文件记录，在线发布仍然可用。节点仅订阅 `/goal_pose`、`/map`、命令链、odom 与诊断，不发布速度或导航 Action。`task_goal_contract` 使用 transient-local `diagnostic_msgs/DiagnosticArray`，保留原始 binary64 position/quaternion、frame、原 stamp、地图内容身份、节点内 generation、`base_footprint` 工作点与转换来源。地图身份与 AMCL 共用规范：UTF8 frame+NUL、little-endian `uint32 width,height`、8 个 double（resolution, origin xyz, quaternion xyzw）、int8 cells 的原始字节，再 FNV-1a64；`occupancy_fnv1a64:` 后 16 位 hex。generation 是各节点本地计数，不作跨节点版本相等的依据。
@@ -27,7 +27,7 @@ TF 与 AMCL 诊断是独立 topic；`estimate_association=latest_received_diagno
 ## 冻结任务评价
 
 ```bash
-python3 -m duojin02_bringup.task_goal_evaluator \
+python3 -m dj_bringup.task_goal_evaluator \
   --protocol /absolute/protocol.json --tasks /absolute/tasks.json \
   --samples /absolute/samples.jsonl --output /absolute/new-evaluation.json
 ```
@@ -38,6 +38,6 @@ protocol 必须在所有任务开始前冻结，包含单一 `registration`（id
 
 ## 可执行组件与剩余证据
 
-`tests/realtime_goal/navigation/run_native_components.py` 在独立新输出重编当前 goal checker 与 controller limit checks。`run_native_task_loop.py` 运行真实当前 PreciseMPPI 和真实 StableStoppedGoalChecker，使用明确声明的合成一阶 plant（τ=.15s、delay 0/4步、bias 0/.04m），保留独立合成 truth、完整任务和冻结注册。它还通过真实 ROS topic 验证合同的 publish/consume 与时间顺序。该组件没有启动导航 Action、外部 smoother/mux/velocity_guard、Gazebo 或硬件。
+`tests/integration/realtime_goal/navigation/run_native_components.py` 在独立新输出重编当前 goal checker 与 controller limit checks。`run_native_task_loop.py` 运行真实当前 PreciseMPPI 和真实 StableStoppedGoalChecker，使用明确声明的合成一阶 plant（τ=.15s、delay 0/4步、bias 0/.04m），保留独立合成 truth、完整任务和冻结注册。它还通过真实 ROS topic 验证合同的 publish/consume 与时间顺序。该组件没有启动导航 Action、外部 smoother/mux/velocity_guard、Gazebo 或硬件。
 
 现有 sibling 仿真仅复制到本轮 output 的 `navigation/sim-compat`，原树不改。当前脚本要求的 `chassis_profile.py`/`chassis.yaml` 在原树、目标树与现有 sim image 中均缺失；其材质、激光与运动参数无法从已声明原合同读取。保留真实 preflight 失败，不能编造 profile 后冒称原 world/sensor/motion 保持，也不能把原生组件替代成完整 Gazebo 任务验收。

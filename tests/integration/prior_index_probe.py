@@ -43,11 +43,11 @@ p = subprocess.Popen(
     [
         "ros2",
         "run",
-        "duojin02_navigation",
+        "dj_navigation",
         "velocity_guard",
         "--ros-args",
         "--params-file",
-        str(Path(__file__).resolve().parents[2] / "src/duojin02_bringup/config/safety.yaml"),
+        str(Path(__file__).resolve().parents[2] / "src/bringup/config/safety.yaml"),
     ],
     stdout=log,
     stderr=subprocess.STDOUT,

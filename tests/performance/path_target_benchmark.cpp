@@ -10,7 +10,7 @@
  */
 
 
-#include "duojin02_navigation/path_target.hpp"
+#include "dj/navigation/path_target.hpp"
 #include "path_target_reference.hpp"
 #include <chrono>
 #include <cstring>
@@ -19,7 +19,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <time.h>
-using namespace duojin02_navigation;
+using namespace dj::navigation;
 
 static double cpuNs() {
   timespec t{};

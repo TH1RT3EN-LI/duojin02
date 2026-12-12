@@ -28,18 +28,18 @@ E2 增加 `fine_mode_diagnostics`，默认 **false**。启用后，在单次 PF 
 复现（输出目录必须尚不存在；已有容器内 `/work` 绑定项目，CUDA=/opt/cuda）：
 
 ```bash
-docker exec duojin02-graph-update python3 /work/tests/realtime_goal/amcl/run_native.py \
-  --source /work/src/duojin02_amcl_cuda --output /work/output/NEW/amcl-legacy --cuda
-docker exec duojin02-graph-update python3 /work/tests/realtime_goal/amcl/run_native.py \
-  --source /work/src/duojin02_amcl_cuda --output /work/output/NEW/amcl-modes --cuda \
-  --probe /work/tests/realtime_goal/amcl/mode_probe.cpp
+docker exec duojin02-graph-update python3 /work/tests/integration/realtime_goal/amcl/run_native.py \
+  --source /work/src/amcl --output /work/output/NEW/amcl-legacy --cuda
+docker exec duojin02-graph-update python3 /work/tests/integration/realtime_goal/amcl/run_native.py \
+  --source /work/src/amcl --output /work/output/NEW/amcl-modes --cuda \
+  --probe /work/tests/integration/realtime_goal/amcl/mode_probe.cpp
 ```
 
 `amcl_posterior_snapshot` 已加入包内 CTest。真实正负关联样本、持续输入预算、未见序列和外部真值闭环任务仍是独立放行门；本模块组件结果不能声称获得新的 ATE、2cm/1° 或 ≥95% 导航联合成功率。
 
 ## 2026-10-20：显式全局捕获初始化
 
-`global_acquisition_enabled` 是只读启动参数。**C++ 组件缺省值与项目入口 `src/duojin02_bringup/config/nav2.yaml` 均为 false。** 只有显式启用且调用 `reinitialize_global_localization` 才进入实验捕获路径。外部 `initialpose`、已有初值跟踪及关闭此参数时保持原估计路径。它针对“全图均匀 3000 粒子第一次观测后只剩一个错误全局祖先，且没有候选恢复”的能力缺口，不是厘米级跟踪系统误差的完整修复。
+`global_acquisition_enabled` 是只读启动参数。**C++ 组件缺省值与项目入口 `src/bringup/config/nav2.yaml` 均为 false。** 只有显式启用且调用 `reinitialize_global_localization` 才进入实验捕获路径。外部 `initialpose`、已有初值跟踪及关闭此参数时保持原估计路径。它针对“全图均匀 3000 粒子第一次观测后只剩一个错误全局祖先，且没有候选恢复”的能力缺口，不是厘米级跟踪系统误差的完整修复。
 
 **2026-10-20 完整验证未放行：** 冻结 A03 二进制的 `dynamics_0` 全局查询由旧路径约 19.55/20.51 m 降为 0.0622/0.0747 m；但独立 `lt_changes_0` 查询 D0/D1 仍误捕获，固定训练坐标 RMSE 为 16.96/15.97 m，首个输出约偏 5.25/5.55 m、朝向接近反向。数据与实际加载核验均通过，不能归为评价或漏帧问题。端点分数、候选 margin 和连续三帧门不足以防止真实重复结构中的假捕获。试验中曾暂设 true，现已撤回为 false；保留实验代码和失败证据，不能把组件测试或单序列改善称为可靠全局重定位。完整证据见项目 `output/lilocbench-root-repair-20261020-100838/report.md`。
 

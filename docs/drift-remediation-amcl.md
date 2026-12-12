@@ -1,6 +1,6 @@
 # AMCL P4/P5 implementation contract
 
-These changes live only in `duojin02_amcl_cuda`, including its host particle-filter
+These changes live only in `dj_amcl`, including its host particle-filter
 and native fallback/oracle. They implement numerical contracts and diagnostics;
 they do not establish a new localization ATE or calibrate a new noise model.
 

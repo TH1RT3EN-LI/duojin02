@@ -16,7 +16,7 @@ import rclpy
 from rclpy.node import Node
 from slam_toolbox.srv import LoadSnapshot, SaveSnapshot
 
-from duojin02_slam_tools.snapshots import validate_bundle
+from dj_slam_tools.snapshots import validate_bundle
 
 
 def main():

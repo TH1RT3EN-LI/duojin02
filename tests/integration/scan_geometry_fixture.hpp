@@ -10,13 +10,13 @@
  */
 
 // Small original-data component fixture. No ground truth is read or required.
-#ifndef DUOJIN02_TEST_SCAN_GEOMETRY_FIXTURE_HPP_
-#define DUOJIN02_TEST_SCAN_GEOMETRY_FIXTURE_HPP_
+#ifndef DJ_TEST_SCAN_GEOMETRY_FIXTURE_HPP_
+#define DJ_TEST_SCAN_GEOMETRY_FIXTURE_HPP_
 #include <fstream>
 #include <sstream>
 #include <string>
 #include <vector>
-#include "duojin02_scan_geometry/geometry.hpp"
+#include "dj/scan_geometry/geometry.hpp"
 
 struct RecordedScanFixture
 {
@@ -24,7 +24,7 @@ struct RecordedScanFixture
   std::string frame;
   double angle_min, angle_increment, time_increment, range_min, range_max;
   std::vector<float> ranges;
-  duojin02_scan_geometry::History history;
+  dj::scan_geometry::History history;
   explicit RecordedScanFixture(const std::string & path)
   {
     std::ifstream input(path);
@@ -43,7 +43,7 @@ struct RecordedScanFixture
         ranges.push_back(static_cast<float>(std::stod(text)));
       } else if (kind == "TF") {
         std::string parent, child;
-        int64_t time; duojin02_scan_geometry::Pose pose; int mirror, fixed;
+        int64_t time; dj::scan_geometry::Pose pose; int mirror, fixed;
         fields >> parent >> child >> time >> pose.x >> pose.y >> pose.yaw >> mirror >> fixed;
         if (!fields) {throw std::runtime_error("invalid TF fixture row");}
         pose.mirrored = mirror;
@@ -52,11 +52,11 @@ struct RecordedScanFixture
     }
     if (ranges.size() != count) {throw std::runtime_error("fixture beam count changed");}
   }
-  duojin02_scan_geometry::TimedScan prepare(double fraction) const
+  dj::scan_geometry::TimedScan prepare(double fraction) const
   {
-    duojin02_scan_geometry::Config config;
+    dj::scan_geometry::Config config;
     config.enabled = true; config.reference_fraction = fraction;
-    return duojin02_scan_geometry::prepare(stamp, frame, angle_min, angle_increment,
+    return dj::scan_geometry::prepare(stamp, frame, angle_min, angle_increment,
       time_increment, range_min, range_max, ranges, config, history, "odom", "base_footprint");
   }
 };

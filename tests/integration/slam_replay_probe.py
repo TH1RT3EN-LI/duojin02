@@ -25,7 +25,7 @@ from rclpy.node import Node
 from rclpy.serialization import serialize_message
 from sensor_msgs.msg import Imu, LaserScan
 from tf2_msgs.msg import TFMessage
-from duojin02_slam_tools.snapshots import validate_map
+from dj_slam_tools.snapshots import validate_map
 from ros_isolation import configure_isolation
 
 
@@ -130,7 +130,7 @@ def reload_graph(prefix, root, launch_file=None):
     node = Node("pose_graph_reload_probe")
     service = node.create_client(GetMap, "/slam_toolbox/dynamic_map")
     with (root / "reload.log").open("w") as log:
-        entry = [str(launch_file)] if launch_file else ["duojin02_bringup", "slam.launch.py"]
+        entry = [str(launch_file)] if launch_file else ["dj_bringup", "slam.launch.py"]
         process = subprocess.Popen(
             ["ros2", "launch", *entry, f"pose_graph:={prefix}", "start_at_dock:=true"],
             stdout=log,
@@ -182,7 +182,7 @@ def reject_corrupt_graph(root, launch_file=None):
     environment = dict(os.environ)
     log_path = root / "corrupt-graph.log"
     with log_path.open("w") as log:
-        entry = [str(launch_file)] if launch_file else ["duojin02_bringup", "slam.launch.py"]
+        entry = [str(launch_file)] if launch_file else ["dj_bringup", "slam.launch.py"]
         process = subprocess.Popen(
             ["ros2", "launch", *entry, f"pose_graph:={prefix}", "start_at_dock:=true"],
             env=environment,
@@ -229,7 +229,7 @@ def run(root):
             [
                 "ros2",
                 "run",
-                "duojin02_slam_tools",
+                "dj_slam_tools",
                 "offline_mapping",
                 str(bag),
                 "--odom-source",

@@ -4,8 +4,8 @@
 
 ## 使用
 
-1. 使用实车雷达建图、保存地图，并确认保存的地图完整可用。实机环境先在工作区加载 `source ./source.sh`，再加载 `source ./scripts/source_cuda_local.sh`；两层安装都需要针对实际机器的架构构建。
-2. 启动固定地图导航：`ros2 launch duojin02_bringup navigation.launch.py map:=地图绝对路径`。将机器人停稳，确保雷达、里程计和 TF 正常。
+1. 使用实车雷达建图、保存地图，并确认保存的地图完整可用。实机环境先在工作区加载 `source ./source.sh`，再加载 `source ./scripts/setup/source_cuda_local.sh`；两层安装都需要针对实际机器的架构构建。
+2. 启动固定地图导航：`ros2 launch dj_bringup navigation.launch.py map:=地图绝对路径`。将机器人停稳，确保雷达、里程计和 TF 正常。
 3. 在 RViz 选择 **2D Pose Estimate**，在地图上标记大概位置并拖出朝向。当前默认在所标位置的地图 X、Y 各 ±2 m 的方形区域内搜索，方向覆盖完整 360°；区域可通过 `local_initialization_xy_half_width` 调整，数值为半宽，单位米。此范围是**搜索范围，不是保证可纠正的误差**。初始化期间不要发送导航目标或手动移动机器人。
 4. 等待系统完成搜索和后续一次有效粒子滤波更新。日志中有 `Local initial pose refinement started`、`AMCL_ACQUISITION` 和 `AMCL_ACQUISITION_TRACKING`；`amcl_estimate_contract` 的 `global_acquisition_pending` 表示搜索或后续交接仍在进行。固定地图导航启动门同时等待有效扫描、TF 和完成交接的 AMCL 诊断。
 5. 在 RViz 检查扫描和地图的墙等固定结构是否匹配，再发送桌子附近目标。若搜索无候选、歧义、预算耗尽或一直等待，重新标记更准确的起点，检查地图、传感器和 TF。不要把等待超时当成成功。
@@ -16,7 +16,7 @@
 
 `local_initialization_enabled: true` 时，`/initialpose` 启动以用户位置为中心的有限栅格搜索。范围随后续里程计增量传播；因此机器人若在第一次有效扫描前移动，人工标定和第一帧的时刻差会引入额外不确定性。默认应静止初始化。采样范围内所有自由格点与方向参与有限域竞争比较，资源预算、低分或多个竞争位置使系统保持待定；得到三个连续一致的合格搜索结果后，以其定位初始化现有粒子滤波，并等待后续另一帧的有效 PF 观测更新才发布新位姿。连续扫描往往相关，三个结果不是三次独立物理试验。
 
-默认参数在 `src/duojin02_bringup/config/nav2.yaml`。`global_acquisition_enabled` 仍为 false；局部搜索只在人工给出的有限区域内进行，不宣称完成全地图自动重定位。关闭 `local_initialization_enabled` 可恢复原 AMCL 人工初值路径。位置和方向的误差上限、桌边到位精度、首次定位时间和重复环境下的误捕率必须用目标场景的实测数据确认。
+默认参数在 `src/bringup/config/nav2.yaml`。`global_acquisition_enabled` 仍为 false；局部搜索只在人工给出的有限区域内进行，不宣称完成全地图自动重定位。关闭 `local_initialization_enabled` 可恢复原 AMCL 人工初值路径。位置和方向的误差上限、桌边到位精度、首次定位时间和重复环境下的误捕率必须用目标场景的实测数据确认。
 
 ## 本次证据与未决问题
 

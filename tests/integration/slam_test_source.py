@@ -22,7 +22,7 @@ def verify(root, source):
     # Share production provenance checks, including a complete source tree digest for
     # stacked patches. This remains read-only and never fetches a source archive.
     spec = importlib.util.spec_from_file_location(
-        "prepare_slam_backend", Path(__file__).resolve().parents[2] / "scripts/prepare_slam_backend.py"
+        "prepare_slam_backend", Path(__file__).resolve().parents[2] / "scripts/build/prepare_slam_backend.py"
     )
     backend = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(backend)
@@ -47,7 +47,7 @@ def resolve_source(root, source=None):
     raise RuntimeError(
         "Offline SLAM tests require verified, patched source already present. "
         "Use the local Docker environment, or prepare it with "
-        "scripts/prepare_slam_backend.py before entering the offline test environment. "
+        "scripts/build/prepare_slam_backend.py before entering the offline test environment. "
         "PREPARED_SLAM_SOURCE may select an existing source directory.\n" + "\n".join(failures)
     )
 

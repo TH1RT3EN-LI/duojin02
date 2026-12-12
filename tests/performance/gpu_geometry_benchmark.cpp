@@ -9,8 +9,8 @@
  * All rights reserved.
  */
 
-#include "duojin02_navigation/gpu_geometry.hpp"
-#include "duojin02_navigation/tracking.hpp"
+#include "dj/navigation/gpu_geometry.hpp"
+#include "dj/navigation/tracking.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -23,7 +23,7 @@
 #include <sstream>
 #include <string>
 
-using namespace duojin02_navigation;
+using namespace dj::navigation;
 using Clock = std::chrono::steady_clock;
 
 namespace {

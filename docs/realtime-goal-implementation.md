@@ -19,11 +19,11 @@ AMCL 合同严格区分原始/参考时刻、最后有效观测、消息过滤�
 在已有 ROS Humble/CUDA 环境中，普通项目构建流程仍使用当前源码及有序 patch 清单：
 
 ```bash
-./scripts/build_slam_backend.sh
-./scripts/build_cuda_local.sh
+./scripts/build/build_slam_backend.sh
+./scripts/build/build_cuda_local.sh
 ```
 
-若要复查历史版本，在 Humble 容器中执行 `source scripts/realtime_goal/source_reviewed.sh`。
+若要复查历史版本，在 Humble 容器中执行 `source scripts/tools/realtime_goal/source_reviewed.sh`。
 该脚本从 `DUOJIN_REALTIME_RELEASE_ROOT` 加载 `candidate-A03/native/install` 和
 `backend-native/A02/install`，默认根目录为 `output/lilocbench-realtime-goal-implementation-20261019-212448`。
 这些产物不随 Git 分发。
@@ -31,7 +31,7 @@ AMCL 合同严格区分原始/参考时刻、最后有效观测、消息过滤�
 可用独立前缀重建，输出目录须全新：
 
 ```bash
-bash scripts/realtime_goal/build_isolated.sh /work /work/output/NEW/native ON
+bash scripts/tools/realtime_goal/build_isolated.sh /work /work/output/NEW/native ON
 ```
 
 此脚本构建 scan geometry、MPPI、AMCL、navigation、bringup、slam tools，开启真实组件测试并固定本机 CUDA 架构 120。它是本机验证入口；不宣称 Orin 原生兼容。可将第三参数设为 OFF 验证无 CUDA 构建。测试必须加载对应私有 install 的 lib；单独 source 环境可能仍加载旧库，需保存 `/proc/PID/maps` 及 SHA。
@@ -39,7 +39,7 @@ bash scripts/realtime_goal/build_isolated.sh /work /work/output/NEW/native ON
 `run_recorded.sh` 在隔离容器中复用冻结真实 CDR、历史 C000 map/prior，保持 D0/D1 与 T0=0、原 200ms TF 运输提前量。运行前复制 runtime 脚本并冻结 SHA，运行中不修改脚本。通过 `--max-scans` 的查询是前缀开发回归，不是全序列或保留测试。发布到位姿接收计时不含完整采集/执行链；回放并不证明持续输入实时性。
 
 ```bash
-bash scripts/realtime_goal/run_recorded.sh PRIVATE_INSTALL NEW_TRIAL T0D0 PARAMETERS.yaml 512
+bash scripts/tools/realtime_goal/run_recorded.sh PRIVATE_INSTALL NEW_TRIAL T0D0 PARAMETERS.yaml 512
 ```
 
 容器内需要能访问独立安装目录和 `/work/output/lilocbench-base-reference-formal-20261017` 下的地图与先验。

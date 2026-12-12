@@ -31,7 +31,7 @@ def run():
 
     nodes = [
         Node(name, start_parameter_services=False)
-        for name in ("base_driver", "lslidar_driver_node", "ekf_filter_node", "slam_toolbox")
+        for name in ("base_driver", "lidar_driver_node", "ekf_filter_node", "slam_toolbox")
     ]
     publisher = nodes[0]
     qos = QoSProfile(
@@ -57,7 +57,7 @@ def run():
             bag = Path(folder) / "captured"
             with (Path(folder) / "record.log").open("w") as log:
                 process = subprocess.Popen(
-                    ["./scripts/record_slam.sh", str(bag)],
+                    ["./scripts/tools/record_slam.sh", str(bag)],
                     stdout=log,
                     stderr=subprocess.STDOUT,
                     start_new_session=True,
@@ -103,7 +103,7 @@ def run():
             assert not list(
                 configuration.glob("*.pending")
             ), "interrupted metadata left as a pending success"
-            for name in ("base_driver", "lslidar_driver_node", "ekf_filter_node", "slam_toolbox"):
+            for name in ("base_driver", "lidar_driver_node", "ekf_filter_node", "slam_toolbox"):
                 assert (
                     configuration / f"{name}.error.log"
                 ).read_text(), "missing metadata failure report"

@@ -52,7 +52,7 @@ def run():
     configure_isolation()
     master, slave = os.openpty()
     executable = (
-        Path(get_package_prefix("lslidar_driver")) / "lib/lslidar_driver/lslidar_driver_node"
+        Path(get_package_prefix("dj_lidar_driver")) / "lib/dj_lidar_driver/lidar_driver_node"
     )
     rclpy.init()
     node = Node("lidar_output_probe")
@@ -69,7 +69,7 @@ def run():
     node.create_subscription(PointCloud2, startup["pointcloud_topic"], clouds.append, 100)
 
     def call(service_type, suffix, request):
-        client = node.create_client(service_type, "/lslidar_driver_node/" + suffix)
+        client = node.create_client(service_type, "/lidar_driver_node/" + suffix)
         try:
             assert client.wait_for_service(timeout_sec=3), suffix
             future = client.call_async(request)

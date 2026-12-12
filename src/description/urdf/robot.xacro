@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+  File:        robot.xacro
+  Description: Assemble the robot description with a configurable laser yaw.
+
+  Author:      litianshun
+  Email:       litianshun.cn@gmail.com
+  Copyright:   Copyright (c) 2026 litianshun
+
+  All rights reserved.
+-->
+
+<robot name="duojin02" xmlns:xacro="http://ros.org/wiki/xacro">
+  <!-- Provisional +3.7° fit; validate against an independent external target. -->
+  <xacro:arg name="lidar_yaw_deg" default="3.7" />
+  <xacro:include filename="hardware.xacro" />
+  <xacro:hardware_model lidar_scan_yaw="${float('$(arg lidar_yaw_deg)') * pi / 180.0}" />
+</robot>

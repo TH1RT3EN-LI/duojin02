@@ -248,7 +248,7 @@ def run(args):
                 "velocity_guard:command_timeout_s:=0.37",
             ],
         )
-        parameter_contract("duojin02_base_driver", startup)
+        parameter_contract("dj_base_driver", startup)
         guard = yaml.safe_load(args.params_file.read_text())
         guard_values = {
             **guard.get("/**", {}).get("ros__parameters", {}),

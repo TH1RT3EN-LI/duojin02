@@ -61,6 +61,6 @@ builder 在 query-before-insert 的 `QueryReceipt` 上检验 exact query identit
 
 ## 复现与失败保留
 
-`tests/realtime_goal/mapping/run_native.sh OUTPUT SOURCE` 在现有 ROS 容器新编全部 Karto 源码并运行反例、真实冻结样本和全候选池；`summarize_pool.py` 输出所有门差异。`test_shadow.py` 与 `phase_probe.py` 使用 NumPy；`run_shadow.py --input .../frozen-real-scans.jsonl --output NEW` 执行真实连续/刚性地图影子。
+`tests/integration/realtime_goal/mapping/run_native.sh OUTPUT SOURCE` 在现有 ROS 容器新编全部 Karto 源码并运行反例、真实冻结样本和全候选池；`summarize_pool.py` 输出所有门差异。`test_shadow.py` 与 `phase_probe.py` 使用 NumPy；`run_shadow.py --input .../frozen-real-scans.jsonl --output NEW` 执行真实连续/刚性地图影子。
 
 首次 native 启动曾早于 verified source 就绪而失败；第二次发现复评分角度 offset=0 被既有严格 lookup 合同拒绝。两次日志保留，没有删除或算成通过；修复使用严格正浮点相邻 angle support，在同一点计算 response。后续 A03–A06 为新的源码/测试 epoch。所有产物哈希、源码 tree 校验、阶段 diff、命令和失败说明见输出 manifest。

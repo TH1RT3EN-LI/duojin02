@@ -34,7 +34,7 @@ def run():
     parser.add_argument(
         "--params-file",
         type=Path,
-        default=Path(__file__).resolve().parents[2] / "src/duojin02_bringup/config/safety.yaml",
+        default=Path(__file__).resolve().parents[2] / "src/bringup/config/safety.yaml",
     )
     args = parser.parse_args()
     os.environ["ROS_DOMAIN_ID"] = "92"
@@ -68,8 +68,8 @@ def run():
     with open("/tmp/velocity-guard-probe.log", "w") as log:
         binary = (
             args.guard_binary
-            or Path(get_package_prefix("duojin02_navigation"))
-            / "lib/duojin02_navigation/velocity_guard"
+            or Path(get_package_prefix("dj_navigation"))
+            / "lib/dj_navigation/velocity_guard"
         )
         process = subprocess.Popen(
             [str(binary), "--ros-args", "--params-file", str(parameters)],

@@ -32,8 +32,8 @@ from std_srvs.srv import Trigger
 from tf2_msgs.msg import TFMessage
 from geometry_msgs.msg import TransformStamped
 
-from duojin02_slam_tools.offline import OfflineProcessStopped, await_response, spawn_owned_process, stop_process
-from duojin02_slam_tools.playback_flow import PlaybackFlow
+from dj_slam_tools.offline import OfflineProcessStopped, await_response, spawn_owned_process, stop_process
+from dj_slam_tools.playback_flow import PlaybackFlow
 from ros_isolation import configure_isolation
 
 
@@ -43,7 +43,7 @@ def main():
     if sys.argv[2:] and not dependency_reopen:
         raise ValueError("Unknown transport fixture option")
     production_paths = [Path(sys.modules[name].__file__).resolve() for name in
-                        ("duojin02_slam_tools.offline", "duojin02_slam_tools.playback_flow")]
+                        ("dj_slam_tools.offline", "dj_slam_tools.playback_flow")]
     production_before = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in production_paths}
     configure_isolation()
     bag = out / "source"

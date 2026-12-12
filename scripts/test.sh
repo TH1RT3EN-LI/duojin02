@@ -23,11 +23,11 @@ for argument in "$@"; do
 done
 # Validate arguments and existing SLAM source before loading ROS or building.
 /usr/bin/python3 "$hardware_root/tests/run_suites.py" --preflight "$@"
-source "$hardware_root/scripts/environment.sh"
+source "$hardware_root/scripts/setup/environment.sh"
 if [[ -f /.dockerenv && -r /opt/duojin02/source.sh ]]; then
-  duojin02_setup_environment runtime /opt/duojin02
+  dj_setup_environment runtime /opt/duojin02
 else
-  duojin02_setup_environment runtime "$hardware_root"
+  dj_setup_environment runtime "$hardware_root"
 fi
-duojin02_setup_build_tools
+dj_setup_build_tools
 exec "$DUOJIN02_PYTHON" "$hardware_root/tests/run_suites.py" "$@"

@@ -24,7 +24,7 @@ import rclpy
 from sensor_msgs.msg import Joy
 import yaml
 
-from duojin02_bringup.safety_profile import mux_parameters, safety_defaults
+from dj_bringup.safety_profile import mux_parameters, safety_defaults
 from navigation_probe_fixture import ROOT, SensorFixture
 from ros_isolation import configure_isolation
 
@@ -60,7 +60,7 @@ def run(args):
             {
                 "twist_mux": {
                     "ros__parameters": mux_parameters(
-                        ROOT / "src/duojin02_bringup/config/twist_mux.yaml"
+                        ROOT / "src/bringup/config/twist_mux.yaml"
                     )
                 }
             }
@@ -74,14 +74,14 @@ def run(args):
     result["source_sha256"] = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in [
-            ROOT / "src/duojin02_bringup/config/safety.yaml",
-            ROOT / "src/duojin02_bringup/config/twist_mux.yaml",
-            ROOT / "src/duojin02_bringup/config/joy_teleop_normal.yaml",
-            ROOT / "src/duojin02_bringup/config/joy_teleop_slow.yaml",
-            ROOT / "src/duojin02_bringup/duojin02_bringup/safety_profile.py",
-            ROOT / "src/duojin02_teleop/duojin02_teleop/keyboard_teleop_node.py",
-            ROOT / "src/duojin02_teleop/duojin02_teleop/keyboard_teleop_core.py",
-            ROOT / "src/duojin02_teleop/duojin02_teleop/keyboard_teleop_defaults.py",
+            ROOT / "src/bringup/config/safety.yaml",
+            ROOT / "src/bringup/config/twist_mux.yaml",
+            ROOT / "src/bringup/config/joy_teleop_normal.yaml",
+            ROOT / "src/bringup/config/joy_teleop_slow.yaml",
+            ROOT / "src/bringup/dj_bringup/safety_profile.py",
+            ROOT / "src/teleop/dj_teleop/keyboard_teleop_node.py",
+            ROOT / "src/teleop/dj_teleop/keyboard_teleop_core.py",
+            ROOT / "src/teleop/dj_teleop/keyboard_teleop_defaults.py",
         ]
     }
     base_master, base_slave = os.openpty()
@@ -89,7 +89,7 @@ def run(args):
     os.set_blocking(base_master, False)
     fixture.master = base_master
     key_master, key_slave = os.openpty()
-    safety = str(ROOT / "src/duojin02_bringup/config/safety.yaml")
+    safety = str(ROOT / "src/bringup/config/safety.yaml")
 
     def start(name, command, expected_returncode=0):
         log = (args.output_dir / (name + ".log")).open("w")
@@ -141,7 +141,7 @@ def run(args):
             name,
             [
                 sys.executable,
-                str(ROOT / "src/duojin02_teleop/" "duojin02_teleop/keyboard_teleop_node.py"),
+                str(ROOT / "src/teleop/dj_teleop/keyboard_teleop_node.py"),
                 "--ros-args",
                 "-p",
                 f"tty_device_path:={os.ttyname(key_slave)}",
@@ -208,7 +208,7 @@ def run(args):
                     "-r",
                     f"__node:=teleop_{mode}",
                     "--params-file",
-                    str(ROOT / f"src/duojin02_bringup/config/joy_teleop_{mode}.yaml"),
+                    str(ROOT / f"src/bringup/config/joy_teleop_{mode}.yaml"),
                     "-r",
                     f"/cmd_vel:=/cmd_vel_{mode}",
                 ],

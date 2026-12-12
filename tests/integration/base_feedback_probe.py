@@ -50,8 +50,8 @@ def run():
         process = subprocess.Popen(
             [
                 str(
-                    Path(get_package_prefix("duojin02_base_driver"))
-                    / "lib/duojin02_base_driver/duojin02_base_driver_node"
+                    Path(get_package_prefix("dj_base_driver"))
+                    / "lib/dj_base_driver/base_driver_node"
                 ),
                 "--ros-args",
                 "-p",

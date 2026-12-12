@@ -12,7 +12,7 @@
 - [底盘反馈与 IMU 发布加固](base-driver-hardening-20261108.md)：队列参数、诊断与串口回归。
 - [人工粗略起点与自动定位修正](local-initialization.md)：固定地图初始化。
 - [雷达水平角记录](lidar-yaw-calibration-20261107.md)：暂定标定值及适用范围。
-- [Foxglove 配置](../src/duojin02_bringup/config/foxglove/README.md)：建图和导航布局。
+- [Foxglove 配置](../src/bringup/config/foxglove/README.md)：建图和导航布局。
 
 ## CUDA 实现与漂移修正
 

@@ -61,7 +61,7 @@ class Inputs(Node):
 
 
 def exercise(node, label, parameters, blocked_inputs, ready_inputs):
-    args = [sys.executable, "-m", "duojin02_bringup.localization_readiness", "--ros-args"]
+    args = [sys.executable, "-m", "dj_bringup.localization_readiness", "--ros-args"]
     for key, value in parameters.items():
         args += ["-p", f"{key}:={value}"]
     child = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,

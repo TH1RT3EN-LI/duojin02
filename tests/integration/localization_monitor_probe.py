@@ -19,7 +19,7 @@ import yaml
 import rclpy
 
 from navigation_probe_fixture import ROOT, SensorFixture
-from duojin02_bringup.safety_profile import mux_parameters
+from dj_bringup.safety_profile import mux_parameters
 from ros_isolation import configure_isolation
 
 
@@ -62,7 +62,7 @@ def run(args):
             {
                 "twist_mux": {
                     "ros__parameters": mux_parameters(
-                        ROOT / "src/duojin02_bringup/config/twist_mux.yaml"
+                        ROOT / "src/bringup/config/twist_mux.yaml"
                     )
                 }
             }
@@ -72,18 +72,18 @@ def run(args):
     tty.setraw(slave)
     os.set_blocking(master, False)
     fixture.master = master
-    safety = str(ROOT / "src/duojin02_bringup/config/safety.yaml")
+    safety = str(ROOT / "src/bringup/config/safety.yaml")
     try:
         monitor = start(
             "monitor",
             [
                 "ros2",
                 "run",
-                "duojin02_bringup",
+                "dj_bringup",
                 "localization_monitor",
                 "--ros-args",
                 "--params-file",
-                str(ROOT / "src/duojin02_bringup/config/localization_monitor.yaml"),
+                str(ROOT / "src/bringup/config/localization_monitor.yaml"),
                 "-p",
                 "use_sim_time:=true",
             ],

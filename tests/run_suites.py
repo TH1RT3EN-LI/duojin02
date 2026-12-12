@@ -120,7 +120,7 @@ def docker_suite(suite):
     test_root.mkdir(parents=True, exist_ok=True)
     image = os.environ.get("TEST_IMAGE", "duojin02:hardware-humble")
     print(f"Preparing current local Docker image: {image}", flush=True)
-    run([ROOT / "scripts/build_image.sh"],
+    run([ROOT / "scripts/docker/build_image.sh"],
         environment={**os.environ, "IMAGE": image})
     run(docker_command(suite, test_root, image))
 
@@ -158,11 +158,11 @@ def run_ctest(directory, required):
 
 def build_packages(directory, packages):
     packages = list(packages)
-    if "duojin02_navigation" in packages:
+    if "dj_navigation" in packages:
         packages = [
-            "duojin02_scan_geometry",
-            "duojin02_mppi_controller",
-            "duojin02_amcl_cuda",
+            "dj_scan_geometry",
+            "dj_mppi_controller",
+            "dj_amcl",
             *packages,
         ]
     python = os.environ["DUOJIN02_PYTHON"]
@@ -170,13 +170,13 @@ def build_packages(directory, packages):
         "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_TESTING=ON",
         f"-DPython3_EXECUTABLE={python}", f"-DPYTHON_EXECUTABLE={python}",
     ]
-    if "duojin02_navigation" in packages:
+    if "dj_navigation" in packages:
         options.append(f"-DCMAKE_CUDA_ARCHITECTURES={os.environ.get('CUDA_ARCHITECTURES', 'native')}")
         if "DUOJIN_ENABLE_CUDA" in os.environ:
             options.append(f"-DDUOJIN_ENABLE_CUDA={os.environ['DUOJIN_ENABLE_CUDA']}")
     run([
         "colcon", "--log-base", directory / "log", "build", "--base-paths",
-        *(ROOT / "src" / package for package in packages),
+        *(ROOT / "src" / package.removeprefix("dj_") for package in packages),
         "--build-base", directory / "build", "--install-base", directory / "install",
         "--merge-install", "--parallel-workers", os.environ["BUILD_WORKERS"],
         "--cmake-force-configure", "--cmake-args", *options,
@@ -191,12 +191,12 @@ def probe(name, *arguments):
 
 def navigation_probes(install, output):
     binaries = [
-        "--guard-binary", install / "lib/duojin02_navigation/velocity_guard",
-        "--driver-binary", install / "lib/duojin02_base_driver/duojin02_base_driver_node",
+        "--guard-binary", install / "lib/dj_navigation/velocity_guard",
+        "--driver-binary", install / "lib/dj_base_driver/base_driver_node",
     ]
     guard = binaries[:2]
-    safety = ROOT / "src/duojin02_bringup/config/safety.yaml"
-    navigation = ROOT / "src/duojin02_bringup/config/nav2.yaml"
+    safety = ROOT / "src/bringup/config/safety.yaml"
+    navigation = ROOT / "src/bringup/config/nav2.yaml"
     return (
         ("guard_map_validation_probe", [*guard, "--params-file", safety,
             "--json-out", output / "grid-validation.json", "--log-dir", output / "grid-logs"]),
@@ -205,7 +205,7 @@ def navigation_probes(install, output):
             "--output-dir", output / "command-timeout"]),
         ("manual_arbitration_probe", [*binaries, "--output-dir", output / "manual-arbitration"]),
         ("navigation_recovery_probe", ["--params-file", navigation, "--tree-directory",
-            ROOT / "src/duojin02_bringup/behavior_trees", "--output-dir", output / "recovery"]),
+            ROOT / "src/bringup/behavior_trees", "--output-dir", output / "recovery"]),
         ("scan_fault_probe", [*guard, "--params-file", safety, "--domain-id",
             os.environ["ROS_DOMAIN_ID"], "--json-out", output / "scan-fault.json",
             "--log-dir", output / "scan-fault-logs"]),
@@ -219,26 +219,26 @@ def navigation_probes(install, output):
 
 def quick(directory, output, slam_source=None):
     run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "tests",
-         "src/duojin02_teleop/test/test_keyboard_teleop_core.py"])
+         "src/teleop/test/test_keyboard_teleop_core.py"])
     for entry in LAUNCHES:
         run(
-            ["ros2", "launch", "duojin02_bringup", f"{entry}.launch.py", "--show-args"],
+            ["ros2", "launch", "dj_bringup", f"{entry}.launch.py", "--show-args"],
             capture=True,
         )
-    run(["ros2", "launch", "lslidar_driver", "lslidar_x10_launch.py", "--show-args"], capture=True)
+    run(["ros2", "launch", "dj_lidar_driver", "lidar.launch.py", "--show-args"], capture=True)
 
 
 def navigation(directory, output, slam_source=None):
-    build_packages(directory, ["duojin02_navigation", "duojin02_base_driver",
-                               "duojin02_bringup", "duojin02_teleop"])
-    run_ctest(directory / "build/duojin02_scan_geometry", ["scan_geometry_checks"])
-    run_ctest(directory / "build/duojin02_mppi_controller", ["mppi_core_cpu_checks"])
-    run_ctest(directory / "build/duojin02_amcl_cuda", ["amcl_cpu_observation"])
-    run_ctest(directory / "build/duojin02_navigation", [
+    build_packages(directory, ["dj_navigation", "dj_base_driver",
+                               "dj_bringup", "dj_teleop"])
+    run_ctest(directory / "build/dj_scan_geometry", ["scan_geometry_checks"])
+    run_ctest(directory / "build/dj_mppi_controller", ["mppi_core_cpu_checks"])
+    run_ctest(directory / "build/dj_amcl", ["amcl_cpu_observation"])
+    run_ctest(directory / "build/dj_navigation", [
         "recovery_bt_checks", "gpu_geometry_checks", "guard_association_probe",
         "guard_admission_probe", "scan_validity_checks",
     ])
-    run_ctest(directory / "build/duojin02_base_driver", ["feedback_pipeline_checks"])
+    run_ctest(directory / "build/dj_base_driver", ["feedback_pipeline_checks"])
     for name, arguments in navigation_probes(directory / "install", output):
         probe(name, *arguments)
 
@@ -257,8 +257,8 @@ def slam(directory, output, slam_source=None):
 
 
 def lidar(directory, output, slam_source=None):
-    build_packages(directory, ["lslidar_driver"])
-    run_ctest(directory / "build/lslidar_driver", ["test_x10_driver"])
+    build_packages(directory, ["dj_lidar_driver"])
+    run_ctest(directory / "build/dj_lidar_driver", ["test_x10_driver"])
     probe("lidar_output_probe")
 
 

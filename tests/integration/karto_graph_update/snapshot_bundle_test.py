@@ -12,7 +12,7 @@ import json
 
 import pytest
 
-from duojin02_slam_tools.snapshots import (
+from dj_slam_tools.snapshots import (
     commit_bundle_snapshot,
     digest,
     graph_input,

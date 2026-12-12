@@ -11,7 +11,7 @@
 | 只建图 | `mapping.launch.py` | 补丁版 SLAM Toolbox，不启动导航 |
 | 录包回放 | `offline_mapping.launch.py` | 独立离线环境；不启动底盘和雷达节点 |
 
-四个入口均在 `src/duojin02_bringup/launch/`。固定图和在线导航共用 PreciseLattice、PreciseMPPI、速度平滑、速度保护和速度仲裁。操作步骤见 [项目 README](../README.MD)。
+四个入口均在 `src/bringup/launch/`。固定图和在线导航共用 PreciseLattice、PreciseMPPI、速度平滑、速度保护和速度仲裁。操作步骤见 [项目 README](../README.MD)。
 
 ## 默认配置
 
@@ -21,7 +21,7 @@
 
 ## 构建与核对
 
-先准备匹配的补丁版 SLAM 后端，再执行 `scripts/build_cuda_local.sh`。本地 CUDA 包修改后必须重新构建覆盖层；如果 SLAM 后端的版本、补丁和扫描几何未变且来源校验仍通过，可以复用。`source scripts/source_cuda_local.sh` 检查源码清单、架构与后端来源；常规 `source.sh` 不会选中 CUDA 覆盖层。
+先准备匹配的补丁版 SLAM 后端，再执行 `scripts/build/build_cuda_local.sh`。本地 CUDA 包修改后必须重新构建覆盖层；如果 SLAM 后端的版本、补丁和扫描几何未变且来源校验仍通过，可以复用。`source scripts/setup/source_cuda_local.sh` 检查源码清单、架构与后端来源；常规 `source.sh` 不会选中 CUDA 覆盖层。
 
 `tests/README.md` 列出当前验证入口。`docs/evidence/cuda-local-v3/` 保留 CUDA v3 的历史验证数据，`output/` 保留不进 Git 的本机实验产物。组件测试和合成回放只证明对应版本及输入范围，不能代替 Jetson 或实车闭环验收。
 

@@ -1,0 +1,49 @@
+<class_libraries>
+  <library path="dj_mppi_critics">
+
+    <class type="dj::mppi::critics::ObstaclesCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for obstacle avoidance</description>
+    </class>
+
+    <class type="dj::mppi::critics::CostCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for obstacle avoidance using costmap score</description>
+    </class>
+
+    <class type="dj::mppi::critics::GoalCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for driving towards the goal</description>
+    </class>
+
+    <class type="dj::mppi::critics::GoalAngleCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for achieving the goal heading angle</description>
+    </class>
+
+    <class type="dj::mppi::critics::PathAlignCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for aligning to path</description>
+    </class>
+
+    <class type="dj::mppi::critics::PathAngleCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for tracking the path in the correct heading</description>
+    </class>
+
+    <class type="dj::mppi::critics::PathFollowCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for driving towards the goal that is furthest among trajectories nearest path points</description>
+    </class>
+
+    <class type="dj::mppi::critics::PreferForwardCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for preferring forward motion</description>
+    </class>
+
+    <class type="dj::mppi::critics::TwirlingCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for preventing twirling behavior when using omnidirectional models</description>
+    </class>
+
+    <class type="dj::mppi::critics::ConstraintCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for incentivizing moving within kinematic and dynamic bounds</description>
+    </class>
+
+    <class type="dj::mppi::critics::VelocityDeadbandCritic" base_class_type="dj::mppi::critics::CriticFunction">
+      <description>MPPI critic for restricting command velocities in deadband range</description>
+    </class>
+
+  </library>
+</class_libraries>

@@ -18,9 +18,9 @@
 在已有 Humble/CUDA 依赖的环境中执行：
 
 ```bash
-BUILD_JOBS=2 BUILD_WORKERS=1 ./scripts/build_slam_backend.sh
-BUILD_JOBS=2 BUILD_WORKERS=1 CUDA_ARCHITECTURES=120 ./scripts/build_cuda_local.sh
-source ./scripts/source_cuda_local.sh
+BUILD_JOBS=2 BUILD_WORKERS=1 ./scripts/build/build_slam_backend.sh
+BUILD_JOBS=2 BUILD_WORKERS=1 CUDA_ARCHITECTURES=120 ./scripts/build/build_cuda_local.sh
+source ./scripts/setup/source_cuda_local.sh
 ```
 
 新建依赖镜像的 Dockerfile 同样构建带补丁的 SLAM 和 map server。
@@ -53,7 +53,7 @@ source ./scripts/source_cuda_local.sh
 - `tests/integration/amcl_drift_remediation_probe.py`：实际 GPU AMCL，ESS、β/置信参数、延迟 TF 和参考位姿合同。
 - `tests/integration/slam_deskew_probe.py`：实际 SLAM、逐束 TF 等待、物理戳及保存/加载。
 - `tests/integration/map_graph/`：实际 native saver/loader、Ceres 与日志独立重算。
-- `duojin02_scan_geometry` 的 CTest：解析 SE(2)、杆臂、原点、倒装、时间和 TF 边界性质。
+- `dj_scan_geometry` 的 CTest：解析 SE(2)、杆臂、原点、倒装、时间和 TF 边界性质。
 
 这些改动落实了输入、坐标、持久化和数值合同。真实采集时间的独立标定、运动 α/观测噪声校准、束/地图相关概率模型，以及未参与选参序列上的新地图精度仍需相应数据实验。
 图日志中的搜索边界/备用峰尚未仪表化，字段明确为空。平面几何不支持倾斜的激光平面，deskew 假设场景点静止。

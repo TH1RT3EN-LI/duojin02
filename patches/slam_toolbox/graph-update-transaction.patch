@@ -173,7 +173,7 @@
 +  if(actual!=order)throw std::runtime_error("Unknown laser calibration field order");
 +  for(const auto & entry:root.get_child("frames")){
 +    const auto frame=entry.second.get<std::string>("frame"), name=entry.second.get<std::string>("sensor_name");
-+    (void)duojin02_scan_geometry::frameName(frame);
++    (void)dj::scan_geometry::frameName(frame);
 +    if(frame.empty()||!archived.count(name)||!covered.insert(name).second||!matches(archived.at(name),entry.second.get_child("calibration"))||
 +      !result.frames.emplace(frame,laser_utils::LaserMetadata(archived.at(name),entry.second.get<bool>("inverted"))).second)
 +      throw std::runtime_error("Laser binding frame/name/calibration conflict");
@@ -650,7 +650,7 @@
 @@ -44,6 +44,7 @@
  #include "slam_toolbox/toolbox_types.hpp"
  #include "slam_toolbox/slam_mapper.hpp"
- #include "duojin02_scan_geometry/ros_scan_geometry.hpp"
+ #include "dj/scan_geometry/ros_scan_geometry.hpp"
 +#include <set>
  #include <deque>
  #include <chrono>
@@ -722,10 +722,10 @@
    };
 -  struct PreparedPhysicalScan {
 -    std::weak_ptr<const sensor_msgs::msg::LaserScan> source;
--    duojin02_scan_geometry::TimedScan geometry;
+-    dj::scan_geometry::TimedScan geometry;
 -  };
-   duojin02_scan_geometry::Config scan_geometry_config_;
-   std::unique_ptr<duojin02_scan_geometry::RosScanGeometry> scan_geometry_;
+   dj::scan_geometry::Config scan_geometry_config_;
+   std::unique_ptr<dj::scan_geometry::RosScanGeometry> scan_geometry_;
    std::deque<PendingPhysicalScan> pending_physical_scans_;
 -  std::map<std::string, PreparedPhysicalScan> prepared_physical_scans_;
 -  std::mutex physical_scan_mutex_;
@@ -834,7 +834,7 @@
  #include <vector>
 +#include <memory>
 +#include <cstdint>
-+#include "duojin02_scan_geometry/geometry.hpp"
++#include "dj/scan_geometry/geometry.hpp"
  
  #include "tf2_ros/buffer.h"
  #include "tf2_geometry_msgs/tf2_geometry_msgs.hpp"
@@ -856,7 +856,7 @@
 -  karto::Pose2 pose;
 +  enum class Convention {LegacyFullTf, PreparedSe2};
 +  using ConstPtr = std::shared_ptr<const ScanObservation>;
-+  using GeometryPtr = std::shared_ptr<const duojin02_scan_geometry::TimedScan>;
++  using GeometryPtr = std::shared_ptr<const dj::scan_geometry::TimedScan>;
 +  ScanObservation(sensor_msgs::msg::LaserScan::ConstSharedPtr source, karto::Pose2 planar,
 +    tf2::Stamped<tf2::Transform> transform, Convention kind, int64_t raw, int64_t reference,
 +    karto::LaserRangeFinder * sensor, bool inverted, GeometryPtr prepared = nullptr)
@@ -2049,7 +2049,7 @@
 +  <depend>openssl</depend>
    <build_depend>rclcpp</build_depend>
    <build_depend>sensor_msgs</build_depend>
-   <depend>duojin02_scan_geometry</depend>
+   <depend>dj_scan_geometry</depend>
 --- a/solvers/ceres_solver.cpp
 +++ b/solvers/ceres_solver.cpp
 @@ -13,11 +13,15 @@
@@ -3203,7 +3203,7 @@
      "slam_toolbox/deserialize_map",
      std::bind(&SlamToolbox::deserializePoseGraphCallback, this,
 @@ -269,19 +286,34 @@
-     duojin02_scan_geometry::referenceStampNs(scan, scan_geometry_config_));
+     dj::scan_geometry::referenceStampNs(scan, scan_geometry_config_));
  }
  
 -bool SlamToolbox::physicalOdomPose(const sensor_msgs::msg::LaserScan & scan, Pose2 & pose)
@@ -3211,18 +3211,18 @@
 +ObservationPtr SlamToolbox::prepareObservation(
 +  const sensor_msgs::msg::LaserScan::ConstSharedPtr & scan, GeometryPtr geometry)
 +{
-+  const auto raw = duojin02_scan_geometry::stampNs(scan->header.stamp);
-+  const auto reference = duojin02_scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
++  const auto raw = dj::scan_geometry::stampNs(scan->header.stamp);
++  const auto reference = dj::scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
 +  // Validate the physical timestamp before freezing any input evidence.
-+  const auto stamp = duojin02_scan_geometry::stampMsg(reference);
++  const auto stamp = dj::scan_geometry::stampMsg(reference);
 +  Pose2 pose;
 +  tf2::Stamped<tf2::Transform> full;
 +  auto convention = ScanObservation::Convention::LegacyFullTf;
-   if (duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
+   if (dj::scan_geometry::legacyContract(scan_geometry_config_)) {
 -    return pose_helper_->getOdomPose(pose, scan.header.stamp);
 -  }
--  const auto key = duojin02_scan_geometry::frameName(scan.header.frame_id) + ":" +
--    std::to_string(duojin02_scan_geometry::stampNs(scan.header.stamp));
+-  const auto key = dj::scan_geometry::frameName(scan.header.frame_id) + ":" +
+-    std::to_string(dj::scan_geometry::stampNs(scan.header.stamp));
 -  std::lock_guard<std::mutex> lock(physical_scan_mutex_);
 -  const auto found = prepared_physical_scans_.find(key);
 -  if (found == prepared_physical_scans_.end()) {return false;}
@@ -3265,13 +3265,13 @@
 -        }
 -        const auto key = geometry.source_scan_id;
 -        if (prepared_physical_scans_.count(key) != 0) {
--          throw duojin02_scan_geometry::Error(duojin02_scan_geometry::Failure::InvalidInput,
+-          throw dj::scan_geometry::Error(dj::scan_geometry::Failure::InvalidInput,
 -            "duplicate source scan ID while an earlier scan is still queued");
 -        }
 -        prepared_physical_scans_[key] = {scan, std::move(geometry)};
 -      }
-+      prepared = std::make_shared<const duojin02_scan_geometry::TimedScan>(std::move(geometry));
-     } catch (const duojin02_scan_geometry::Error & error) {
++      prepared = std::make_shared<const dj::scan_geometry::TimedScan>(std::move(geometry));
+     } catch (const dj::scan_geometry::Error & error) {
        const double waited = std::chrono::duration<double>(
          std::chrono::steady_clock::now() - pending.received).count();
 @@ -343,13 +365,17 @@
@@ -3291,9 +3291,9 @@
 +    std::filesystem::path(prefix) / "scan_geometry.json" :
 +    std::filesystem::path(prefix + ".scan_geometry.json");
 +  std::ifstream input(path);
-   if (!input) {return duojin02_scan_geometry::legacyContract(scan_geometry_config_);}
+   if (!input) {return dj::scan_geometry::legacyContract(scan_geometry_config_);}
    const std::string actual((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
-   return actual == duojin02_scan_geometry::contractJson(scan_geometry_config_);
+   return actual == dj::scan_geometry::contractJson(scan_geometry_config_);
 @@ -370,7 +396,7 @@
        boost::mutex::scoped_lock lock(map_to_odom_mutex_);
        rclcpp::Time scan_timestamp = scan_header.stamp;
@@ -3467,13 +3467,13 @@
 -  // Compute the map->odom transform
 -  tf2::Stamped<tf2::Transform> odom_to_map;
 +{
-+  const auto stamp = duojin02_scan_geometry::stampMsg(observation.reference_stamp_ns);
++  const auto stamp = dj::scan_geometry::stampMsg(observation.reference_stamp_ns);
    tf2::Quaternion q(0., 0., 0., 1.0);
    q.setRPY(0., 0., corrected_pose.GetHeading());
 -  tf2::Stamped<tf2::Transform> base_to_map(
 -    tf2::Transform(q, tf2::Vector3(corrected_pose.GetX(),
 -    corrected_pose.GetY(), 0.0)).inverse(), tf2_ros::fromMsg(t), base_frame_);
--  if (!duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
+-  if (!dj::scan_geometry::legacyContract(scan_geometry_config_)) {
 -    // Use the same SE(2) interpolation that defined all base-reference beam geometry.
 -    odom_to_map = tf2::Stamped<tf2::Transform>(smapper_->toTfPose(odom_pose) * base_to_map,
 -      tf2_ros::fromMsg(t), odom_frame_);
@@ -3562,15 +3562,15 @@
    LocalizedRangeScan * range_scan = new LocalizedRangeScan(
      laser->GetName(), readings, LocalizedRangeScan::LegacyRawTag{});
    range_scan->SetRawSensorLimits(scan->range_min, scan->range_max);
--  const auto raw_ns = duojin02_scan_geometry::stampNs(scan->header.stamp);
--  const auto reference_ns = duojin02_scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
+-  const auto raw_ns = dj::scan_geometry::stampNs(scan->header.stamp);
+-  const auto reference_ns = dj::scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
 +  const auto raw_ns = observation.raw_stamp_ns;
 +  const auto reference_ns = observation.reference_stamp_ns;
    range_scan->SetScanTimeProvenance(raw_ns, reference_ns,
      scan_geometry_config_.mapping_id, scan_geometry_config_.mapping_source);
-   if (!duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
--    duojin02_scan_geometry::TimedScan geometry;
--    const auto key = duojin02_scan_geometry::frameName(scan->header.frame_id) + ":" + std::to_string(raw_ns);
+   if (!dj::scan_geometry::legacyContract(scan_geometry_config_)) {
+-    dj::scan_geometry::TimedScan geometry;
+-    const auto key = dj::scan_geometry::frameName(scan->header.frame_id) + ":" + std::to_string(raw_ns);
 -    {
 -      std::lock_guard<std::mutex> lock(physical_scan_mutex_);
 -      const auto found = prepared_physical_scans_.find(key);
@@ -3662,7 +3662,7 @@
  
 -    publishPose(range_scan->GetCorrectedPose(), covariance, physicalScanStamp(*scan));
 +    publishPose(range_scan->GetCorrectedPose(), covariance,
-+      duojin02_scan_geometry::stampMsg(observation->reference_stamp_ns));
++      dj::scan_geometry::stampMsg(observation->reference_stamp_ns));
    } else {
      delete range_scan;
      range_scan = nullptr;
@@ -3696,7 +3696,7 @@
 +  // Compatibility endpoint: pure snapshot, legacy flat files are not atomic.
    if (serialization::write(filename, *smapper_->getMapper(), *dataset_, shared_from_this())) {
      std::ofstream contract(filename + ".scan_geometry.json", std::ios::trunc);
-     contract << duojin02_scan_geometry::contractJson(scan_geometry_config_);
+     contract << dj::scan_geometry::contractJson(scan_geometry_config_);
      contract.flush();
 -    resp->result = contract.good() ? resp->RESULT_SUCCESS : resp->RESULT_FAILED_TO_WRITE_FILE;
 +    bool bindings_good = false;
@@ -3813,7 +3813,7 @@
 +    } else {
 +      serialization::writeText(bundle.path() / "graph_update.json", mapper->GetGraphUpdateMetadataJson());
 +    }
-+    serialization::writeText(bundle.path() / "scan_geometry.json", duojin02_scan_geometry::contractJson(scan_geometry_config_));
++    serialization::writeText(bundle.path() / "scan_geometry.json", dj::scan_geometry::contractJson(scan_geometry_config_));
 +    serialization::writeText(bundle.path() / "input_boundary.json",
 +      std::string("{\"admissions_paused\":") + (isPaused(NEW_MEASUREMENTS) ? "true" : "false") +
 +      ",\"queues_drained\":" + (drained ? "true" : "false") + "}\n");
@@ -4174,7 +4174,7 @@
 +    setTransformFromPoses(range_scan->GetCorrectedPose(), *observation, update_reprocessing_transform);
 +
 +    publishPose(range_scan->GetCorrectedPose(), covariance,
-+      duojin02_scan_geometry::stampMsg(observation->reference_stamp_ns));
++      dj::scan_geometry::stampMsg(observation->reference_stamp_ns));
    }
  
    return range_scan;
@@ -4264,8 +4264,8 @@
 -  // no odom info
 -  Pose2 pose;
 -  if (!physicalOdomPose(*scan, pose)) {
-+  const auto raw = duojin02_scan_geometry::stampNs(scan->header.stamp);
-+  const auto reference = duojin02_scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
++  const auto raw = dj::scan_geometry::stampNs(scan->header.stamp);
++  const auto reference = dj::scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
 +  {boost::mutex::scoped_lock lock(q_mutex_); last_received_raw_ns_=raw; last_received_ref_ns_=reference;}
 +  const auto observation = prepareObservation(scan, std::move(geometry));
 +  if (!observation) {

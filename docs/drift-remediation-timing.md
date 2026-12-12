@@ -1,12 +1,12 @@
 # GPU 链路的时间契约与逐束几何
 
-这次将数学报告的 P1/P2 接入 GPU 工作区的实际 SLAM 和 AMCL 消费者。新增共享包 `duojin02_scan_geometry`，并通过 source-pinned `patches/slam_toolbox/deskew.patch` 修改 Karto 建图、图保存与恢复；AMCL 使用同一准备层。没有修改 CPU 工作区。
+这次将数学报告的 P1/P2 接入 GPU 工作区的实际 SLAM 和 AMCL 消费者。新增共享包 `dj_scan_geometry`，并通过 source-pinned `patches/slam_toolbox/deskew.patch` 修改 Karto 建图、图保存与恢复；AMCL 使用同一准备层。没有修改 CPU 工作区。
 
 这是已集成的可选处理链，不是历史数据采集时钟已经校准的声明。默认仍为 `scan_motion_compensation: false`、`capture_time_offset_sec: 0.0`、`scan_reference_fraction: 0.0`。`header-first-ray-assumed-v1` 明确表示按消息规范假定 header 为首束，不能作为历史驱动确实符合该规范的证据。报告中的 −110 ms 未设为生产默认值。
 
 ## 生产接口
 
-`include/duojin02_scan_geometry/geometry.hpp` 提供无 ROS 依赖的几何与历史支持；`ros_scan_geometry.hpp` 提供接收 `/tf`、`/tf_static` 的消费者准备器。
+`include/dj/scan_geometry/geometry.hpp` 提供无 ROS 依赖的几何与历史支持；`ros_scan_geometry.hpp` 提供接收 `/tf`、`/tf_static` 的消费者准备器。
 
 | 接口 | 契约 |
 |---|---|
@@ -51,19 +51,19 @@ Karto 的 `LocalizedRangeScan` 使用版本化 v2 序列化保存逐束本地端
 在已有 Humble/CUDA 容器或等效环境内构建：
 
 ```bash
-./scripts/build_slam_backend.sh
-./scripts/build_cuda_local.sh
-source ./scripts/source_cuda_local.sh
+./scripts/build/build_slam_backend.sh
+./scripts/build/build_cuda_local.sh
+source ./scripts/setup/source_cuda_local.sh
 ```
 
 纯几何检查可以在普通 C++17 host 执行：
 
 ```bash
 g++ -std=c++17 -Wall -Wextra -Werror -pthread \
-  -I src/duojin02_scan_geometry/include \
-  src/duojin02_scan_geometry/test/geometry_checks.cpp -o /tmp/scan_geometry_checks
+  -I src/scan_geometry/include \
+  src/scan_geometry/test/geometry_checks.cpp -o /tmp/scan_geometry_checks
 /tmp/scan_geometry_checks
-python3 -m pytest -q tests/test_scan_geometry_contract.py
+python3 -m pytest -q tests/unit/test_scan_geometry_contract.py
 ```
 
 实际 ROS SLAM 队列合同复核明确使用安装后的 `sync_slam_toolbox_node`（脚本依赖其 `processing_status` 服务，不能传入 live 默认的 async 节点）：

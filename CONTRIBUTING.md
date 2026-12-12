@@ -9,8 +9,8 @@
 | --- | --- | --- |
 | `src/` | 10 个 ROS 包的源码、配置、模型和包内测试 | 提交 |
 | `patches/` | 固定版本的上游来源、校验值和有序补丁 | 提交 |
-| `scripts/` | 环境、构建、验证与开发入口 | 提交 |
-| `tests/` | Python 回归、集成探针及小型固定输入 | 提交 |
+| `scripts/` | `setup/` 环境、`build/` 构建、`docker/` 容器、`tools/` 工具和统一测试入口 `test.sh` | 提交 |
+| `tests/` | `unit/` 单元测试、`integration/` 集成探针和固定输入、`performance/` 性能测试 | 提交 |
 | `docs/` | 当前操作说明、算法合同与选定证据 | 提交 |
 | `docker/` | 容器入口与 CUDA 工具链声明 | 提交 |
 | `build/`、`install/`、`log/`、`.cache/` | 可重新生成的构建、安装和缓存 | 忽略 |
@@ -23,18 +23,22 @@
 
 ## 源码入口
 
-| 包 | 职责 |
-| --- | --- |
-| `duojin02_base_driver` | 底盘串口通信和反馈 |
-| `duojin02_description` | 底盘模型、尺寸和传感器安装变换 |
-| `lslidar_driver` | 激光雷达驱动；包位于同名上游目录内 |
-| `duojin02_scan_geometry` | 扫描时间、逐束几何和共享接口 |
-| `duojin02_amcl_cuda` | AMCL 定位、观测后端和初始化 |
-| `duojin02_mppi_controller` | MPPI 控制器及 CPU/CUDA 后端 |
-| `duojin02_navigation` | 导航插件、几何验证和速度保护 |
-| `duojin02_bringup` | 启动文件、配置、定位就绪和目标采集 |
-| `duojin02_slam_tools` | 地图快照、离线回放和实验模型 |
-| `duojin02_teleop` | 键盘、手柄和人工接管 |
+源码目录按功能命名。ROS 包、Python 包和共享库加 `dj_` 前缀，避免与系统 Nav2 和上游驱动重名。
+C++ 用 `dj::` 命名空间，头文件路径与模块对应，例如 `dj::mppi` 和 `dj/mppi/optimizer.hpp`。
+使用 `colcon --base-paths` 时传源码目录，使用 `--packages-select`、`ros2 launch` 或 `ros2 run` 时传 ROS 包名。
+
+| 源码目录 | ROS 包 | 职责 |
+| --- | --- | --- |
+| [amcl](src/amcl/) | `dj_amcl` | AMCL 定位、观测后端和初始化 |
+| [base_driver](src/base_driver/) | `dj_base_driver` | 底盘串口通信和反馈 |
+| [bringup](src/bringup/) | `dj_bringup` | 启动文件、配置、定位就绪和目标采集 |
+| [description](src/description/) | `dj_description` | 底盘模型、尺寸和传感器安装变换 |
+| [lidar_driver](src/lidar_driver/) | `dj_lidar_driver` | N10Plus 激光雷达驱动 |
+| [mppi_controller](src/mppi_controller/) | `dj_mppi_controller` | MPPI 控制器及 CPU/CUDA 后端 |
+| [navigation](src/navigation/) | `dj_navigation` | 导航插件、几何验证和速度保护 |
+| [scan_geometry](src/scan_geometry/) | `dj_scan_geometry` | 扫描时间、逐束几何和共享接口 |
+| [slam_tools](src/slam_tools/) | `dj_slam_tools` | 地图快照、离线回放和实验模型 |
+| [teleop](src/teleop/) | `dj_teleop` | 键盘、手柄和人工接管 |
 
 补丁应用顺序以各依赖的 `patches/*/source.json` 为准。修改构建输入后，先重建 SLAM 后端，
 再重建 CUDA 组件；不要手工改写来源校验记录。具体命令见 README。

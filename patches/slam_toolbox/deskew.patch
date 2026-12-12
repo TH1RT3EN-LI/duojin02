@@ -4,7 +4,7 @@
  find_package(sensor_msgs REQUIRED)
  find_package(tf2 REQUIRED)
  find_package(tf2_ros REQUIRED)
-+find_package(duojin02_scan_geometry REQUIRED)
++find_package(dj_scan_geometry REQUIRED)
  find_package(visualization_msgs REQUIRED)
  find_package(pluginlib REQUIRED)
  find_package(tf2_geometry_msgs REQUIRED)
@@ -12,7 +12,7 @@
    sensor_msgs
    tf2
    tf2_ros
-+  duojin02_scan_geometry
++  dj_scan_geometry
    visualization_msgs
    pluginlib
    tf2_geometry_msgs
@@ -22,7 +22,7 @@
  
  #include "slam_toolbox/toolbox_types.hpp"
  #include "slam_toolbox/slam_mapper.hpp"
-+#include "duojin02_scan_geometry/ros_scan_geometry.hpp"
++#include "dj/scan_geometry/ros_scan_geometry.hpp"
 +#include <deque>
 +#include <chrono>
 +#include <mutex>
@@ -53,10 +53,10 @@
 +  };
 +  struct PreparedPhysicalScan {
 +    std::weak_ptr<const sensor_msgs::msg::LaserScan> source;
-+    duojin02_scan_geometry::TimedScan geometry;
++    dj::scan_geometry::TimedScan geometry;
 +  };
-+  duojin02_scan_geometry::Config scan_geometry_config_;
-+  std::unique_ptr<duojin02_scan_geometry::RosScanGeometry> scan_geometry_;
++  dj::scan_geometry::Config scan_geometry_config_;
++  std::unique_ptr<dj::scan_geometry::RosScanGeometry> scan_geometry_;
 +  std::deque<PendingPhysicalScan> pending_physical_scans_;
 +  std::map<std::string, PreparedPhysicalScan> prepared_physical_scans_;
 +  std::mutex physical_scan_mutex_;
@@ -864,7 +864,7 @@
    <build_depend>nav_msgs</build_depend>
    <build_depend>rclcpp</build_depend>
    <build_depend>sensor_msgs</build_depend>
-+  <depend>duojin02_scan_geometry</depend>
++  <depend>dj_scan_geometry</depend>
    <build_depend>tf2_ros</build_depend>
    <build_depend>tf2</build_depend>
    <build_depend>tf2_sensor_msgs</build_depend>
@@ -907,7 +907,7 @@
  void SlamToolbox::setROSInterfaces()
  /*****************************************************************************/
  {
-+  scan_geometry_config_ = duojin02_scan_geometry::declareConfig(*this);
++  scan_geometry_config_ = dj::scan_geometry::declareConfig(*this);
 +  rcl_interfaces::msg::ParameterDescriptor descriptor; descriptor.read_only = true;
 +  const int pending_limit = declare_parameter<int>("scan_geometry_pending_limit", 200, descriptor);
 +  pending_physical_scan_timeout_sec_ = declare_parameter<double>(
@@ -919,12 +919,12 @@
 +  if (scan_geometry_config_.enabled && enable_interactive_mode_) {
 +    throw std::invalid_argument("deskew geometry requires enable_interactive_mode=false; raw-scan interactive replay is unsupported");
 +  }
-+  scan_geometry_ = std::make_unique<duojin02_scan_geometry::RosScanGeometry>(
++  scan_geometry_ = std::make_unique<dj::scan_geometry::RosScanGeometry>(
 +    *this, scan_geometry_config_.tf_history_sec);
 +  physical_scan_timer_ = create_wall_timer(std::chrono::milliseconds(10),
 +    std::bind(&SlamToolbox::drainPhysicalScans, this));
 +  RCLCPP_INFO(get_logger(), "Scan geometry contract: %s",
-+    duojin02_scan_geometry::contractJson(scan_geometry_config_).c_str());
++    dj::scan_geometry::contractJson(scan_geometry_config_).c_str());
    double tmp_val = 30.;
    tmp_val = this->declare_parameter("tf_buffer_duration", tmp_val);
    tf_ = std::make_unique<tf2_ros::Buffer>(this->get_clock(),
@@ -940,17 +940,17 @@
 +builtin_interfaces::msg::Time SlamToolbox::physicalScanStamp(
 +  const sensor_msgs::msg::LaserScan & scan) const
 +{
-+  return duojin02_scan_geometry::stampMsg(
-+    duojin02_scan_geometry::referenceStampNs(scan, scan_geometry_config_));
++  return dj::scan_geometry::stampMsg(
++    dj::scan_geometry::referenceStampNs(scan, scan_geometry_config_));
 +}
 +
 +bool SlamToolbox::physicalOdomPose(const sensor_msgs::msg::LaserScan & scan, Pose2 & pose)
 +{
-+  if (duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
++  if (dj::scan_geometry::legacyContract(scan_geometry_config_)) {
 +    return pose_helper_->getOdomPose(pose, scan.header.stamp);
 +  }
-+  const auto key = duojin02_scan_geometry::frameName(scan.header.frame_id) + ":" +
-+    std::to_string(duojin02_scan_geometry::stampNs(scan.header.stamp));
++  const auto key = dj::scan_geometry::frameName(scan.header.frame_id) + ":" +
++    std::to_string(dj::scan_geometry::stampNs(scan.header.stamp));
 +  std::lock_guard<std::mutex> lock(physical_scan_mutex_);
 +  const auto found = prepared_physical_scans_.find(key);
 +  if (found == prepared_physical_scans_.end()) {return false;}
@@ -963,11 +963,11 @@
 +{
 +  std::lock_guard<std::recursive_mutex> dispatch_lock(physical_dispatch_mutex_);
 +  // D0 identity follows the historical path and introduces no extra TF dependency.
-+  if (duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
++  if (dj::scan_geometry::legacyContract(scan_geometry_config_)) {
 +    try {
 +      (void)physicalScanStamp(*scan);
 +      laserCallback(scan);
-+    } catch (const duojin02_scan_geometry::Error & error) {
++    } catch (const dj::scan_geometry::Error & error) {
 +      RCLCPP_WARN(get_logger(), "scan_geometry_drop raw_stamp=%ld reason=%s",
 +        static_cast<int64_t>(scan->header.stamp.sec) * 1000000000 + scan->header.stamp.nanosec,
 +        error.what());
@@ -1000,16 +1000,16 @@
 +        }
 +        const auto key = geometry.source_scan_id;
 +        if (prepared_physical_scans_.count(key) != 0) {
-+          throw duojin02_scan_geometry::Error(duojin02_scan_geometry::Failure::InvalidInput,
++          throw dj::scan_geometry::Error(dj::scan_geometry::Failure::InvalidInput,
 +            "duplicate source scan ID while an earlier scan is still queued");
 +        }
 +        prepared_physical_scans_[key] = {scan, std::move(geometry)};
 +      }
-+    } catch (const duojin02_scan_geometry::Error & error) {
++    } catch (const dj::scan_geometry::Error & error) {
 +      const double waited = std::chrono::duration<double>(
 +        std::chrono::steady_clock::now() - pending.received).count();
-+      if ((error.reason == duojin02_scan_geometry::Failure::MissingFuture ||
-+        error.reason == duojin02_scan_geometry::Failure::MissingFrame) &&
++      if ((error.reason == dj::scan_geometry::Failure::MissingFuture ||
++        error.reason == dj::scan_geometry::Failure::MissingFrame) &&
 +        waited < pending_physical_scan_timeout_sec_) {return;}
 +      RCLCPP_WARN(get_logger(), "scan_geometry_drop raw_stamp=%ld reason=%s waited_sec=%.6f",
 +        static_cast<int64_t>(scan->header.stamp.sec) * 1000000000 + scan->header.stamp.nanosec,
@@ -1025,9 +1025,9 @@
 +bool SlamToolbox::scanGeometryContractMatches(const std::string & prefix) const
 +{
 +  std::ifstream input(prefix + ".scan_geometry.json");
-+  if (!input) {return duojin02_scan_geometry::legacyContract(scan_geometry_config_);}
++  if (!input) {return dj::scan_geometry::legacyContract(scan_geometry_config_);}
 +  const std::string actual((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
-+  return actual == duojin02_scan_geometry::contractJson(scan_geometry_config_);
++  return actual == dj::scan_geometry::contractJson(scan_geometry_config_);
  }
  
  /*****************************************************************************/
@@ -1036,7 +1036,7 @@
      tf2::Transform(q, tf2::Vector3(corrected_pose.GetX(),
      corrected_pose.GetY(), 0.0)).inverse(), tf2_ros::fromMsg(t), base_frame_);
 -  try {
-+  if (!duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
++  if (!dj::scan_geometry::legacyContract(scan_geometry_config_)) {
 +    // Use the same SE(2) interpolation that defined all base-reference beam geometry.
 +    odom_to_map = tf2::Stamped<tf2::Transform>(smapper_->toTfPose(odom_pose) * base_to_map,
 +      tf2_ros::fromMsg(t), odom_frame_);
@@ -1051,13 +1051,13 @@
 -    laser->GetName(), readings);
 +    laser->GetName(), readings, LocalizedRangeScan::LegacyRawTag{});
 +  range_scan->SetRawSensorLimits(scan->range_min, scan->range_max);
-+  const auto raw_ns = duojin02_scan_geometry::stampNs(scan->header.stamp);
-+  const auto reference_ns = duojin02_scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
++  const auto raw_ns = dj::scan_geometry::stampNs(scan->header.stamp);
++  const auto reference_ns = dj::scan_geometry::referenceStampNs(*scan, scan_geometry_config_);
 +  range_scan->SetScanTimeProvenance(raw_ns, reference_ns,
 +    scan_geometry_config_.mapping_id, scan_geometry_config_.mapping_source);
-+  if (!duojin02_scan_geometry::legacyContract(scan_geometry_config_)) {
-+    duojin02_scan_geometry::TimedScan geometry;
-+    const auto key = duojin02_scan_geometry::frameName(scan->header.frame_id) + ":" + std::to_string(raw_ns);
++  if (!dj::scan_geometry::legacyContract(scan_geometry_config_)) {
++    dj::scan_geometry::TimedScan geometry;
++    const auto key = dj::scan_geometry::frameName(scan->header.frame_id) + ":" + std::to_string(raw_ns);
 +    {
 +      std::lock_guard<std::mutex> lock(physical_scan_mutex_);
 +      const auto found = prepared_physical_scans_.find(key);
@@ -1123,7 +1123,7 @@
    if (serialization::write(filename, *smapper_->getMapper(), *dataset_, shared_from_this())) {
 -    resp->result = resp->RESULT_SUCCESS;
 +    std::ofstream contract(filename + ".scan_geometry.json", std::ios::trunc);
-+    contract << duojin02_scan_geometry::contractJson(scan_geometry_config_);
++    contract << dj::scan_geometry::contractJson(scan_geometry_config_);
 +    contract.flush();
 +    resp->result = contract.good() ? resp->RESULT_SUCCESS : resp->RESULT_FAILED_TO_WRITE_FILE;
    } else {

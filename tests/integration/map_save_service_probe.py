@@ -23,8 +23,8 @@ from rclpy.task import Future
 from rcl_interfaces.srv import GetParameters, ListParameters
 from slam_toolbox.srv import SaveSnapshot
 from std_srvs.srv import Trigger
-from duojin02_slam_tools.snapshots import validate_map
-from duojin02_slam_tools.offline import await_response
+from dj_slam_tools.snapshots import validate_map
+from dj_slam_tools.offline import await_response
 from ros_isolation import configure_isolation
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,7 +119,7 @@ def run():
                     [
                         "ros2",
                         "run",
-                        "duojin02_slam_tools",
+                        "dj_slam_tools",
                         "save_map_client_node",
                         "--ros-args",
                         "-p",
@@ -142,7 +142,7 @@ def run():
                     [
                         "ros2",
                         "launch",
-                        str(ROOT / "src/duojin02_bringup/launch/save_map.launch.py"),
+                        str(ROOT / "src/bringup/launch/save_map.launch.py"),
                         f"output_dir:={output}",
                         f"map_name:={name}",
                         "save_timeout:=2.0",

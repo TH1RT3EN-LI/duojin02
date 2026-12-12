@@ -451,9 +451,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
-        "--params-file", type=Path, default=ROOT / "src/duojin02_bringup/config/nav2.yaml"
+        "--params-file", type=Path, default=ROOT / "src/bringup/config/nav2.yaml"
     )
     parser.add_argument(
-        "--tree-directory", type=Path, default=ROOT / "src/duojin02_bringup/behavior_trees"
+        "--tree-directory", type=Path, default=ROOT / "src/bringup/behavior_trees"
     )
     run(parser.parse_args())

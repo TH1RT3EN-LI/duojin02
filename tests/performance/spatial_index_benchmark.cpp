@@ -10,7 +10,7 @@
  */
 
 
-#include "duojin02_navigation/guard_query.hpp"
+#include "dj/navigation/guard_query.hpp"
 #include "spatial_index_reference.hpp"
 #include <chrono>
 #include <cstring>
@@ -20,7 +20,7 @@
 #include <stdexcept>
 #include <type_traits>
 #include <time.h>
-using namespace duojin02_navigation;
+using namespace dj::navigation;
 
 static double cpuNs() {
   timespec t{};

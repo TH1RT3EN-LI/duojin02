@@ -25,7 +25,7 @@ def launch_state_publisher(angle):
     from launch.actions import DeclareLaunchArgument, SetLaunchConfiguration
     from launch_ros.actions import Node
 
-    path = os.path.join(get_package_share_directory('duojin02_bringup'), 'launch', 'base.launch.py')
+    path = os.path.join(get_package_share_directory('dj_bringup'), 'launch', 'base.launch.py')
     spec = importlib.util.spec_from_file_location('base_under_test', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
